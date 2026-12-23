@@ -1,619 +1,402 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { 
-  ArrowRight, 
-  MessageCircle, 
-  ArrowUpRight, 
-  ShieldCheck, 
-  Compass, 
-  Layers, 
-  ChevronRight, 
-  CheckCircle2, 
-  Calculator,
-  BookOpen,
-  Terminal,
-  Building2,
-  Hammer,
-  Code2,
-  Check
-} from 'lucide-react';
-import { BLOG_POSTS } from '@/app/blog/data';
-import VoiceSimulatorIsland from '@/components/home/VoiceSimulatorIsland';
-import ZoningSearchIsland from '@/components/home/ZoningSearchIsland';
-import ProjectsFilterIsland from '@/components/home/ProjectsFilterIsland';
+import { ArrowUpRight, Download } from 'lucide-react';
+import {
+  PORTFOLIO_2026_PROJECTS,
+  PORTFOLIO_2026_VENTURES,
+  PORTFOLIO_2026_PDF_URL,
+  PORTFOLIO_2026_PDF_SIZE,
+  PORTFOLIO_2026_PAGES,
+} from '@/data/portfolio2026';
+import {
+  AgnaaLogoMark,
+  VentureLogoMark,
+} from '@/components/portfolio/Portfolio2026Marks';
+import {
+  ProjectIndexShowcase,
+  type ShowcaseItem,
+} from '@/components/portfolio/ProjectIndexShowcase';
+
+const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
+  'Hi Ar. Sridhar, I found AGNAA.in and would like to discuss a project.'
+)}`;
+
+const ARCHIVE_HIGHLIGHTS: ShowcaseItem[] = [
+  {
+    id: 'arch-sunder-nursery',
+    href: '/design-studio/sunder-nursery-garden-house',
+    title: 'Sunder Nursery Garden House',
+    typology: 'Heritage Pavilion',
+    location: 'New Delhi',
+    year: '2021–2023',
+    bucket: 'Archive',
+    image: '/projects/manila/sunder-nursery-garden-house.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'arch-yadagirigutta',
+    href: '/design-studio/yadagirigutta-telangana-cm',
+    title: 'Yadagirigutta Temple Corridor',
+    typology: 'Urban Masterplan',
+    location: 'Telangana',
+    year: '2020–2021',
+    bucket: 'Archive',
+    image: '/projects/yadagirigutta-temple-hilltown.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'arch-thub',
+    href: '/design-studio/thub-incubation-campus',
+    title: 'T-Hub Phase II Campus',
+    typology: 'Institutional',
+    location: 'Hyderabad',
+    year: '2020–2022',
+    bucket: 'Archive',
+    image: '/projects/thub-perspective.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'arch-nizamuddin',
+    href: '/design-studio/nizamuddin-dargah-aga-khan',
+    title: 'Nizamuddin Dargah Exhibit Film',
+    typology: 'Museum Cinema',
+    location: 'New Delhi',
+    year: 'Ongoing',
+    bucket: 'Archive',
+    image: '/projects/nizamuddin-aktc-heritage.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'arch-balinese-villa',
+    href: '/design-studio/balinese-resort-villa',
+    title: 'Tropical Resort Villa & Pavilion',
+    typology: 'Hospitality',
+    location: 'Eco-Resort Belt',
+    year: '2023–2024',
+    bucket: 'Archive',
+    image: '/projects/manila/balinese-luxury-resort-villa-exterior.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'arch-stair-atrium',
+    href: '/design-studio/sculptural-stair-atrium',
+    title: 'Teak Staircase Atrium',
+    typology: 'Bespoke Joinery',
+    location: 'Private Villa',
+    year: '2023',
+    bucket: 'Archive',
+    image: '/projects/manila/double-height-sculptural-atrium-lobby.webp',
+    aspect: 'landscape',
+  },
+];
+
+const DISCIPLINES = [
+  {
+    num: '01',
+    name: 'Architecture & Construction',
+    detail:
+      'Healthcare facilities, private residences, renovations, and institutional buildings carried from feasibility and statutory drawings through site execution.',
+  },
+  {
+    num: '02',
+    name: 'Urbanism & Heritage',
+    detail:
+      'Sacred temple corridors, civic master plans, and conservation detailing informed by work with the Aga Khan Trust for Culture.',
+  },
+  {
+    num: '03',
+    name: 'Interiors & Bespoke Furniture',
+    detail:
+      'Executive suites, acoustic collaboration rooms, custom steel-and-glass desks, and solid timber joinery unified by clear geometry.',
+  },
+  {
+    num: '04',
+    name: 'Software & Offline AI',
+    detail:
+      'Private desktop tools, statutory calculators, and local artificial intelligence models engineered for speech, drafting, and reasoning.',
+  },
+];
 
 export default function HomePage() {
-  const featuredArticles = BLOG_POSTS.slice(0, 3);
-  const whatsappConsultUrl = `https://wa.me/918826214348?text=${encodeURIComponent('Hi Ar. Sridhar, I am reviewing the AGNAA Interdisciplinary Design Studio platform and would like to consult with you directly regarding a project commission.')}`;
+  const showcaseItems: ShowcaseItem[] = [
+    ...PORTFOLIO_2026_PROJECTS.map((p) => ({
+      id: `2026-${p.slug}`,
+      href: `/portfolio/2026/${p.slug}`,
+      order: String(p.order).padStart(2, '0'),
+      title: p.title,
+      typology: p.typology,
+      location: p.location,
+      year: p.status === 'Interiors · 2026' ? '2026' : p.status,
+      bucket: '2026' as const,
+      image: p.coverImage,
+      aspect: p.coverAspect,
+    })),
+    ...ARCHIVE_HIGHLIGHTS,
+  ];
 
   return (
-    <div className="bg-white min-h-screen text-[#1D1D1F] font-sans selection:bg-[#7B2DBF] selection:text-white pb-24">
+    <div className="min-h-screen bg-white text-[#0F1126] font-sans antialiased">
+      {/* Single Minimal Global Chrome */}
+      <header className="sticky top-0 z-40 border-b border-[#0F1126]/10 bg-white/92 backdrop-blur-md">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 text-[#0F1126] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72]"
+          >
+            <AgnaaLogoMark className="w-6 h-[18px]" />
+            <span className="font-semibold">AGNAA</span>
+          </Link>
 
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 1. MONUMENTAL ARCHITECTURAL HERO (EGM RESTRAINED CANVAS)     */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="pt-32 sm:pt-40 pb-20 text-center bg-white relative overflow-hidden">
-        {/* Luminous Ambient Light */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[600px] pointer-events-none opacity-40 z-0"
-          style={{
-            background: 'radial-gradient(ellipse 70% 55% at 50% 0%, rgba(123, 45, 191, 0.14), rgba(28, 28, 114, 0.08), transparent 75%)'
-          }}
-        />
-
-        <div className="max-w-[1080px] mx-auto px-5 relative z-10 space-y-6">
-          
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#F8F9FA] border border-black/[0.08] text-[11px] font-mono font-semibold tracking-[0.2em] text-[#5F6368] uppercase shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
-            <span>SPA Delhi • CA/2023/161405 • Financial District, Hyderabad</span>
-          </div>
-
-          {/* Monumental Headline */}
-          <h1 className="text-5xl sm:text-7xl lg:text-[76px] font-bold tracking-[-0.035em] text-[#1C1C72] leading-[1.04]">
-            From Code to Concrete.
-            <span className="block text-2xl sm:text-4xl lg:text-[36px] font-semibold text-[#5F6368] mt-3 tracking-[-0.02em]">
-              Urban Design, Institutional Campuses & Living Habitats
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-base sm:text-lg font-normal text-[#5F6368] tracking-[-0.01em] max-w-2xl mx-auto leading-relaxed">
-            Directed by Ar. M. Sridhar Chauhan (SPA Delhi). A sovereign interdisciplinary studio executing territorial urban master planning, institutional campuses, high-density residential habitats, and turnkey bespoke estates with zero-latency in-house AI systems.
-          </p>
-
-          {/* Dual Action CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-3 text-[15px]">
-            <a 
-              href={whatsappConsultUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#1C1C72] to-[#7B2DBF] hover:opacity-95 text-white font-medium transition-all shadow-[0_10px_30px_rgba(28,28,114,0.22)] hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-2.5 text-sm"
-            >
-              <MessageCircle size={18} />
-              <span>Consult Ar. Sridhar</span>
-            </a>
-            <Link 
-              href="/design-studio" 
-              className="px-6 py-3.5 rounded-full bg-[#F8F9FA] hover:bg-[#F1F3F4] text-[#1C1C72] font-semibold border border-black/[0.08] transition-all inline-flex items-center gap-2 hover:scale-[1.02] text-sm"
-            >
-              <span>Explore 114+ Masterworks</span>
-              <ChevronRight size={17} />
+          <nav className="flex items-center gap-4 sm:gap-7 shrink-0" aria-label="Primary navigation">
+            <Link href="/portfolio/2026" className="text-[#0F1126] font-semibold hover:text-[#1C1C72] transition-colors">
+              2026
             </Link>
-          </div>
-
-          {/* Cinematic Flagship Visual Anchor */}
-          <div className="pt-8">
-            <Link 
-              href="/design-studio/sunder-nursery-garden-house"
-              className="block group"
-            >
-              <div className="relative w-full aspect-[16/9] max-w-[1080px] mx-auto rounded-[32px] overflow-hidden shadow-[0_30px_80px_rgba(28,28,114,0.12)] border border-black/[0.06]">
-                <Image 
-                  src="/projects/manila/sunder-nursery-garden-house.webp" 
-                  alt="Sunder Nursery Garden House by AGNAA" 
-                  fill
-                  priority
-                  sizes="(max-width: 1200px) 100vw, 1080px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D1A]/85 via-transparent to-transparent flex items-end p-8 sm:p-14 text-left">
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono tracking-widest text-purple-300 uppercase font-bold">
-                      Flagship Spatial Commission • New Delhi / Hyderabad
-                    </span>
-                    <h2 className="text-white text-2xl sm:text-4xl font-bold tracking-tight">
-                      Sunder Nursery Garden House
-                    </h2>
-                    <p className="text-white/80 text-xs sm:text-sm font-medium max-w-xl">
-                      Passive solar orientation, sculpted stone masonry, and high-performance climate envelope designed and executed under NBC 2026 statutory rigor.
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <Link href="/design-studio" className="text-[#5C6070] hover:text-[#0F1126] transition-colors">
+              Projects
             </Link>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 2. THE DUAL-ENGINE MATRIX (ELEPHANT & GOLDFISH MODEL)        */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-[#F8F9FA] border-y border-black/[0.06]">
-        <div className="max-w-[1080px] mx-auto px-5 space-y-12">
-          
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/[0.08] pb-6">
-            <div>
-              <span className="text-[11px] font-mono tracking-widest text-[#7B2DBF] uppercase font-bold">
-                Two Symbiotic Engines
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1C1C72] mt-1">
-                The Architecture of AGNAA.
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[#5F6368] font-medium max-w-md">
-              A sovereign interdisciplinary practice where spatial luxury construction and zero-latency computational engineering reinforce each other.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
-            {/* ── ENGINE 1: SPATIAL ARCHITECTURE & TURNKEY CONSTRUCTION ── */}
-            <div className="rounded-[32px] bg-white p-8 sm:p-10 flex flex-col justify-between border border-black/[0.08] shadow-sm hover:shadow-[0_20px_50px_rgba(28,28,114,0.08)] transition-all duration-500 group">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono tracking-widest text-[#1C1C72] uppercase font-bold px-3 py-1 rounded-full bg-[#F1F3F4] border border-black/[0.05]">
-                    Engine 01 / Spatial & Civil
-                  </span>
-                  <span className="text-xs font-semibold text-[#5F6368]">114+ Delivered Works</span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1C1C72]">
-                  Urban Design, Institutional Campuses & Living Habitats.
-                </h3>
-                <p className="text-sm text-[#5F6368] leading-relaxed">
-                  Full-scale territorial urban planning, institutional and university campuses, high-density residential habitats, and turnkey bespoke estates with direct-to-source civil material escrow and verified master craftsmen across Hyderabad and beyond.
-                </p>
-
-                <ul className="space-y-2 text-xs font-medium text-[#1C1C72] pt-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#7B2DBF] shrink-0" />
-                    <span>Statutory Sanctions: HMDA, GHMC G.O. 168 & NBC 2026</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#7B2DBF] shrink-0" />
-                    <span>Turnkey Civil Execution: Direct-to-source concrete & steel escrow</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#7B2DBF] shrink-0" />
-                    <span>Aga Khan Trust for Culture & State Ministerial Pedigree</span>
-                  </li>
-                </ul>
-
-                <div className="pt-2">
-                  <Link href="/constructions" className="text-[#1C1C72] hover:text-[#7B2DBF] inline-flex items-center gap-1.5 text-sm font-bold">
-                    <span>Inspect Construction Standards & Pricing</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="mt-8 rounded-2xl overflow-hidden aspect-[16/10] relative shadow-sm border border-black/[0.06]">
-                <Image 
-                  src="/projects/manila/balinese-luxury-resort-villa-exterior.webp" 
-                  alt="Balinese Luxury Villa Architecture" 
-                  fill
-                  sizes="(max-width: 768px) 100vw, 520px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-              </div>
-            </div>
-
-            {/* ── ENGINE 2: COMPUTATIONAL SYSTEMS & AI ── */}
-            <div className="rounded-[32px] bg-[#0A0D1A] text-white p-8 sm:p-10 flex flex-col justify-between border border-white/10 hover:shadow-[0_20px_50px_rgba(123,45,191,0.2)] transition-all duration-500 group">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono tracking-widest text-purple-400 uppercase font-bold px-3 py-1 rounded-full bg-white/[0.08] border border-white/10">
-                    Engine 02 / Computation & AI
-                  </span>
-                  <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Checkpoint-250 Ready
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                  AGNAA Voice v2.0 & Custom Reasoning AI.
-                </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  In-house trained reasoning models (Checkpoint-250 for Aayam proportions & NBC byelaws), zero-latency offline Whisper dictation for AutoCAD/Revit, and 12 live civil engineering calculators.
-                </p>
-
-                <ul className="space-y-2 text-xs font-medium text-slate-300 pt-2 font-mono">
-                  <li className="flex items-center gap-2">
-                    <Terminal size={14} className="text-purple-400 shrink-0" />
-                    <span>AGNAA Voice v2.0: Sub-0.4s F8 Whisper CAD Dictation (442MB)</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Terminal size={14} className="text-purple-400 shrink-0" />
-                    <span>Checkpoint-250: Trained Aayam & GHMC Reasoning Engine</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Terminal size={14} className="text-purple-400 shrink-0" />
-                    <span>12 Free Calculators: Setback Envelopes, RCC Steel, FSI/FAR</span>
-                  </li>
-                </ul>
-
-                <div className="pt-2">
-                  <Link href="/calc" className="text-purple-400 hover:text-purple-300 inline-flex items-center gap-1.5 text-sm font-bold">
-                    <span>Launch 12 Engineering Calculators</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Hardware Preview Container */}
-              <div className="mt-8 rounded-2xl bg-white/[0.04] border border-white/10 p-5 space-y-3 backdrop-blur-md">
-                <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
-                  <span>OFFLINE CAD COMPANION • WINDOWS PORTABLE</span>
-                  <span className="text-purple-400 font-bold">F8 GLOBAL KEY</span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-black/40 border border-white/5 font-mono text-xs flex items-center justify-between text-slate-300">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-white font-semibold">Whisper F8 Model Active</span>
-                  </div>
-                  <span className="text-emerald-400 font-bold">Sub-0.4s Local Latency</span>
-                </div>
-                <div className="text-center text-[11px] text-slate-400 font-mono">
-                  AutoCAD • Revit • Windows Desktop • Zero Cloud Dependency
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 3. THE ARCHITECTURAL CONTINUUM (EGM LOOP STEPPER)            */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-[1080px] mx-auto px-5 space-y-14">
-          
-          <div className="space-y-2 text-center max-w-2xl mx-auto">
-            <span className="text-[11px] font-mono tracking-widest text-[#7B2DBF] uppercase font-bold">
-              The Sovereign Execution Continuum
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1C1C72]">
-              From Raw Land to Bespoke Handover.
-            </h2>
-            <p className="text-sm text-[#5F6368]">
-              A continuous, milestone-verified lifecycle combining algorithmic byelaw compliance with uncompromising material craftsmanship.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
-            
-            {/* Step 1 */}
-            <div className="relative pt-6 border-t-2 border-[#1C1C72] space-y-3">
-              <span className="text-[11px] font-mono text-[#7B2DBF] font-bold tracking-widest">
-                STEP 01
-              </span>
-              <h3 className="text-lg font-bold text-[#1C1C72]">
-                Algorithmic Byelaw Zoning
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                Automated GHMC G.O. 168, TG-bPASS setback calculation, permissible FAR/FSI optimization, and statutory sanction mapping.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="relative pt-6 border-t-2 border-[#1C1C72] space-y-3">
-              <span className="text-[11px] font-mono text-[#7B2DBF] font-bold tracking-widest">
-                STEP 02
-              </span>
-              <h3 className="text-lg font-bold text-[#1C1C72]">
-                Spatial Physics & BIM
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                Passive solar orientation, climate envelope modeling, Aayam proportioning, and IS 456 structural load-path coordination.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="relative pt-6 border-t-2 border-[#1C1C72] space-y-3">
-              <span className="text-[11px] font-mono text-[#7B2DBF] font-bold tracking-widest">
-                STEP 03
-              </span>
-              <h3 className="text-lg font-bold text-[#1C1C72]">
-                Turnkey Material Escrow
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                Direct-to-source steel and cement procurement without contractor markups, verified master masons, and stage-gate escrow payments.
-              </p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="relative pt-6 border-t-2 border-[#7B2DBF] space-y-3">
-              <span className="text-[11px] font-mono text-[#7B2DBF] font-bold tracking-widest">
-                STEP 04
-              </span>
-              <h3 className="text-lg font-bold text-[#1C1C72]">
-                Micro-Architecture & Joinery
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                Solid Burma teak dining tables, custom brass lighting fixtures, acoustic millwork, and final turnkey commissioning.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 4. LIVE COMPUTATIONAL SUITE & AI PLAYGROUND                  */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-[#F8F9FA] border-t border-black/[0.06]">
-        <div className="max-w-[1080px] mx-auto px-5 space-y-12">
-          
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/[0.08] pb-6">
-            <div>
-              <span className="text-[11px] font-mono tracking-widest text-[#2563EB] uppercase font-bold">
-                Applied Systems Laboratory
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1C1C72] mt-1">
-                Proprietary Architectural Computing.
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[#5F6368] font-medium max-w-md">
-              Deterministic computational models engineered for practicing architects, structural engineers, and institutional commissions.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Interactive Voice Simulator Island */}
-            <VoiceSimulatorIsland />
-
-            {/* Interactive Zoning & Checkpoint-250 Island */}
-            <ZoningSearchIsland />
-          </div>
-
-          {/* ── STATUTORY ESCROW & PROVENANCE INDEX (RULE 33 PURE AGENT PROTOCOL) ── */}
-          <div className="rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/[0.06] pb-4">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[11px] font-mono tracking-widest text-[#1C1C72] font-bold uppercase">
-                  Statutory Escrow & Provenance Index • Hyderabad Regional Terminal
-                </span>
-              </div>
-              <span className="text-[11px] font-mono text-[#5F6368]">
-                COA Rule 33 Pure Agent Protocol • Direct-to-Source Batch Pass-Through
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-black/[0.05] space-y-1.5">
-                <div className="flex items-center justify-between text-[10px] font-mono text-[#5F6368] uppercase">
-                  <span>TMT Steel (Fe 500D)</span>
-                  <span className="text-[#2563EB] font-bold">IS 1786</span>
-                </div>
-                <div className="text-xl font-bold text-[#1C1C72]">₹64.5 <span className="text-xs font-normal text-[#5F6368]">/ kg</span></div>
-                <div className="text-[10px] font-mono text-emerald-700 font-semibold">Tata Tiscon / JSW Mill Test Vouchers</div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-black/[0.05] space-y-1.5">
-                <div className="flex items-center justify-between text-[10px] font-mono text-[#5F6368] uppercase">
-                  <span>OPC 53 Grade Cement</span>
-                  <span className="text-[#2563EB] font-bold">IS 269</span>
-                </div>
-                <div className="text-xl font-bold text-[#1C1C72]">₹385 <span className="text-xs font-normal text-[#5F6368]">/ bag</span></div>
-                <div className="text-[10px] font-mono text-emerald-700 font-semibold">UltraTech / Bharathi 28D Cube Tested</div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-black/[0.05] space-y-1.5">
-                <div className="flex items-center justify-between text-[10px] font-mono text-[#5F6368] uppercase">
-                  <span>Ready-Mix Concrete</span>
-                  <span className="text-[#2563EB] font-bold">IS 456</span>
-                </div>
-                <div className="text-xl font-bold text-[#1C1C72]">₹4,450 <span className="text-xs font-normal text-[#5F6368]">/ m³</span></div>
-                <div className="text-[10px] font-mono text-emerald-700 font-semibold">M25/M35 Batch Plant Docket Audit</div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-black/[0.05] space-y-1.5">
-                <div className="flex items-center justify-between text-[10px] font-mono text-[#5F6368] uppercase">
-                  <span>Double-Washed Robo Sand</span>
-                  <span className="text-[#2563EB] font-bold">IS 383</span>
-                </div>
-                <div className="text-xl font-bold text-[#1C1C72]">₹46 <span className="text-xs font-normal text-[#5F6368]">/ CFT</span></div>
-                <div className="text-[10px] font-mono text-emerald-700 font-semibold">Silt Content &lt; 3% Lab Verified</div>
-              </div>
-            </div>
-
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[#5F6368] border-t border-black/[0.04]">
-              <span className="font-mono text-[11px]">Zero contractor markups. Invoices issued directly from manufacturer to client escrow.</span>
-              <Link href="/constructions" className="text-[#1C1C72] hover:text-[#7B2DBF] font-bold inline-flex items-center gap-1 font-mono text-[11px] pt-1 sm:pt-0">
-                <span>Inspect 6-Stage Escrow Protocol</span>
-                <ArrowRight size={13} />
-              </Link>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 5. FILTERABLE MASTERWORKS LEDGER (114+ PROJECTS)             */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-[1080px] mx-auto px-5 space-y-10">
-          
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/[0.08] pb-6">
-            <div>
-              <span className="text-[11px] font-mono tracking-widest text-[#7B2DBF] uppercase font-bold">
-                Masterworks Archive
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1C72] mt-1">
-                Selected Works from 114+ Commissions.
-              </h2>
-            </div>
-            <Link href="/design-studio" className="text-[#1C1C72] hover:text-[#7B2DBF] inline-flex items-center gap-1.5 text-sm font-bold">
-              <span>View Complete Studio Registry</span>
-              <ChevronRight size={16} />
+            <Link href="/constructions" className="hidden sm:inline text-[#5C6070] hover:text-[#0F1126] transition-colors">
+              Build
             </Link>
-          </div>
-
-          {/* Interactive Filter Island */}
-          <ProjectsFilterIsland />
-
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 6. PEDIGREE & TECHNICAL RIGOR SYSTEM                         */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-[#F8F9FA] border-y border-black/[0.06]">
-        <div className="max-w-[1080px] mx-auto px-5">
-          
-          <div className="text-center space-y-2 mb-12">
-            <span className="text-[11px] font-mono tracking-widest text-[#5F6368] uppercase font-bold">
-              Pedigree & Technical Standards
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1C72]">
-              Engineered with Mathematical Integrity.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <div className="p-7 rounded-3xl bg-white border border-black/[0.08] shadow-sm space-y-3">
-              <div className="p-2.5 rounded-xl bg-[#F1F3F4] text-[#1C1C72] w-fit">
-                <Compass size={20} />
-              </div>
-              <h3 className="text-base font-bold text-[#1C1C72]">
-                School of Planning & Architecture, New Delhi
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                National Institute of Importance pedigree under Council of Architecture Reg. CA/2023/161405.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-3xl bg-white border border-black/[0.08] shadow-sm space-y-3">
-              <div className="p-2.5 rounded-xl bg-[#F1F3F4] text-[#7B2DBF] w-fit">
-                <Layers size={20} />
-              </div>
-              <h3 className="text-base font-bold text-[#1C1C72]">
-                Aga Khan Trust for Culture (AKTC)
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                Heritage stone craftsmanship and monument-grade conservation detailing at Sunder Nursery, Humayun’s Tomb.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-3xl bg-white border border-black/[0.08] shadow-sm space-y-3">
-              <div className="p-2.5 rounded-xl bg-[#F1F3F4] text-[#2563EB] w-fit">
-                <ShieldCheck size={20} />
-              </div>
-              <h3 className="text-base font-bold text-[#1C1C72]">
-                Statutory Regulatory Mastery
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                HMDA Master Plan 2031, GHMC G.O. Ms 168, TG-bPASS compliance, and National Building Code 2026.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-3xl bg-white border border-black/[0.08] shadow-sm space-y-3">
-              <div className="p-2.5 rounded-xl bg-[#F1F3F4] text-emerald-600 w-fit">
-                <Hammer size={20} />
-              </div>
-              <h3 className="text-base font-bold text-[#1C1C72]">
-                Direct Mill Material Escrow
-              </h3>
-              <p className="text-xs text-[#5F6368] leading-relaxed">
-                100% transparent pass-through billing with live spot rates on steel, cement, and RMC directly from batch plants.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 7. RESEARCH JOURNAL (GEO CODEX)                              */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-[1080px] mx-auto px-5 space-y-10">
-          
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/[0.08] pb-6">
-            <div>
-              <span className="text-[11px] font-mono tracking-widest text-[#2563EB] uppercase font-bold">
-                Architectural Codex
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1C72] mt-1">
-                AGNAA Research Journal (50 Papers).
-              </h2>
-            </div>
-            <Link href="/blog" className="text-[#1C1C72] hover:text-[#7B2DBF] inline-flex items-center gap-1.5 text-sm font-bold">
-              <span>View All 50 Research Papers</span>
-              <ChevronRight size={16} />
+            <Link href="/calc" className="hidden md:inline text-[#5C6070] hover:text-[#0F1126] transition-colors">
+              Tools
             </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredArticles.map((post) => (
-              <Link 
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="rounded-3xl border border-black/[0.08] bg-[#F8F9FA] p-7 flex flex-col justify-between hover:bg-white hover:border-[#7B2DBF]/40 hover:shadow-lg transition-all duration-300 group"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#5F6368]">
-                    <span className="font-bold text-[#7B2DBF]">{post.category}</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-[#1C1C72] group-hover:text-[#2563EB] transition-colors leading-snug">
-                    {post.title}
-                  </h3>
-                  <p className="text-xs text-[#5F6368] font-medium line-clamp-3 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-xs font-bold text-[#1C1C72] group-hover:text-[#7B2DBF]">
-                  <span>Read {post.category} Paper</span>
-                  <ArrowUpRight size={14} />
-                </div>
-              </Link>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* 8. EXECUTIVE CONCIERGE TO AR. SRIDHAR CHAUHAN                */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-[#F8F9FA] text-center border-t border-black/[0.06]">
-        <div className="max-w-[780px] mx-auto px-5 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[11px] font-mono font-semibold tracking-[0.2em] text-[#5F6368] uppercase shadow-sm">
-            <span>Direct Principal Engagement</span>
-          </div>
-          <h2 className="text-4xl sm:text-6xl font-bold tracking-tight text-[#1C1C72] leading-tight">
-            Commission a spatial or computational work.
-          </h2>
-          <p className="text-base sm:text-lg text-[#5F6368] leading-relaxed max-w-xl mx-auto">
-            Whether commissioning an institutional campus, an urban master plan, high-density residential habitats, or custom architectural AI engineering, connect directly with Ar. Sridhar Chauhan.
-          </p>
-
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={whatsappConsultUrl}
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#1C1C72] to-[#7B2DBF] hover:opacity-95 text-white text-sm font-bold transition-all shadow-md flex items-center gap-2 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
             >
-              <MessageCircle size={17} />
-              <span>Connect on WhatsApp: +91 8826214348</span>
-              <ArrowUpRight size={14} />
+              Inquire
             </a>
-            <a 
-              href="mailto:sridhar.ar@agnaa.in" 
-              className="px-7 py-3.5 rounded-full bg-white border border-black/[0.12] hover:border-black/[0.25] text-[#1C1C72] text-sm font-bold transition-all shadow-sm"
-            >
-              sridhar.ar@agnaa.in
-            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        {/* 1. Quiet Editorial Hero */}
+        <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-14 sm:pt-20 pb-16 sm:pb-24 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 space-y-5">
+              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#646878]">
+                Architecture &middot; Construction &middot; Interiors &middot; Software &middot; Hyderabad
+              </div>
+              <h1 className="text-[clamp(40px,5.6vw,78px)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#0F1126]">
+                Spaces drawn<br />to be built.
+              </h1>
+            </div>
+
+            <div className="lg:col-span-4 space-y-6">
+              <p className="text-sm sm:text-[15px] leading-[1.7] text-[#5C6070]">
+                Directed by Ar. M. Sridhar Chauhan (SPA Delhi, COA Reg. CA/2023/161405) — designing buildings, interiors, and sovereign local tools from one studio in Hyderabad.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/portfolio/2026"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white text-xs font-semibold transition-colors"
+                >
+                  <span>2026 Selected Works</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+                <a
+                  href={PORTFOLIO_2026_PDF_URL}
+                  download="AGNAA_2026_Selected_Works_Portfolio.pdf"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#0F1126]/16 hover:border-[#1C1C72] text-[#0F1126] text-xs font-semibold transition-colors"
+                >
+                  <Download size={13} className="text-[#1C1C72]" />
+                  <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div className="pt-4 text-xs font-mono text-[#5F6368]">
-            AGNAA Design Studio • 469 TNGOS Colony, Financial District, Gachibowli, Hyderabad 500032
+          {/* Single Uncluttered Hero Anchor (signage-free 2026 cover study) */}
+          <Link
+            href="/portfolio/2026/mixed-use-jali-study"
+            className="block group space-y-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72]"
+          >
+            <div className="w-full overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8">
+              <img
+                src="/projects/2026/p06-mixed-use-hero.webp"
+                alt="Mixed-use architectural facade study with terracotta jali shading"
+                decoding="async"
+                className="w-full max-h-[66vh] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#646878]">
+              <span>Mixed-Use Jali Study &middot; Hyderabad</span>
+              <span className="font-mono uppercase tracking-[0.14em] text-[10px]">
+                2026 Edition &middot; {PORTFOLIO_2026_PAGES} pages
+              </span>
+            </div>
+          </Link>
+        </section>
+
+        {/* 2. Interactive Projects Monograph (2026 Latest + Archive) */}
+        <section
+          id="projects"
+          className="border-t border-[#0F1126]/10 bg-white scroll-mt-14"
+        >
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-10 py-20 sm:py-28 space-y-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#646878]">
+                  Selected Index
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.04]">
+                  Projects
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-[#5C6070] max-w-xs">
+                Point at or focus any project to preview its plate. All 2026 commissions lead first.
+              </p>
+            </div>
+
+            <ProjectIndexShowcase items={showcaseItems} />
+          </div>
+        </section>
+
+        {/* 3. Disciplines & Practice (Warm Paper) */}
+        <section className="bg-[#F6F5F1] border-t border-[#0F1126]/8">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-10 py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-4 space-y-4">
+              <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#646878]">
+                Practice
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08]">
+                One studio,<br />four disciplines.
+              </h2>
+              <p className="text-sm leading-[1.7] text-[#5C6070] max-w-xs">
+                Trained at the School of Planning and Architecture, New Delhi, with heritage conservation experience alongside the Aga Khan Trust for Culture.
+              </p>
+            </div>
+
+            <ul className="lg:col-span-8 border-t border-[#0F1126]/18 divide-y divide-[#0F1126]/12">
+              {DISCIPLINES.map((d) => (
+                <li
+                  key={d.num}
+                  className="grid grid-cols-[28px_minmax(0,1fr)] md:grid-cols-[36px_220px_minmax(0,1fr)] gap-x-5 gap-y-1.5 py-6 items-baseline"
+                >
+                  <span className="text-[11px] font-mono font-bold text-[#1C1C72]">
+                    {d.num}
+                  </span>
+                  <h3 className="text-base font-semibold text-[#0F1126]">
+                    {d.name}
+                  </h3>
+                  <p className="col-start-2 md:col-start-auto text-sm leading-[1.65] text-[#5C6070]">
+                    {d.detail}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 4. Software, Ventures & Offline AI (Exact Official Borderless Vector Marks) */}
+        <section className="bg-white border-t border-[#0F1126]/10">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-10 py-20 sm:py-24 space-y-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#646878]">
+                  Software, Ventures &amp; AI R&amp;D &middot; 2026
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em]">
+                  Tools built in-house.
+                </h2>
+              </div>
+              <Link
+                href="/calc"
+                className="text-xs font-mono uppercase tracking-[0.14em] text-[#1C1C72] hover:underline underline-offset-4 inline-flex items-center gap-1"
+              >
+                <span>Engineering Calculators</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+
+            <ul className="border-t border-[#0F1126]/15 divide-y divide-[#0F1126]/10">
+              {PORTFOLIO_2026_VENTURES.map((v) => (
+                <li
+                  key={v.id}
+                  className="grid grid-cols-[54px_minmax(0,1fr)] md:grid-cols-[60px_190px_minmax(0,1fr)_140px] gap-x-5 gap-y-1 py-5 items-center"
+                >
+                  <div className="flex items-center justify-center">
+                    <VentureLogoMark id={v.id} />
+                  </div>
+                  <span className="text-sm font-semibold text-[#0F1126]">
+                    {v.name}
+                  </span>
+                  <span className="col-start-2 md:col-start-auto text-xs sm:text-sm text-[#5C6070]">
+                    {v.line}
+                  </span>
+                  <span className="hidden md:block text-[10px] font-mono uppercase tracking-[0.14em] text-[#646878] text-right">
+                    {v.tag}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      {/* Single Minimal Global Footer */}
+      <footer className="bg-[#F6F5F1] border-t border-[#0F1126]/10">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 py-14 flex flex-col md:flex-row justify-between gap-10 md:items-end">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3.5">
+              <AgnaaLogoMark className="w-11 h-8" />
+              <div>
+                <div className="text-sm font-extrabold tracking-[0.22em] text-[#1C1C72]">
+                  AGNAA
+                </div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#646878]">
+                  Design Studio &amp; Constructions
+                </div>
+              </div>
+            </div>
+            <div className="text-xs text-[#5C6070] space-y-0.5">
+              <div className="text-sm font-semibold text-[#0F1126]">
+                Ar. M. Sridhar Chauhan
+              </div>
+              <div>Principal Architect &middot; SPA Delhi &middot; COA Reg. CA/2023/161405</div>
+              <div className="text-[#646878] pt-1">&copy; 2026 AGNAA Design Studio</div>
+            </div>
+          </div>
+
+          <div className="text-xs sm:text-sm text-[#5C6070] md:text-right space-y-1.5">
+            <div className="font-semibold text-[#0F1126]">
+              469 TNGOs Colony, Financial District
+            </div>
+            <div>Gachibowli, Hyderabad 500032</div>
+            <div>
+              <a href="mailto:sridhar.ar@agnaa.in" className="hover:text-[#0F1126]">
+                sridhar.ar@agnaa.in
+              </a>
+              {' '}&middot;{' '}
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#0F1126]"
+              >
+                +91 88262 14348
+              </a>
+            </div>
+            <div className="pt-2 flex flex-wrap md:justify-end gap-5 text-[11px] font-mono uppercase tracking-[0.14em]">
+              <Link href="/portfolio/2026" className="text-[#1C1C72] font-semibold hover:underline underline-offset-4">
+                2026 Folio
+              </Link>
+              <Link href="/design-studio" className="hover:text-[#0F1126]">
+                All Projects
+              </Link>
+              <Link href="/blog" className="hover:text-[#0F1126]">
+                Journal
+              </Link>
+              <Link href="/calc" className="hover:text-[#0F1126]">
+                Tools
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
-
+      </footer>
     </div>
   );
 }

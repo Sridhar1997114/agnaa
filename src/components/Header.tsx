@@ -43,6 +43,7 @@ export const Header = () => {
   const isDarkPage = !isScrolled && (pathname === '/voice');
 
   const isPortal =
+    pathname === '/' ||
     pathname?.startsWith('/app') ||
     pathname?.startsWith('/admin') ||
     pathname?.startsWith('/login') ||

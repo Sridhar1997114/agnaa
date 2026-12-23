@@ -223,7 +223,7 @@ export default async function Portfolio2026ProjectPage({ params }: Params) {
           className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[#0F1126]/12 pt-8"
         >
           <Link href={`/portfolio/2026/${prev.slug}`} className="group space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#8A8E9E]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#646878]">
               Previous &middot; {String(prev.order).padStart(2, '0')}
             </span>
             <span className="block text-xl font-semibold text-[#0F1126] group-hover:text-[#1C1C72] transition-colors">
@@ -234,7 +234,7 @@ export default async function Portfolio2026ProjectPage({ params }: Params) {
             href={`/portfolio/2026/${next.slug}`}
             className="group space-y-1 md:text-right"
           >
-            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#8A8E9E]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#646878]">
               Next &middot; {String(next.order).padStart(2, '0')}
             </span>
             <span className="block text-xl font-semibold text-[#0F1126] group-hover:text-[#1C1C72] transition-colors">
@@ -243,6 +243,20 @@ export default async function Portfolio2026ProjectPage({ params }: Params) {
           </Link>
         </nav>
       </main>
+
+      <footer className="mt-20 bg-[#F6F5F1] border-t border-[#0F1126]/10">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 py-10 flex flex-col sm:flex-row justify-between gap-4 sm:items-end text-xs text-[#5C6070]">
+          <div className="space-y-0.5">
+            <div className="font-semibold text-[#0F1126]">AGNAA Design Studio &amp; Constructions</div>
+            <div>Ar. M. Sridhar Chauhan &middot; COA Reg. CA/2023/161405</div>
+          </div>
+          <div className="sm:text-right space-x-5 font-mono text-[11px] uppercase tracking-[0.14em]">
+            <Link href="/" className="hover:text-[#0F1126]">Home</Link>
+            <Link href="/portfolio/2026" className="text-[#1C1C72] font-semibold hover:underline underline-offset-4">2026 Folio</Link>
+            <Link href="/design-studio" className="hover:text-[#0F1126]">All Projects</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

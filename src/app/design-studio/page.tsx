@@ -65,6 +65,7 @@ const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
 export default function DesignStudioPage() {
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineType>('All Disciplines');
   const [activeYear, setActiveYear] = useState<YearFilter>('All Years');
+  const [viewMode, setViewMode] = useState<'index' | 'grid'>('index');
   const [searchQuery, setSearchQuery] = useState('');
 
   const allRows = useMemo<UnifiedRow[]>(() => {
@@ -272,8 +273,30 @@ export default function DesignStudioPage() {
               </button>
             );
           })}
-          <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8E9E]">
-            {filteredRows.length} projects
+          <span className="ml-auto flex items-center gap-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#646878]">
+              {filteredRows.length} projects
+            </span>
+            <span className="flex items-center gap-1 rounded-full border border-[#0F1126]/12 p-0.5 text-[10px] font-mono uppercase tracking-[0.12em]" role="group" aria-label="View mode">
+              <button
+                onClick={() => setViewMode('index')}
+                aria-pressed={viewMode === 'index'}
+                className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                  viewMode === 'index' ? 'bg-[#0F1126] text-white' : 'text-[#646878] hover:text-[#0F1126]'
+                }`}
+              >
+                Index
+              </button>
+              <button
+                onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
+                className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                  viewMode === 'grid' ? 'bg-[#0F1126] text-white' : 'text-[#646878] hover:text-[#0F1126]'
+                }`}
+              >
+                Grid
+              </button>
+            </span>
           </span>
         </div>
       </section>
@@ -294,69 +317,108 @@ export default function DesignStudioPage() {
               </span>
             </div>
 
-            <ul className="border-t border-[#0F1126]/20 divide-y divide-[#0F1126]/10">
-              {group.items.map((item) => (
-                <li key={item.id}>
+            {viewMode === 'grid' ? (
+              <div className="border-t border-[#0F1126]/15 pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+                {group.items.map((item) => (
                   <Link
+                    key={item.id}
                     href={item.href}
-                    className="group grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1.6fr)_150px_180px_118px_24px] gap-x-5 gap-y-1 py-3.5 items-center hover:bg-[#F6F5F1]/70 transition-colors -mx-3 px-3 rounded-lg"
+                    className="group block space-y-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72]"
                   >
-                    <div className="hidden md:flex w-14 h-10 overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8 shrink-0 items-center justify-center">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8 flex items-center justify-center">
                       {item.thumb ? (
                         <img
                           src={item.thumb}
-                          alt=""
-                          loading="lazy"
+                          alt={item.title}
                           decoding="async"
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
                         />
-                      ) : item.order ? (
-                        <span className="text-[10px] font-mono font-bold text-[#1C1C72]">
-                          {String(item.order).padStart(2, '0')}
-                        </span>
                       ) : (
-                        <span className="text-[9px] font-mono uppercase tracking-widest text-[#8A8E9E]">
-                          {item.isSoftware ? 'SYS' : 'DOC'}
+                        <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#646878]">
+                          {item.order ? String(item.order).padStart(2, '0') : item.isSoftware ? 'SYSTEM' : 'STUDY'}
                         </span>
                       )}
                     </div>
-
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        {item.is2026 && item.order && (
-                          <span className="md:hidden text-[10px] font-mono font-bold text-[#1C1C72]">
-                            {String(item.order).padStart(2, '0')}
-                          </span>
-                        )}
-                        <span className="text-sm sm:text-[15px] font-semibold text-[#0F1126] group-hover:text-[#1C1C72] transition-colors truncate">
+                    <div className="space-y-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-sm font-semibold text-[#0F1126] group-hover:text-[#1C1C72] transition-colors truncate">
                           {item.title}
                         </span>
+                        <span className="text-[10px] font-mono uppercase tracking-[0.1em] text-[#646878] shrink-0">
+                          {item.yearLabel}
+                        </span>
                       </div>
-                      <div className="text-xs text-[#8A8E9E] truncate mt-0.5">
-                        {item.scope}
+                      <div className="text-xs text-[#5C6070] truncate">
+                        {item.discipline} &middot; {item.location}
                       </div>
                     </div>
-
-                    <span className="hidden md:block text-xs text-[#5C6070] truncate">
-                      {item.discipline}
-                    </span>
-
-                    <span className="hidden md:block text-xs text-[#5C6070] truncate">
-                      {item.location}
-                    </span>
-
-                    <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#8A8E9E] md:text-right whitespace-nowrap">
-                      {item.yearLabel}
-                    </span>
-
-                    <ArrowUpRight
-                      size={14}
-                      className="hidden md:block text-[#8A8E9E] group-hover:text-[#1C1C72] transition-colors justify-self-end"
-                    />
                   </Link>
-                </li>
-              ))}
-            </ul>
+                ))}
+              </div>
+            ) : (
+              <ul className="border-t border-[#0F1126]/20 divide-y divide-[#0F1126]/10">
+                {group.items.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      className="group grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1.6fr)_150px_180px_118px_24px] gap-x-5 gap-y-1 py-3.5 items-center hover:bg-[#F6F5F1]/70 transition-colors -mx-3 px-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C72]"
+                    >
+                      <div className="hidden md:flex w-14 h-10 overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8 shrink-0 items-center justify-center">
+                        {item.thumb ? (
+                          <img
+                            src={item.thumb}
+                            alt=""
+                            decoding="async"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : item.order ? (
+                          <span className="text-[10px] font-mono font-bold text-[#1C1C72]">
+                            {String(item.order).padStart(2, '0')}
+                          </span>
+                        ) : (
+                          <span className="text-[9px] font-mono uppercase tracking-widest text-[#646878]">
+                            {item.isSoftware ? 'SYS' : 'DOC'}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          {item.is2026 && item.order && (
+                            <span className="md:hidden text-[10px] font-mono font-bold text-[#1C1C72]">
+                              {String(item.order).padStart(2, '0')}
+                            </span>
+                          )}
+                          <span className="text-sm sm:text-[15px] font-semibold text-[#0F1126] group-hover:text-[#1C1C72] transition-colors truncate">
+                            {item.title}
+                          </span>
+                        </div>
+                        <div className="text-xs text-[#646878] truncate mt-0.5">
+                          {item.scope}
+                        </div>
+                      </div>
+
+                      <span className="hidden md:block text-xs text-[#5C6070] truncate">
+                        {item.discipline}
+                      </span>
+
+                      <span className="hidden md:block text-xs text-[#5C6070] truncate">
+                        {item.location}
+                      </span>
+
+                      <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#646878] md:text-right whitespace-nowrap">
+                        {item.yearLabel}
+                      </span>
+
+                      <ArrowUpRight
+                        size={14}
+                        className="hidden md:block text-[#646878] group-hover:text-[#1C1C72] transition-colors justify-self-end"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         ))}
 
