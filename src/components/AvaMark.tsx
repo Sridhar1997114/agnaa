@@ -18,7 +18,7 @@ export function AvaMark({
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 128 128"
+      viewBox="0 32 128 64"
       fill="none"
       role="img"
       aria-label={label}

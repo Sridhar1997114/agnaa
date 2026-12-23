@@ -1,15 +1,9 @@
 /**
  * Single source of truth for AVA v2 installer downloads.
  *
- * Source binaries on workstation:
- * - Windows Web Setup (14.8 MB): D:\OPEN AI WHISPER\ava\version 2\AVA-Web-Setup.exe
- * - Windows Full Offline Setup (685 MB): D:\OPEN AI WHISPER\ava\version 2\AVA-Setup.exe
- * - macOS Lite DMG (Apple Silicon): built by .github/workflows/build-ava-v2.yml
- *
- * Note: .gitignore and .vercelignore currently exclude *.exe files, and 685 MB
- * exceeds GitHub's 100 MB git limit and Vercel static deployment limits.
- * Set the NEXT_PUBLIC_AVA_* env vars (or replace the fallback paths below)
- * once hosted on GitHub Releases, Cloudflare R2, or Vercel Blob.
+ * Branded agnaa.in URLs redirect via next.config.mjs to the GitHub Release CDN
+ * on Sridhar1997114/agnaa (tag: ava-v2.0). Override via NEXT_PUBLIC_AVA_* env
+ * vars on Vercel if migrating binaries to Cloudflare R2 or Vercel Blob.
  */
 
 export interface AvaInstallerAsset {
@@ -20,10 +14,10 @@ export interface AvaInstallerAsset {
   note?: string;
 }
 
-const macDmgUrl = process.env.NEXT_PUBLIC_AVA_MACOS_DMG_URL?.trim() || '';
-
 export const AVA_RELEASE_TAG = 'ava-v2.0';
 export const AVA_RELEASE_BASE = `https://github.com/Sridhar1997114/agnaa/releases/download/${AVA_RELEASE_TAG}`;
+
+const macDmgUrl = process.env.NEXT_PUBLIC_AVA_MACOS_DMG_URL?.trim() || '';
 
 export const AVA_RELEASES = {
   version: 'v2.0',
@@ -35,7 +29,7 @@ export const AVA_RELEASES = {
     sizeLabel: '14.8 MB',
     url:
       process.env.NEXT_PUBLIC_AVA_WINDOWS_WEB_URL?.trim() ||
-      `${AVA_RELEASE_BASE}/AVA-Web-Setup.exe`,
+      '/downloads/AVA-Web-Setup.exe',
     available: true,
     note: 'Installs AVA + downloads local Parakeet AI model during setup',
   } satisfies AvaInstallerAsset,
@@ -44,7 +38,7 @@ export const AVA_RELEASES = {
     sizeLabel: '685 MB',
     url:
       process.env.NEXT_PUBLIC_AVA_WINDOWS_OFFLINE_URL?.trim() ||
-      `${AVA_RELEASE_BASE}/AVA-Setup.exe`,
+      '/downloads/AVA-Setup.exe',
     available: true,
     note: 'Self-contained offline installer with Parakeet AI model pre-bundled',
   } satisfies AvaInstallerAsset,

@@ -45,7 +45,7 @@ const PILLARS = [
     iconWrap: 'bg-[#6B25D6]/20 border-[#6B25D6]/40 text-[#C4A8FF]',
     title: 'Beats Paid Apps',
     description:
-      'Powered by Rust + NVIDIA Parakeet AI (~270ms latency, 25 languages, smart punctuation & formatting, works inside Word, Chrome, WhatsApp, AutoCAD, VS Code & every app).',
+      'Powered by Rust + NVIDIA Parakeet AI (~270ms latency, 25 languages, smart punctuation & formatting, works inside WhatsApp, Gmail, Slack, Docs, Notion, VS Code & every app).',
   },
   {
     id: 'private',
@@ -147,7 +147,7 @@ export function AvaHero({ children }: { children?: React.ReactNode }) {
               </div>
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                 <span className="text-[15px] font-medium tracking-[0.01em] text-white">
-                  AVA by AGNAA™
+                  AVA — AGNAA VOICE AGENT
                 </span>
                 <span className="text-[12px] font-mono text-[#9AA3B8]">
                   Desktop AI Voice-to-Text · Agnaa Design Studio

@@ -61,6 +61,26 @@ const nextConfig = {
         destination: '/design-studio',
         permanent: true,
       },
+      {
+        source: '/ava',
+        destination: '/voice',
+        permanent: false,
+      },
+      {
+        source: '/downloads/AVA-Web-Setup.exe',
+        destination: 'https://github.com/Sridhar1997114/agnaa/releases/download/ava-v2.0/AVA-Web-Setup.exe',
+        permanent: false,
+      },
+      {
+        source: '/downloads/AVA-Setup.exe',
+        destination: 'https://github.com/Sridhar1997114/agnaa/releases/download/ava-v2.0/AVA-Setup.exe',
+        permanent: false,
+      },
+      {
+        source: '/downloads/AVA-v2.0-macOS-Lite.dmg',
+        destination: 'https://github.com/Sridhar1997114/agnaa/releases/download/ava-v2.0/AVA-v2.0-macOS-Lite.dmg',
+        permanent: false,
+      },
     ];
   },
 };
