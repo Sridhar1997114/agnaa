@@ -16,6 +16,7 @@ import {
   ProjectIndexShowcase,
   type ShowcaseItem,
 } from '@/components/portfolio/ProjectIndexShowcase';
+import { AvaHero } from '@/components/home/AvaHero';
 
 const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
   'Hi Ar. Sridhar, I found AGNAA.in and would like to discuss a project.'
@@ -136,7 +137,47 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#0F1126] font-sans antialiased">
-      {/* Single Minimal Global Chrome */}
+      {/* Prominent AVA by AGNAA™ Hero right at the top on load */}
+      <AvaHero>
+        <div className="border-b border-white/10">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
+            <Link
+              href="/"
+              className="flex items-center gap-2.5 text-white shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DA8FF]"
+            >
+              <span className="brightness-0 invert">
+                <AgnaaLogoMark className="w-6 h-[18px]" />
+              </span>
+              <span className="font-semibold">AGNAA</span>
+            </Link>
+
+            <nav className="flex items-center gap-4 sm:gap-7 shrink-0" aria-label="Hero primary navigation">
+              <Link href="/portfolio/2026" className="text-white/90 font-semibold hover:text-white transition-colors">
+                2026
+              </Link>
+              <Link href="/design-studio" className="text-[#9AA3B8] hover:text-white transition-colors">
+                Projects
+              </Link>
+              <Link href="/constructions" className="hidden sm:inline text-[#9AA3B8] hover:text-white transition-colors">
+                Build
+              </Link>
+              <Link href="/calc" className="hidden md:inline text-[#9AA3B8] hover:text-white transition-colors">
+                Tools
+              </Link>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.1] hover:bg-white/[0.18] border border-white/15 text-white transition-colors"
+              >
+                Inquire
+              </a>
+            </nav>
+          </div>
+        </div>
+      </AvaHero>
+
+      {/* Single Minimal Global Chrome (sticks smoothly once scrolled past AVA Hero) */}
       <header className="sticky top-0 z-40 border-b border-[#0F1126]/10 bg-white/92 backdrop-blur-md">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
           <Link
@@ -180,9 +221,9 @@ export default function HomePage() {
               <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#646878]">
                 Architecture &middot; Construction &middot; Interiors &middot; Software &middot; Hyderabad
               </div>
-              <h1 className="text-[clamp(40px,5.6vw,78px)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#0F1126]">
+              <h2 className="text-[clamp(40px,5.6vw,78px)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#0F1126]">
                 Spaces drawn<br />to be built.
-              </h1>
+              </h2>
             </div>
 
             <div className="lg:col-span-4 space-y-6">
