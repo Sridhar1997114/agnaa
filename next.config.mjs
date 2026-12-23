@@ -36,6 +36,13 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
+      {
+        source: '/downloads/AVA-Web-Setup.exe',
+        headers: [
+          { key: 'Content-Disposition', value: 'attachment; filename="AVA-Web-Setup.exe"' },
+          { key: 'Content-Type', value: 'application/octet-stream' },
+        ],
+      },
     ];
   },
   async redirects() {
@@ -64,11 +71,6 @@ const nextConfig = {
       {
         source: '/ava',
         destination: '/voice',
-        permanent: false,
-      },
-      {
-        source: '/downloads/AVA-Web-Setup.exe',
-        destination: 'https://github.com/Sridhar1997114/agnaa/releases/download/ava-v2.0/AVA-Web-Setup.exe',
         permanent: false,
       },
       {

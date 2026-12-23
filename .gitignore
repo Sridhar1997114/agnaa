@@ -74,4 +74,5 @@ integrations/
 # Additional build artifacts and large binaries
 /.next_3001/
 public/downloads/*.exe
+!public/downloads/AVA-Web-Setup.exe
 public/downloads/Agnaa-Voice-*.zip
