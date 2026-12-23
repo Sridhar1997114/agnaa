@@ -16,7 +16,7 @@ import {
   ProjectIndexShowcase,
   type ShowcaseItem,
 } from '@/components/portfolio/ProjectIndexShowcase';
-import { AvaHero } from '@/components/home/AvaHero';
+import { AvaLaunchButton, AvaSpotlightCard } from '@/components/home/AvaSpotlightCard';
 
 const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
   'Hi Ar. Sridhar, I found AGNAA.in and would like to discuss a project.'
@@ -148,45 +148,40 @@ export default function HomePage() {
             <span className="font-semibold">AGNAA</span>
           </Link>
 
-          <nav className="flex items-center gap-3 sm:gap-7 shrink-0" aria-label="Primary navigation">
-            <Link href="/voice" className="text-[#0F1126] font-semibold hover:text-[#2264E5] transition-colors">
-              Voice
-            </Link>
-            <Link href="/portfolio/2026" className="text-[#5C6070] hover:text-[#0F1126] transition-colors">
+          <nav className="flex items-center gap-2.5 sm:gap-6 shrink-0" aria-label="Primary navigation">
+            <Link href="/portfolio/2026" className="text-[#0F1126] font-semibold hover:text-[#1C1C72] transition-colors">
               2026
             </Link>
-            <Link href="/design-studio" className="text-[#5C6070] hover:text-[#0F1126] transition-colors">
+            <Link href="/design-studio" className="hidden sm:inline text-[#5C6070] hover:text-[#0F1126] transition-colors">
               Projects
             </Link>
-            <Link href="/constructions" className="hidden sm:inline text-[#5C6070] hover:text-[#0F1126] transition-colors">
+            <Link href="/constructions" className="hidden md:inline text-[#5C6070] hover:text-[#0F1126] transition-colors">
               Build
             </Link>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
+              className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
             >
               Inquire
             </a>
+            <AvaLaunchButton />
           </nav>
         </div>
       </header>
 
-      {/* Calm Pure-White Apple-Style AVA Hero */}
-      <AvaHero />
-
       <main>
-        {/* 1. Quiet Editorial Hero */}
+        {/* 1. Quiet Editorial Hero — AGNAA Design Studio leads */}
         <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-14 sm:pt-20 pb-16 sm:pb-24 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-5">
               <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#646878]">
                 Architecture &middot; Construction &middot; Interiors &middot; Software &middot; Hyderabad
               </div>
-              <h2 className="text-[clamp(40px,5.6vw,78px)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#0F1126]">
+              <h1 className="text-[clamp(40px,5.6vw,78px)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#0F1126]">
                 Spaces drawn<br />to be built.
-              </h2>
+              </h1>
             </div>
 
             <div className="lg:col-span-4 space-y-6">
@@ -391,6 +386,9 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      {/* Closable AVA — AGNAA Voice Agent image card */}
+      <AvaSpotlightCard />
     </div>
   );
 }
