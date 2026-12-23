@@ -17,25 +17,66 @@ import {
   StudioProject 
 } from '@/data/studioProjects';
 import { OPEN_STUDIO_TOOLS } from '@/data/openTools';
+import {
+  PORTFOLIO_2026_PDF_URL,
+  PORTFOLIO_2026_PDF_SIZE,
+  PORTFOLIO_2026_PROJECTS,
+} from '@/data/portfolio2026';
+
+type ArchiveYearFilter = 'All Archive' | '2023–2024' | '2020–2022' | 'Ongoing';
+
+const ARCHIVE_YEAR_TABS: ArchiveYearFilter[] = ['All Archive', '2023–2024', '2020–2022', 'Ongoing'];
+
+const ARCHIVE_YEAR_META: Record<Exclude<ArchiveYearFilter, 'All Archive'>, { label: string; subtitle: string }> = {
+  '2023–2024': { label: '2023–2024', subtitle: 'Villas, Towers, Commercial & Interiors' },
+  '2020–2022': { label: '2020–2022', subtitle: 'Civic Masterplans, Heritage & Healthcare' },
+  Ongoing: { label: 'Ongoing', subtitle: 'Multi-Year Films, Software & AI Systems' },
+};
+
+function getArchiveBucket(year: string): Exclude<ArchiveYearFilter, 'All Archive'> {
+  const y = year.trim();
+  if (y.includes('Present') || (y.includes('2026') && (y.includes('–') || y.includes('-')))) {
+    return 'Ongoing';
+  }
+  if (y.includes('2024') || y.endsWith('2023') || y === '2023') {
+    return '2023–2024';
+  }
+  return '2020–2022';
+}
 
 export default function DesignStudioPage() {
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineType>('All Disciplines');
+  const [activeArchiveYear, setActiveArchiveYear] = useState<ArchiveYearFilter>('All Archive');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<StudioProject | null>(null);
 
-  // Filter curated showcases
-  const filteredBento = useMemo(() => {
-    if (activeDiscipline === 'All Disciplines') return BENTO_SHOWCASES;
-    return BENTO_SHOWCASES.filter(p => p.discipline === activeDiscipline);
-  }, [activeDiscipline]);
+  // Filter curated archive showcases grouped cleanly by year bucket
+  const groupedArchive = useMemo(() => {
+    const order: Exclude<ArchiveYearFilter, 'All Archive'>[] = ['2023–2024', '2020–2022', 'Ongoing'];
+    return order
+      .filter((b) => activeArchiveYear === 'All Archive' || activeArchiveYear === b)
+      .map((bucket) => ({
+        bucket,
+        meta: ARCHIVE_YEAR_META[bucket],
+        items: BENTO_SHOWCASES.filter(
+          (p) =>
+            getArchiveBucket(p.year) === bucket &&
+            (activeDiscipline === 'All Disciplines' || p.discipline === activeDiscipline)
+        ),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [activeDiscipline, activeArchiveYear]);
 
-  // Filter Master Ledger
+  // Filter Master Ledger (existing 2020–2024 & ongoing archive)
   const filteredLedger = useMemo(() => {
     return MASTER_STUDIO_REGISTRY.filter(item => {
       const matchesCategory = 
         activeDiscipline === 'All Disciplines' 
           ? true 
           : item.discipline === activeDiscipline;
+
+      const matchesYear =
+        activeArchiveYear === 'All Archive' || getArchiveBucket(item.year) === activeArchiveYear;
 
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch = 
@@ -44,11 +85,23 @@ export default function DesignStudioPage() {
         item.clientOrContext.toLowerCase().includes(q) ||
         item.location.toLowerCase().includes(q) ||
         item.type.toLowerCase().includes(q) ||
+        item.year.toLowerCase().includes(q) ||
         (item.tag && item.tag.toLowerCase().includes(q));
 
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesYear && matchesSearch;
     });
-  }, [activeDiscipline, searchQuery]);
+  }, [activeDiscipline, activeArchiveYear, searchQuery]);
+
+  const groupedLedger = useMemo(() => {
+    const order: Exclude<ArchiveYearFilter, 'All Archive'>[] = ['2023–2024', '2020–2022', 'Ongoing'];
+    return order
+      .map((bucket) => ({
+        bucket,
+        meta: ARCHIVE_YEAR_META[bucket],
+        items: filteredLedger.filter((item) => getArchiveBucket(item.year) === bucket),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [filteredLedger]);
 
   const connectOnWhatsApp = (project: StudioProject) => {
     const text = `Hi Ar. Sridhar, I was reviewing the "${project.title}" (${project.discipline} • ${project.location}) on the AGNAA Design Studio. I would like to consult with you on a similar commission.`;
@@ -102,17 +155,27 @@ export default function DesignStudioPage() {
               <ArrowUpRight size={15} />
             </button>
 
+            <Link
+              href="/portfolio/2026"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white border border-[#1C1C72]/25 text-xs font-bold uppercase tracking-wider text-[#1C1C72] hover:border-[#7B2DBF] hover:text-[#7B2DBF] transition-all shadow-sm"
+            >
+              <Sparkles size={15} className="text-[#7B2DBF]" />
+              <span>2026 Selected Works ({PORTFOLIO_2026_PROJECTS.length})</span>
+              <ArrowUpRight size={14} />
+            </Link>
+
             <a
-              href="#open-tools"
+              href={PORTFOLIO_2026_PDF_URL}
+              download="AGNAA_2026_Selected_Works_Portfolio.pdf"
               className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white border border-slate-200/90 text-xs font-bold uppercase tracking-wider text-[#1C1C72] hover:border-[#7B2DBF] transition-all shadow-sm"
             >
               <Download size={15} className="text-[#7B2DBF]" />
-              <span>Open Instruments & Drawing Archive</span>
+              <span>2026 PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
             </a>
 
             <div className="inline-flex items-center gap-2 px-5 py-4 rounded-full bg-[#F5F5F7] border border-slate-200 text-xs font-mono font-bold uppercase tracking-wider text-[#1C1C72] shadow-sm">
               <CheckCircle2 size={16} className="text-[#2563EB]" />
-              <span>{MASTER_STUDIO_REGISTRY.length} Documented Commissions</span>
+              <span>{MASTER_STUDIO_REGISTRY.length} Archive Works</span>
             </div>
           </div>
         </header>
@@ -198,30 +261,84 @@ export default function DesignStudioPage() {
           </div>
         </section>
 
-        {/* ── 3. INTERACTIVE DISCIPLINARY SEGMENTED TABS ── */}
-        <section id="selected-showcases" className="space-y-8 scroll-mt-28">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-6">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C72]/5 text-[#1C1C72] text-[10px] font-mono font-bold uppercase tracking-widest mb-2 border border-black/[0.08]">
-                <Sparkles size={12} className="text-[#7B2DBF]" /> Curated Commissions
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-bold text-[#1C1C72] tracking-[-0.03em]">
-                Selected Works.
-              </h2>
+        {/* ── 3. SEPARATE 2026 EDITION LINK + CLEAN YEAR-GROUPED ARCHIVE ── */}
+        <section className="rounded-3xl border border-black/[0.08] bg-[#F6F5F1] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-[#7B2DBF]">
+              Separate Annual Edition &middot; Live &amp; Active
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0F1126]">
+              2026 Selected Works Portfolio
+            </h2>
+            <p className="text-sm text-[#5C6070] leading-relaxed">
+              Our 2026 healthcare, residential, renovation, and campus interior commissions live in their own clean standalone portfolio — separate from the 2020–2024 studio archive below.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/portfolio/2026"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white text-xs font-bold tracking-tight transition-colors"
+            >
+              <span>Open 2026 Portfolio</span>
+              <ArrowUpRight size={15} />
+            </Link>
+            <a
+              href={PORTFOLIO_2026_PDF_URL}
+              download="AGNAA_2026_Selected_Works_Portfolio.pdf"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-black/[0.12] hover:border-[#7B2DBF] text-[#0F1126] text-xs font-bold transition-colors"
+            >
+              <Download size={14} className="text-[#7B2DBF]" />
+              <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
+            </a>
+          </div>
+        </section>
+
+        <section id="selected-showcases" className="space-y-10 scroll-mt-28">
+          <div className="flex flex-col gap-5 border-b border-slate-200 pb-6">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C72]/5 text-[#1C1C72] text-[10px] font-mono font-bold uppercase tracking-widest mb-2 border border-black/[0.08]">
+                  <Sparkles size={12} className="text-[#7B2DBF]" /> Prior Studio Archive (2020–2024)
+                </span>
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#1C1C72] tracking-[-0.03em]">
+                  Archive by Year.
+                </h2>
+              </div>
+
+              {/* Clean Archive Year Switcher */}
+              <div className="flex flex-wrap items-center gap-1.5 bg-[#F5F5F7] p-1.5 rounded-2xl border border-slate-200">
+                {ARCHIVE_YEAR_TABS.map((yr) => {
+                  const isSelected = activeArchiveYear === yr;
+                  return (
+                    <button
+                      key={yr}
+                      onClick={() => setActiveArchiveYear(yr)}
+                      className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#1C1C72] text-white shadow-sm'
+                          : 'text-slate-600 hover:text-[#1C1C72] hover:bg-white/80'
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Segmented Discipline Switcher */}
-            <div className="flex flex-wrap items-center gap-2 bg-[#F5F5F7] p-1.5 rounded-2xl border border-slate-200">
+            <div className="flex flex-wrap items-center gap-2">
               {CATEGORIES.map((cat) => {
                 const isSelected = activeDiscipline === cat;
                 return (
                   <button
                     key={cat}
                     onClick={() => setActiveDiscipline(cat)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#1C1C72] text-white shadow-md'
-                        : 'text-slate-600 hover:text-[#1C1C72] hover:bg-white/80'
+                        ? 'bg-[#7B2DBF] text-white border-[#7B2DBF]'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-[#1C1C72]/40 hover:text-[#1C1C72]'
                     }`}
                   >
                     {cat}
@@ -231,83 +348,93 @@ export default function DesignStudioPage() {
             </div>
           </div>
 
-          {/* Selected Commissions Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px] sm:auto-rows-[340px]">
-            {filteredBento.map((card, idx) => (
-              <motion.div
-                key={card.id}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.04 }}
-                onClick={() => setSelectedProject(card)}
-                className={`group relative rounded-[32px] sm:rounded-[36px] bg-[#F5F5F7] p-2 sm:p-2.5 border border-slate-200/90 hover:border-[#7B2DBF]/50 shadow-[0_10px_30px_rgba(28,28,114,0.06)] hover:shadow-[0_25px_60px_rgba(123,45,191,0.16)] transition-all duration-500 flex flex-col justify-end cursor-pointer ${card.bentoSpan || 'col-span-1 row-span-1'}`}
-              >
-                {/* Inner Shell with Image & Multi-Stop Scrim */}
-                <div className="relative w-full h-full rounded-[calc(32px-8px)] sm:rounded-[calc(36px-10px)] overflow-hidden bg-slate-950 flex flex-col justify-end p-6 sm:p-8">
-                  {card.image ? (
-                    <div className="absolute inset-0 z-0 overflow-hidden bg-slate-950">
-                      <img 
-                        src={card.image} 
-                        alt={card.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-out"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 via-45% to-transparent opacity-95 group-hover:opacity-90 transition-opacity" />
-                      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-transparent to-transparent opacity-60" />
+          {/* Year-Separated Archive Commissions Grids */}
+          {groupedArchive.map((group) => (
+            <div key={group.bucket} className="space-y-6">
+              <div className="flex items-baseline gap-4 border-b border-black/[0.08] pb-3">
+                <span className="text-2xl sm:text-3xl font-bold font-mono tracking-[-0.03em] text-[#1C1C72]">
+                  {group.meta.label}
+                </span>
+                <span className="text-xs sm:text-sm text-slate-500 font-medium">
+                  {group.meta.subtitle} &middot; {group.items.length} curated
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px] sm:auto-rows-[340px]">
+                {group.items.map((card, idx) => (
+                  <motion.div
+                    key={card.id}
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: idx * 0.04 }}
+                    onClick={() => setSelectedProject(card)}
+                    className={`group relative rounded-[32px] sm:rounded-[36px] bg-[#F5F5F7] p-2 sm:p-2.5 border border-slate-200/90 hover:border-[#7B2DBF]/50 shadow-[0_10px_30px_rgba(28,28,114,0.06)] hover:shadow-[0_25px_60px_rgba(123,45,191,0.16)] transition-all duration-500 flex flex-col justify-end cursor-pointer ${activeArchiveYear === 'All Archive' ? (card.bentoSpan || 'col-span-1 row-span-1') : 'col-span-1 row-span-1'}`}
+                  >
+                    <div className="relative w-full h-full rounded-[calc(32px-8px)] sm:rounded-[calc(36px-10px)] overflow-hidden bg-slate-950 flex flex-col justify-end p-6 sm:p-8">
+                      {card.image ? (
+                        <div className="absolute inset-0 z-0 overflow-hidden bg-slate-950">
+                          <img
+                            src={card.image}
+                            alt={card.title}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-out"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 via-45% to-transparent opacity-95 group-hover:opacity-90 transition-opacity" />
+                          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-transparent to-transparent opacity-60" />
+                        </div>
+                      ) : (
+                        <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1C1C72] to-[#7B2DBF] flex items-center justify-center p-8">
+                          <Code2 size={64} className="text-white/20" />
+                        </div>
+                      )}
+
+                      <div className="absolute top-5 left-5 right-5 z-10 flex items-center justify-between text-[11px] pointer-events-none">
+                        <span className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-white/60 text-[#1C1C72] font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#7B2DBF]" />
+                          <span>{card.tag || card.discipline}</span>
+                        </span>
+
+                        <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[#1C1C72] font-bold text-[10px] border border-white/60 shadow-sm">
+                          {card.year}
+                        </span>
+                      </div>
+
+                      <div className="relative z-10 space-y-2 mt-auto">
+                        <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-blue-200 drop-shadow-sm">
+                          {card.clientOrContext} • {card.location}
+                        </div>
+
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight group-hover:text-blue-100 transition-colors leading-tight drop-shadow-md">
+                          {card.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed line-clamp-2 max-w-xl drop-shadow-sm">
+                          {card.scope}
+                        </p>
+
+                        <div className="pt-2 flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold text-purple-200 truncate hidden sm:inline">
+                            {card.bentoHighlight}
+                          </span>
+
+                          <Link
+                            href={`/design-studio/${card.id}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1C1C72] text-xs font-black shadow-lg hover:bg-[#7B2DBF] hover:text-white transition-all transform hover:scale-105 shrink-0 ml-auto z-20 cursor-pointer"
+                          >
+                            <FileText size={13} />
+                            <span>Dossier ↗</span>
+                          </Link>
+                        </div>
+                      </div>
                     </div>
-                  ) : (
-                    <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1C1C72] to-[#7B2DBF] flex items-center justify-center p-8">
-                      <Code2 size={64} className="text-white/20" />
-                    </div>
-                  )}
-
-                  {/* Top Glass Badges */}
-                  <div className="absolute top-5 left-5 right-5 z-10 flex items-center justify-between text-[11px] pointer-events-none">
-                    <span className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-white/60 text-[#1C1C72] font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#7B2DBF]" />
-                      <span>{card.tag || card.discipline}</span>
-                    </span>
-
-                    <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[#1C1C72] font-bold text-[10px] border border-white/60 shadow-sm">
-                      {card.year}
-                    </span>
-                  </div>
-
-                  {/* Bottom Typography & Action Bar */}
-                  <div className="relative z-10 space-y-2 mt-auto">
-                    <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-blue-200 drop-shadow-sm">
-                      {card.clientOrContext} • {card.location}
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight group-hover:text-blue-100 transition-colors leading-tight drop-shadow-md">
-                      {card.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed line-clamp-2 max-w-xl drop-shadow-sm">
-                      {card.scope}
-                    </p>
-
-                    <div className="pt-2 flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-purple-200 truncate hidden sm:inline">
-                        {card.bentoHighlight}
-                      </span>
-
-                      <Link
-                        href={`/design-studio/${card.id}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1C1C72] text-xs font-black shadow-lg hover:bg-[#7B2DBF] hover:text-white transition-all transform hover:scale-105 shrink-0 ml-auto z-20 cursor-pointer"
-                      >
-                        <FileText size={13} />
-                        <span>Dossier ↗</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
 
         {/* ── 4. FREE OPEN SOFTWARE & A2 ARCHITECTURAL SHEETS (USER HIGHLIGHT) ── */}
@@ -445,65 +572,81 @@ export default function DesignStudioPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredLedger.map((item) => (
-                    <tr 
-                      key={item.id}
-                      onClick={() => setSelectedProject(item)}
-                      className="hover:bg-slate-50/80 transition-colors cursor-pointer group"
-                    >
-                      <td className="py-4 px-6">
-                        <div className="flex items-center gap-3">
-                          {item.image ? (
-                            <img 
-                              src={item.image} 
-                              alt={item.title} 
-                              className="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0" 
-                            />
-                          ) : (
-                            <div className="w-10 h-10 rounded-xl bg-[#F5F5F7] text-[#1C1C72] flex items-center justify-center font-bold shrink-0">
-                              <Layers size={16} />
-                            </div>
-                          )}
-                          <div>
-                            <div className="font-black text-sm text-[#1C1C72] group-hover:text-[#7B2DBF] transition-colors">
-                              {item.title}
-                            </div>
-                            <div className="text-[11px] text-slate-500 font-medium truncate max-w-md">
-                              {item.scope}
-                            </div>
+                  {groupedLedger.map((group) => (
+                    <React.Fragment key={group.bucket}>
+                      <tr className="bg-[#F8F9FA] border-y border-black/[0.06]">
+                        <td colSpan={6} className="py-2.5 px-6">
+                          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em]">
+                            <span className="font-bold text-[#1C1C72]">
+                              {group.meta.label} &mdash; {group.meta.subtitle}
+                            </span>
+                            <span className="text-slate-500">
+                              {group.items.length} {group.items.length === 1 ? 'entry' : 'entries'}
+                            </span>
                           </div>
-                        </div>
-                      </td>
-
-                      <td className="py-4 px-6">
-                        <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-[#1C1C72] border border-slate-200">
-                          {item.discipline}
-                        </span>
-                      </td>
-
-                      <td className="py-4 px-6 text-slate-700">
-                        {item.clientOrContext}
-                      </td>
-
-                      <td className="py-4 px-6 text-slate-500">
-                        {item.location}
-                      </td>
-
-                      <td className="py-4 px-6 text-slate-500 font-mono">
-                        {item.year}
-                      </td>
-
-                      <td className="py-4 px-6 text-right">
-                        <Link
-                          href={`/design-studio/${item.id}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] group-hover:bg-[#1C1C72] text-[#1C1C72] group-hover:text-white text-[11px] font-mono font-bold transition-all"
+                        </td>
+                      </tr>
+                      {group.items.map((item) => (
+                        <tr
+                          key={item.id}
+                          onClick={() => setSelectedProject(item)}
+                          className="hover:bg-slate-50/80 transition-colors cursor-pointer group"
                         >
-                          <span>Inspect</span>
-                          <ArrowUpRight size={12} />
-                        </Link>
-                      </td>
-                    </tr>
+                          <td className="py-4 px-6">
+                            <div className="flex items-center gap-3">
+                              {item.image ? (
+                                <img
+                                  src={item.image}
+                                  alt={item.title}
+                                  className="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
+                                />
+                              ) : (
+                                <div className="w-10 h-10 rounded-xl bg-[#F5F5F7] text-[#1C1C72] flex items-center justify-center font-bold shrink-0">
+                                  <Layers size={16} />
+                                </div>
+                              )}
+                              <div>
+                                <div className="font-black text-sm text-[#1C1C72] group-hover:text-[#7B2DBF] transition-colors">
+                                  {item.title}
+                                </div>
+                                <div className="text-[11px] text-slate-500 font-medium truncate max-w-md">
+                                  {item.scope}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+
+                          <td className="py-4 px-6">
+                            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-[#1C1C72] border border-slate-200">
+                              {item.discipline}
+                            </span>
+                          </td>
+
+                          <td className="py-4 px-6 text-slate-700">
+                            {item.clientOrContext}
+                          </td>
+
+                          <td className="py-4 px-6 text-slate-500">
+                            {item.location}
+                          </td>
+
+                          <td className="py-4 px-6 text-slate-500 font-mono">
+                            {item.year}
+                          </td>
+
+                          <td className="py-4 px-6 text-right">
+                            <Link
+                              href={`/design-studio/${item.id}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] group-hover:bg-[#1C1C72] text-[#1C1C72] group-hover:text-white text-[11px] font-mono font-bold transition-all"
+                            >
+                              <span>Inspect</span>
+                              <ArrowUpRight size={12} />
+                            </Link>
+                          </td>
+                        </tr>
+                      ))}
+                    </React.Fragment>
                   ))}
                 </tbody>
               </table>
