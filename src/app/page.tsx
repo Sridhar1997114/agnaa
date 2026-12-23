@@ -137,59 +137,22 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#0F1126] font-sans antialiased">
-      {/* Prominent AVA by AGNAA™ Hero right at the top on load */}
-      <AvaHero>
-        <div className="border-b border-white/10">
-          <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 text-white shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DA8FF]"
-            >
-              <span className="brightness-0 invert">
-                <AgnaaLogoMark className="w-6 h-[18px]" />
-              </span>
-              <span className="font-semibold">AGNAA</span>
-            </Link>
-
-            <nav className="flex items-center gap-4 sm:gap-7 shrink-0" aria-label="Hero primary navigation">
-              <Link href="/portfolio/2026" className="text-white/90 font-semibold hover:text-white transition-colors">
-                2026
-              </Link>
-              <Link href="/design-studio" className="text-[#9AA3B8] hover:text-white transition-colors">
-                Projects
-              </Link>
-              <Link href="/constructions" className="hidden sm:inline text-[#9AA3B8] hover:text-white transition-colors">
-                Build
-              </Link>
-              <Link href="/calc" className="hidden md:inline text-[#9AA3B8] hover:text-white transition-colors">
-                Tools
-              </Link>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-full bg-white/[0.1] hover:bg-white/[0.18] border border-white/15 text-white transition-colors"
-              >
-                Inquire
-              </a>
-            </nav>
-          </div>
-        </div>
-      </AvaHero>
-
-      {/* Single Minimal Global Chrome (sticks smoothly once scrolled past AVA Hero) */}
+      {/* Single Minimal Global Header */}
       <header className="sticky top-0 z-40 border-b border-[#0F1126]/10 bg-white/92 backdrop-blur-md">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-10 h-14 flex items-center justify-between gap-3 text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em]">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-[#0F1126] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72]"
+            className="flex items-center gap-2 text-[#0F1126] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72]"
           >
             <AgnaaLogoMark className="w-6 h-[18px]" />
             <span className="font-semibold">AGNAA</span>
           </Link>
 
-          <nav className="flex items-center gap-4 sm:gap-7 shrink-0" aria-label="Primary navigation">
-            <Link href="/portfolio/2026" className="text-[#0F1126] font-semibold hover:text-[#1C1C72] transition-colors">
+          <nav className="flex items-center gap-3 sm:gap-7 shrink-0" aria-label="Primary navigation">
+            <Link href="/voice" className="text-[#0F1126] font-semibold hover:text-[#2264E5] transition-colors">
+              Voice
+            </Link>
+            <Link href="/portfolio/2026" className="text-[#5C6070] hover:text-[#0F1126] transition-colors">
               2026
             </Link>
             <Link href="/design-studio" className="text-[#5C6070] hover:text-[#0F1126] transition-colors">
@@ -202,13 +165,16 @@ export default function HomePage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
+              className="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
             >
               Inquire
             </a>
           </nav>
         </div>
       </header>
+
+      {/* Calm Pure-White Apple-Style AVA Hero */}
+      <AvaHero />
 
       <main>
         {/* 1. Quiet Editorial Hero */}
