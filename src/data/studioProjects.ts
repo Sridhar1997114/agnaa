@@ -603,7 +603,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Civic & State',
     scope: 'Sacred Vimana Gopuram Proportions, Dravidian Geometry & Sanctum Enclosure',
-    image: '/projects/aramaisamma-temple-axonometric.webp',
+    image: '/projects/aramaisamma-temple.webp',
     tag: 'Sacred Shrine'
   },
 
@@ -660,7 +660,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Statutory Sanction',
     category: 'Residential',
     scope: '3,800 Sq. Ft Triplex Luxury Villa with GHMC Online Building Approval',
-    image: '/projects/bandlaguda-villa.webp',
+    image: '/projects/jubilee-hills-villa.webp',
     tag: 'Triplex Villa'
   },
   {
@@ -673,7 +673,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Residential',
     scope: '3,200 Sq. Ft Contemporary Elevation, Double-Height Living & GHMC Sanction',
-    image: '/projects/nagole-residence.webp',
+    image: '/projects/banjara-hills-residence.webp',
     tag: 'Private Residence'
   },
   {
@@ -686,7 +686,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Residential',
     scope: '3,450 Sq. Ft Multi-Generational Villa with Cantilevered Balconies & Terraces',
-    image: '/projects/alwal-g2-residence.webp',
+    image: '/projects/manila/contemporary-urban-townhouse-duplex.webp',
     tag: 'Family Villa'
   },
   {
@@ -699,7 +699,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Residential',
     scope: '5,200 Sq. Ft Ultra-Luxury Contemporary Villa, Plunge Pool & Louvered Pergolas',
-    image: '/projects/kollur-villa-enclave.webp',
+    image: '/projects/manila/balinese-luxury-villa-garden-pavilion.webp',
     isConfidential: true,
     tag: 'Luxury Estate'
   },
@@ -713,7 +713,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Residential',
     scope: '2,900 Sq. Ft Dual-Unit Urban Home with Integrated Rental Stilt Parking',
-    image: '/projects/peerzadiguda-residence.webp',
+    image: '/projects/manila/modern-boutique-residential-apartments.webp',
     tag: 'Urban Home'
   },
   {
@@ -726,7 +726,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Built Execution',
     category: 'Residential',
     scope: '5,600 Sq. Ft Stilt+3 Multi-Family Apartment Building & Statutory Approvals',
-    image: '/projects/ramanthapur-apartments.webp',
+    image: '/projects/manila/modern-boutique-residential-apartments.webp',
     tag: 'Boutique Apartments'
   },
   {
@@ -739,7 +739,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Residential',
     scope: '4,400 Sq. Ft Central Courtyard Villa with Exposed Brick & Microclimate Shading',
-    image: '/projects/tellapur-eco-villa.webp',
+    image: '/projects/manila/mediterranean-tuscan-villa.webp',
     isConfidential: true,
     tag: 'Courtyard Villa'
   },
@@ -753,7 +753,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Residential',
     scope: '6,200 Sq. Ft Panoramic Sky-Villa Interior Architectural Design & Wrap Balconies',
-    image: '/projects/kokapet-penthouse.webp',
+    image: '/projects/manila/marvella-luxury-penthouse-balconies.webp',
     isConfidential: true,
     tag: 'Sky Villa'
   },
@@ -767,7 +767,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Statutory Sanction',
     category: 'Residential',
     scope: '4,100 Sq. Ft Urban Building, Structural Design & GHMC Sanction File',
-    image: '/projects/attapur-residence.webp',
+    image: '/projects/manila/classical-colonial-stone-mansion.webp',
     tag: 'Stilt Residence'
   },
   {
@@ -837,7 +837,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Commercial',
     scope: 'High-Efficiency Floor Plates, Double-Glazed Curtain Wall & IGBC Platinum Target',
-    image: '/projects/commercial-tech-tower.webp',
+    image: '/projects/manila/tech-corporate-collaborative-workspace.webp',
     isConfidential: true,
     tag: 'Grade-A Tech Park'
   },
@@ -851,7 +851,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Commercial',
     scope: 'Multi-Level F&B Retail Concourse with Open-Air Promenade & Terraces',
-    image: '/projects/hitec-retail-concourse.webp',
+    image: '/projects/manila/commercial-retail-mall-facade.webp',
     isConfidential: true,
     tag: 'Retail Concourse'
   },
@@ -865,7 +865,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Turnkey Interior',
     category: 'Commercial',
     scope: '14,000 Sq. Ft Biophilic Agile Workplace with Acoustic Pods & Townhall Steps',
-    image: '/projects/madhapur-coworking.webp',
+    image: '/projects/manila/executive-lounge-acoustic-cafe.webp',
     tag: 'Agile Workplace'
   },
   {
@@ -878,7 +878,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Turnkey Interior',
     category: 'Commercial',
     scope: 'Bespoke Curvilinear Minimalist Clinical Interiors with Terrazzo & Concealed Lighting',
-    image: '/projects/jubilee-wellness-clinic.webp',
+    image: '/projects/manila/curated-luxury-residence-living-interior.webp',
     isConfidential: true,
     tag: 'Wellness Clinic'
   },
@@ -908,7 +908,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Architectural Design',
     category: 'Institutional',
     scope: '800-Seat Acoustic Auditorium, Stone Colonnades & Heritage Integration',
-    image: '/projects/school-performing-arts.webp',
+    image: '/projects/manila/k12-educational-campus-facade.webp',
     isConfidential: true,
     tag: 'Performing Arts'
   },
@@ -922,7 +922,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
     type: 'Built Execution',
     category: 'Institutional',
     scope: 'G+4 Healthcare Facility with Lead-Lined MRI/CT Suites, ICU Ward & GHMC Approvals',
-    image: '/projects/narsingi-diagnostic-hub.webp',
+    image: '/projects/manila/multispecialty-healthcare-nursing-home.webp',
     tag: 'Healthcare Hub'
   }
 ];
