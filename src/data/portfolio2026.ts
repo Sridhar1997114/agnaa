@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 // AGNAA DESIGN STUDIO — 2026 SELECTED WORKS (STANDALONE EDITION)
 // Kept cleanly separate from the 2020–2024 Studio Archive (studioProjects.ts).
-// Privacy-safe public folio: client names, exact street addresses, and
-// commercial terms are withheld in this public folio.
+// Privacy-safe public folio: client names, organization names, exact street
+// addresses, and commercial terms are withheld throughout.
 // ─────────────────────────────────────────────────────────────
 
 export interface Portfolio2026Fact {
@@ -52,15 +52,15 @@ export const PORTFOLIO_2026_PAGES = 18;
 
 export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
   {
-    slug: 'gayatri-hospital',
+    slug: 'terracotta-healthcare-facility',
     order: 1,
-    title: 'Gayatri Hospital',
+    title: 'Terracotta Healthcare Facility',
     typology: 'Healthcare Architecture',
     location: 'Telangana',
     status: 'Under Construction',
     scope:
       'A calm, breathable alternative to clinical glass boxes. Terracotta jali screens featuring a bespoke Caduceus pattern, planted terraces, and warm masonry arches shade the west sun and make arrival intuitive for patients and families.',
-    coverImage: '/projects/2026/hosp-hero.webp',
+    coverImage: '/projects/2026/p01-healthcare-hero.webp',
     coverAspect: 'square',
     facts: [
       { label: 'Typology', value: 'G+2 + Penthouse' },
@@ -76,42 +76,42 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/hosp-hero.webp',
+        src: '/projects/2026/p01-healthcare-hero.webp',
         caption: 'Exterior perspective — Caduceus terracotta jali screen and ambulance arrival bay.',
         aspect: 'square',
       },
       {
-        src: '/projects/2026/hosp-site.webp',
+        src: '/projects/2026/p01-healthcare-site.webp',
         caption: 'On site (29 Jul 2026) — masonry arches, circular openings, and roof hoist.',
         aspect: 'portrait',
       },
       {
-        src: '/projects/2026/hosp-court.webp',
+        src: '/projects/2026/p01-healthcare-court.webp',
         caption: 'Dec 2026 study — elevated drop-off court, ambulance bay, and wheelchair ramp.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/hosp-entry.webp',
+        src: '/projects/2026/p01-healthcare-entry.webp',
         caption: 'Threshold study — twin brick arches and terracotta jali screen.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/hosp-steps.webp',
+        src: '/projects/2026/p01-healthcare-steps.webp',
         caption: 'Dec 2026 update — staggered planted steps and barrier-free stretcher ramp.',
         aspect: 'landscape',
       },
     ],
   },
   {
-    slug: 'the-suncity-estate',
+    slug: 'courtyard-pool-estate',
     order: 2,
-    title: 'The Suncity Estate',
+    title: 'Courtyard Pool Estate',
     typology: 'New Residence & Renovation',
-    location: 'Gachibowli, Hyderabad',
+    location: 'Hyderabad',
     status: 'Ongoing',
     scope:
       'An existing G+2 home is structurally renewed and joined with a split-level mezzanine wing. Perforated stone screens filter western light across a sunken plunge pool, basalt waterfall, and double-height family living volumes.',
-    coverImage: '/projects/2026/suncity-majlis.webp',
+    coverImage: '/projects/2026/p02-pool-estate-majlis.webp',
     coverAspect: 'landscape',
     facts: [
       { label: 'Plot', value: '45 × 60 ft' },
@@ -127,37 +127,37 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/suncity-majlis.webp',
+        src: '/projects/2026/p02-pool-estate-majlis.webp',
         caption: 'Charbagh majlis lounge and feature water wall.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/suncity-pool.webp',
+        src: '/projects/2026/p02-pool-estate-pool.webp',
         caption: 'Sunken plunge pool court, basalt waterfall, and cantilevered mezzanine.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/suncity-gf-iso.webp',
+        src: '/projects/2026/p02-pool-estate-gf-iso.webp',
         caption: 'Ground floor isometric cutaway — pool court, gym, parking, and service entry.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/suncity-ff-iso.webp',
+        src: '/projects/2026/p02-pool-estate-ff-iso.webp',
         caption: 'First floor isometric cutaway — grand living, dining, and kitchen suite.',
         aspect: 'landscape',
       },
     ],
   },
   {
-    slug: 'kulkacherla-residence',
+    slug: 'hilltown-stilt-2-residence',
     order: 3,
-    title: 'Kulkacherla Residence',
+    title: 'Hilltown Stilt+2 Residence',
     typology: 'G+2 New Construction',
-    location: 'Vikarabad, Telangana',
+    location: 'Vikarabad District, Telangana',
     status: 'Under Construction',
     scope:
       'Stilt + 2 family residence with rooftop terrace deck, balancing sandstone and wirecut brick material studies against a panoramic curved glass option. Excavation is complete, isolated footings are cast, and column shuttering is underway.',
-    coverImage: '/projects/2026/kulkacherla-twilight.webp',
+    coverImage: '/projects/2026/p03-hilltown-twilight.webp',
     coverAspect: 'landscape',
     facts: [
       { label: 'Plot Size', value: '37\'-6" × 49\'-6" (172.5 m²)' },
@@ -172,22 +172,22 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/kulkacherla-twilight.webp',
+        src: '/projects/2026/p03-hilltown-twilight.webp',
         caption: 'Material study A — sandstone and brick twilight elevation.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/kulkacherla-glass.webp',
+        src: '/projects/2026/p03-hilltown-glass.webp',
         caption: 'Material study B — panoramic curved glass facade option.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/kulkacherla-site-wide.webp',
+        src: '/projects/2026/p03-hilltown-site-wide.webp',
         caption: 'Site overview (22 Dec 2026) — cast RCC footings and grid alignment.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/kulkacherla-site-cols.webp',
+        src: '/projects/2026/p03-hilltown-site-cols.webp',
         caption: 'Detail (22 Dec 2026) — column shuttering and rebar cages.',
         aspect: 'portrait',
       },
@@ -202,7 +202,7 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     status: 'Under Construction',
     scope:
       'Targeted vertical and interior renovation of a narrow 13\'-8" clear-width suite — reorganizing bedroom, bath, foyer, and hall around 32-zone Vastu alignment, topped with a lightweight pitched MS steel roof truss extension.',
-    coverImage: '/projects/2026/courtyard-suite-iso.webp',
+    coverImage: '/projects/2026/p04-courtyard-suite-iso.webp',
     coverAspect: 'square',
     facts: [
       { label: 'Suite Width', value: '13\'-8" Clear' },
@@ -217,37 +217,37 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/courtyard-suite-iso.webp',
+        src: '/projects/2026/p04-courtyard-suite-iso.webp',
         caption: '3D cutaway — living suite and planted terrace.',
         aspect: 'square',
       },
       {
-        src: '/projects/2026/courtyard-suite-plan.webp',
+        src: '/projects/2026/p04-courtyard-suite-plan.webp',
         caption: 'Option 02 — dimensioned floor plan layout.',
         aspect: 'portrait',
       },
       {
-        src: '/projects/2026/courtyard-suite-truss.webp',
+        src: '/projects/2026/p04-courtyard-suite-truss.webp',
         caption: 'On site (06 Dec 2026) — pitched steel roof truss framing.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/courtyard-suite-ext.webp',
+        src: '/projects/2026/p04-courtyard-suite-ext.webp',
         caption: 'On site (08 Dec 2026) — upper extension plaster and frame.',
         aspect: 'landscape',
       },
     ],
   },
   {
-    slug: 'kamanpally-g3-residence',
+    slug: 'multi-level-family-residence',
     order: 5,
-    title: 'Kamanpally G+3 Residence',
+    title: 'Multi-Level Family Residence',
     typology: 'G+3 Facade & Structure',
     location: 'Telangana',
     status: 'Design Development',
     scope:
       'Stilt + 3 family building with corner shrine and structural package, explored through two contrasting facade studies: a wrap frame with louvered core and a curved arched colonnade.',
-    coverImage: '/projects/2026/kaman-v1.webp',
+    coverImage: '/projects/2026/p05-family-res-v1.webp',
     coverAspect: 'landscape',
     facts: [
       { label: 'Massing', value: 'Stilt + 3' },
@@ -262,27 +262,27 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/kaman-v1.webp',
+        src: '/projects/2026/p05-family-res-v1.webp',
         caption: 'Facade Option A — wrap frame and louvered core.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/kaman-v2.webp',
+        src: '/projects/2026/p05-family-res-v2.webp',
         caption: 'Facade Option B — curved arched colonnade.',
         aspect: 'landscape',
       },
     ],
   },
   {
-    slug: 'project-sudarshan',
+    slug: 'mixed-use-jali-study',
     order: 6,
-    title: 'Project Sudarshan',
+    title: 'Mixed-Use Jali Study',
     typology: 'Mixed-Use Study',
-    location: 'Gudimalkapur, Hyderabad',
+    location: 'Hyderabad',
     status: 'Concept & Feasibility',
     scope:
       'G+4 mixed-use envelope pairing south commercial frontage with north residential and suite floors, screened with terracotta jali and slatted solar shading.',
-    coverImage: '/projects/2026/sud-hero.webp',
+    coverImage: '/projects/2026/p06-mixed-use-hero.webp',
     coverAspect: 'landscape',
     facts: [
       { label: 'Envelope', value: 'G+4 Mixed-Use' },
@@ -297,35 +297,35 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/sud-hero.webp',
+        src: '/projects/2026/p06-mixed-use-hero.webp',
         caption: 'Primary perspective — mixed-use facade study (2026 portfolio cover).',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/sud-jali.webp',
+        src: '/projects/2026/p06-mixed-use-jali.webp',
         caption: 'Street perspective — terracotta jali and slatted shading.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/sud-model.webp',
+        src: '/projects/2026/p06-mixed-use-model.webp',
         caption: 'Studio massing study — G+4 envelope.',
         aspect: 'landscape',
       },
     ],
   },
   {
-    slug: 'ganesh-sadan-residence',
+    slug: 'courtyard-residence',
     order: 7,
-    title: 'Ganesh Sadan Residence',
+    title: 'Courtyard Residence',
     typology: 'Elevation & Execution',
-    location: 'Kulkacherla, Telangana',
+    location: 'Telangana',
     status: 'Under Construction',
     scope:
       'Evening elevation visualization paired with live on-site execution — RCC roof slab cast, cantilevered external staircase poured, and ground-floor brick masonry progressing.',
-    coverImage: '/projects/2026/ganesh-sadan-night.webp',
+    coverImage: '/projects/2026/p07-courtyard-res-night.webp',
     coverAspect: 'landscape',
     facts: [
-      { label: 'Location', value: 'Kulkacherla, Telangana' },
+      { label: 'Location', value: 'Telangana' },
       { label: 'Scope', value: 'Elevation & Execution' },
       { label: 'Site Stage', value: 'RCC Slab, Stair & Masonry' },
       { label: 'Year', value: '2026' },
@@ -337,31 +337,31 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/ganesh-sadan-night.webp',
+        src: '/projects/2026/p07-courtyard-res-night.webp',
         caption: 'Design study — evening elevation and lighting.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/ganesh-sadan-site.webp',
+        src: '/projects/2026/p07-courtyard-res-site.webp',
         caption: 'On site — RCC slab, cantilevered stair, and brick masonry.',
         aspect: 'landscape',
       },
     ],
   },
   {
-    slug: 'cambridge-group-of-schools',
+    slug: 'institutional-campus-interiors',
     order: 8,
-    title: 'Cambridge Group of Schools',
+    title: 'Institutional Campus Interiors',
     typology: 'Campus Interiors',
-    location: 'Muthangi, Hyderabad',
+    location: 'Hyderabad',
     status: 'Interiors · 2026',
     scope:
       'Institutional leadership suite, conference room, and custom furniture unified by a single hexagonal geometry carried across tiered cove ceilings, acoustic walls, and a bespoke steel-and-frosted-glass executive desk.',
-    coverImage: '/projects/2026/cam-office.webp',
+    coverImage: '/projects/2026/p08-campus-office.webp',
     coverAspect: 'landscape',
     facts: [
       { label: 'Scope', value: 'Interiors & Bespoke Joinery' },
-      { label: 'Location', value: 'Muthangi, Hyderabad' },
+      { label: 'Location', value: 'Hyderabad' },
       { label: 'Palette', value: 'Walnut · Matte White · Warm LED' },
       { label: 'Year', value: '2026' },
     ],
@@ -373,22 +373,22 @@ export const PORTFOLIO_2026_PROJECTS: Portfolio2026Project[] = [
     ],
     plates: [
       {
-        src: '/projects/2026/cam-office.webp',
+        src: '/projects/2026/p08-campus-office.webp',
         caption: 'Executive suite interior and campus spatial study.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/cam-ceiling.webp',
+        src: '/projects/2026/p08-campus-ceiling.webp',
         caption: 'Executive cabin — tiered hexagonal ceiling and backlit display wall.',
         aspect: 'square',
       },
       {
-        src: '/projects/2026/cam-conf.webp',
+        src: '/projects/2026/p08-campus-conf.webp',
         caption: 'Conference room — acoustic ceiling and collaboration suite.',
         aspect: 'landscape',
       },
       {
-        src: '/projects/2026/cam-desk.webp',
+        src: '/projects/2026/p08-campus-desk.webp',
         caption: 'Bespoke furniture — hexagonal steel and frosted glass executive desk.',
         aspect: 'landscape',
       },
@@ -401,26 +401,26 @@ export const PORTFOLIO_2026_ARCHIVE: Portfolio2026ArchiveRow[] = [
     num: '09',
     title: 'Kakinada West Bungalow',
     scope: '50 × 50 ft Residence · Client Docket & Plans',
-    location: 'Kakinada, AP',
+    location: 'Andhra Pradesh',
     status: '2026',
   },
   {
     num: '10',
-    title: 'Spatial Vastu Audit — Unit 110',
+    title: 'Spatial Vastu Audit',
     scope: '32-Zone Digital Audit & Non-Demolition Remedies',
     location: 'Australian Client',
     status: '2026',
   },
   {
     num: '11',
-    title: 'Enthalpy Labs',
+    title: 'Life Sciences Brand & Web',
     scope: 'Brand Identity, Pitch Deck & Web Application',
     location: 'Hyderabad',
     status: '2026',
   },
   {
     num: '12',
-    title: 'RAAVITA Pharma',
+    title: 'Pharma Brand Strategy',
     scope: 'Brand Strategy & Visual Identity · Upcoming',
     location: 'Hyderabad',
     status: 'Booked',

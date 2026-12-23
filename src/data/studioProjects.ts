@@ -397,8 +397,8 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
   },
   {
     id: 'tausif-daycare-interiors',
-    title: 'Tausif Child Development & Sensory Playzone Interiors',
-    clientOrContext: 'Institutional Client Tausif',
+    title: 'Child Development & Sensory Playzone Interiors',
+    clientOrContext: 'Institutional Client',
     location: 'Hyderabad',
     year: '2024',
     discipline: 'Bespoke Furniture',
@@ -411,8 +411,8 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
   },
   {
     id: 'sai-koushik-apartment-interiors',
-    title: 'Sai Koushik Turnkey Luxury Apartment Interiors',
-    clientOrContext: 'Sai Koushik',
+    title: 'Turnkey Luxury Apartment Interiors',
+    clientOrContext: 'Private Client',
     location: 'Hyderabad',
     year: '2023 – 2024',
     discipline: 'Bespoke Furniture',
@@ -425,7 +425,7 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
   {
     id: 'sai-koushik-terrace-deck',
     title: 'Penthouse Biophilic Skydeck & Terrace Pergola',
-    clientOrContext: 'Sai Koushik',
+    clientOrContext: 'Private Client',
     location: 'Hyderabad',
     year: '2023 – 2024',
     discipline: 'Bespoke Furniture',

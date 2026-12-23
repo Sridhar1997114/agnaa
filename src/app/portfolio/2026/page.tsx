@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: 'AGNAA Design Studio — Selected Works 2026',
     description:
       'Eight featured commissions active in 2026 with renders, live site progress, and downloadable 18-page PDF.',
-    images: [{ url: '/projects/2026/hosp-hero.webp' }],
+    images: [{ url: '/projects/2026/p01-healthcare-hero.webp' }],
   },
 };
 
@@ -108,8 +108,8 @@ export default function Portfolio2026Page() {
 
         <div className="w-full overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8">
           <img
-            src="/projects/2026/sud-hero.webp"
-            alt="Project Sudarshan mixed-use architectural facade study — AGNAA 2026 Selected Works cover"
+            src="/projects/2026/p06-mixed-use-hero.webp"
+            alt="Mixed-use architectural facade study with terracotta jali shading — AGNAA 2026 Selected Works cover"
             className="w-full max-h-[62vh] object-cover"
           />
         </div>
