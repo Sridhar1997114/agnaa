@@ -130,24 +130,24 @@ export default async function Portfolio2026ProjectPage({ params }: Params) {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
           {project.plates.map((plate, i) => {
             const isLead = i === 0;
+            const isTallOrSquareLead = isLead && (plate.aspect === 'square' || plate.aspect === 'portrait');
             return (
               <figure
                 key={plate.src}
-                className={`space-y-3 ${isLead ? 'md:col-span-2' : ''}`}
+                className={`space-y-3 ${isLead ? 'md:col-span-2' : ''} ${
+                  isTallOrSquareLead ? 'max-w-[740px] mx-auto w-full' : ''
+                }`}
               >
-                <div className="w-full overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8 flex items-center justify-center">
+                <div className="w-full overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8">
                   <img
                     src={plate.src}
                     alt={plate.caption}
-                    loading={isLead ? 'eager' : 'lazy'}
                     decoding="async"
-                    className={`w-full ${
-                      isLead
-                        ? 'max-h-[78vh] object-contain'
+                    className={`w-full block ${
+                      plate.aspect === 'square'
+                        ? 'aspect-square object-cover'
                         : plate.aspect === 'portrait'
-                        ? 'max-h-[640px] object-contain'
-                        : plate.aspect === 'square'
-                        ? 'aspect-square object-contain'
+                        ? 'aspect-[3/4] max-h-[680px] object-cover'
                         : 'aspect-[16/10] object-cover'
                     }`}
                   />

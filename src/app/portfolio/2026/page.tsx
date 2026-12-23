@@ -183,17 +183,16 @@ export default function Portfolio2026Page() {
           >
             <div className="max-w-[1360px] mx-auto px-5 sm:px-10 py-16 sm:py-24 space-y-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div className="lg:col-span-7 overflow-hidden border border-[#0F1126]/8 bg-[#EFEFEB] flex items-center justify-center">
+                <div
+                  className={`lg:col-span-7 overflow-hidden border border-[#0F1126]/8 bg-[#F6F5F1] ${
+                    project.coverAspect === 'square' ? 'aspect-square max-w-[580px] w-full mx-auto lg:mx-0' : 'aspect-[16/10] w-full'
+                  }`}
+                >
                   <img
                     src={project.coverImage}
                     alt={`${project.title} — ${project.typology}`}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
                     decoding="async"
-                    className={`w-full ${
-                      project.coverAspect === 'square'
-                        ? 'max-h-[620px] object-contain'
-                        : 'aspect-[16/10] object-cover'
-                    }`}
+                    className="w-full h-full object-cover"
                   />
                 </div>
 
@@ -270,13 +269,8 @@ export default function Portfolio2026Page() {
                         <img
                           src={plate.src}
                           alt={plate.caption}
-                          loading="lazy"
                           decoding="async"
-                          className={`w-full h-full ${
-                            plate.aspect === 'portrait'
-                              ? 'object-cover object-center'
-                              : 'object-cover'
-                          } group-hover:scale-[1.03] transition-transform duration-500`}
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         />
                       </div>
                       <p className="text-[11px] text-[#5C6070] leading-snug line-clamp-2">
