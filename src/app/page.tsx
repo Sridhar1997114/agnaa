@@ -114,7 +114,7 @@ const DISCIPLINES = [
     num: '04',
     name: 'Software & Offline AI',
     detail:
-      'Private desktop tools, statutory calculators, and local artificial intelligence models engineered for speech, drafting, and reasoning.',
+      'Private desktop software, web platforms, and local artificial intelligence models engineered for speech, drafting, and reasoning.',
   },
 ];
 
@@ -197,9 +197,6 @@ export default function HomePage() {
             </Link>
             <Link href="/constructions" className="hidden sm:inline text-[#5C6070] hover:text-[#0F1126] transition-colors">
               Build
-            </Link>
-            <Link href="/calc" className="hidden md:inline text-[#5C6070] hover:text-[#0F1126] transition-colors">
-              Tools
             </Link>
             <a
               href={WHATSAPP_URL}
@@ -344,13 +341,6 @@ export default function HomePage() {
                   Tools built in-house.
                 </h2>
               </div>
-              <Link
-                href="/calc"
-                className="text-xs font-mono uppercase tracking-[0.14em] text-[#1C1C72] hover:underline underline-offset-4 inline-flex items-center gap-1"
-              >
-                <span>Engineering Calculators</span>
-                <ArrowUpRight size={13} />
-              </Link>
             </div>
 
             <ul className="border-t border-[#0F1126]/15 divide-y divide-[#0F1126]/10">
@@ -430,9 +420,6 @@ export default function HomePage() {
               </Link>
               <Link href="/blog" className="hover:text-[#0F1126]">
                 Journal
-              </Link>
-              <Link href="/calc" className="hover:text-[#0F1126]">
-                Tools
               </Link>
             </div>
           </div>

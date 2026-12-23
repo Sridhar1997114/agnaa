@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Phone, Calculator, Sparkles } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import { AgnaaLogo } from './AgnaaLogo';
 import { Button } from './Button';
 
@@ -35,7 +35,6 @@ export const Header = () => {
     { id: 'home', label: 'Home', href: '/' },
     { id: 'design-studio', label: 'Design Studio', href: '/design-studio' },
     { id: 'constructions', label: 'Constructions', href: '/constructions' },
-    { id: 'tools-ai', label: 'Tools & AI', href: '/calc' },
     { id: 'codex', label: 'Codex', href: '/blog' },
     { id: 'foundation', label: 'Foundation', href: '/foundation' }
   ];
@@ -141,16 +140,6 @@ export const Header = () => {
                   </Link>
                 ))}
               </div>
-              
-              <div className="h-px w-full bg-black/[0.06] my-2"></div>
-              
-              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#5F6368]">Engineering Systems</div>
-              <Link 
-                href="/calc"
-                className={`text-lg font-bold tracking-tight flex items-center gap-3 ${pathname === '/calc' ? 'text-[#7B2DBF]' : 'text-[#1C1C72]'}`}
-              >
-                <Calculator size={20} className="text-[#2563EB]" /> AGNAA Calc & Engineering Engines
-              </Link>
               
               <div className="mt-auto pt-6 flex flex-col gap-3 pb-6">
                 <a 

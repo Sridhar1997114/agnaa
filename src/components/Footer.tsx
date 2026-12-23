@@ -84,11 +84,6 @@ export const Footer = () => {
               <Phone size={18} className="shrink-0 text-[#7B2DBF]"/> 
               +91-8826214348
             </li>
-            <li className="pt-2">
-              <Link href="/calc" className="text-xs font-black uppercase tracking-widest text-[#1C1C72] border-b-2 border-[#1C1C72] pb-1 hover:text-[#7B2DBF] hover:border-[#7B2DBF] transition-all">
-                Access Free Calculators
-              </Link>
-            </li>
           </ul>
         </div>
       </div>
