@@ -1,20 +1,14 @@
-"use client";
+'use client';
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Building2, Code2, Sparkles, Film, ArrowUpRight, Search, 
-  MessageCircle, Eye, X, CheckCircle2, Lock, Download, 
-  FileText, Mic, Volume2, ShieldCheck, ArrowRight, Laptop, Layers
-} from 'lucide-react';
-import { 
-  DISCIPLINE_PILLARS, 
-  BENTO_SHOWCASES, 
-  MASTER_STUDIO_REGISTRY, 
-  CATEGORIES, 
-  DisciplineType, 
-  StudioProject 
+import { ArrowUpRight, Download, Search } from 'lucide-react';
+import {
+  BENTO_SHOWCASES,
+  MASTER_STUDIO_REGISTRY,
+  CATEGORIES,
+  DisciplineType,
+  StudioProject,
 } from '@/data/studioProjects';
 import { OPEN_STUDIO_TOOLS } from '@/data/openTools';
 import {
@@ -22,18 +16,22 @@ import {
   PORTFOLIO_2026_PDF_SIZE,
   PORTFOLIO_2026_PROJECTS,
 } from '@/data/portfolio2026';
+import { AgnaaLogoMark } from '@/components/portfolio/Portfolio2026Marks';
 
-type ArchiveYearFilter = 'All Archive' | '2023–2024' | '2020–2022' | 'Ongoing';
+type ArchiveYearFilter = 'All Years' | '2023–2024' | '2020–2022' | 'Ongoing';
 
-const ARCHIVE_YEAR_TABS: ArchiveYearFilter[] = ['All Archive', '2023–2024', '2020–2022', 'Ongoing'];
+const ARCHIVE_YEAR_TABS: ArchiveYearFilter[] = ['All Years', '2023–2024', '2020–2022', 'Ongoing'];
 
-const ARCHIVE_YEAR_META: Record<Exclude<ArchiveYearFilter, 'All Archive'>, { label: string; subtitle: string }> = {
+const ARCHIVE_YEAR_META: Record<
+  Exclude<ArchiveYearFilter, 'All Years'>,
+  { label: string; subtitle: string }
+> = {
   '2023–2024': { label: '2023–2024', subtitle: 'Villas, Towers, Commercial & Interiors' },
-  '2020–2022': { label: '2020–2022', subtitle: 'Civic Masterplans, Heritage & Healthcare' },
-  Ongoing: { label: 'Ongoing', subtitle: 'Multi-Year Films, Software & AI Systems' },
+  '2020–2022': { label: '2020–2022', subtitle: 'Civic Masterplans, Heritage, Healthcare & Tools' },
+  Ongoing: { label: 'Ongoing', subtitle: 'Multi-Year Films, Software & Systems' },
 };
 
-function getArchiveBucket(year: string): Exclude<ArchiveYearFilter, 'All Archive'> {
+function getArchiveBucket(year: string): Exclude<ArchiveYearFilter, 'All Years'> {
   const y = year.trim();
   if (y.includes('Present') || (y.includes('2026') && (y.includes('–') || y.includes('-')))) {
     return 'Ongoing';
@@ -44,727 +42,343 @@ function getArchiveBucket(year: string): Exclude<ArchiveYearFilter, 'All Archive
   return '2020–2022';
 }
 
+const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
+  'Hi Ar. Sridhar, I was reviewing the AGNAA Studio Archive on agnaa.in and would like to discuss a project.'
+)}`;
+
 export default function DesignStudioPage() {
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineType>('All Disciplines');
-  const [activeArchiveYear, setActiveArchiveYear] = useState<ArchiveYearFilter>('All Archive');
+  const [activeYear, setActiveYear] = useState<ArchiveYearFilter>('All Years');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedProject, setSelectedProject] = useState<StudioProject | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
-  // Filter curated archive showcases grouped cleanly by year bucket
-  const groupedArchive = useMemo(() => {
-    const order: Exclude<ArchiveYearFilter, 'All Archive'>[] = ['2023–2024', '2020–2022', 'Ongoing'];
-    return order
-      .filter((b) => activeArchiveYear === 'All Archive' || activeArchiveYear === b)
-      .map((bucket) => ({
-        bucket,
-        meta: ARCHIVE_YEAR_META[bucket],
-        items: BENTO_SHOWCASES.filter(
-          (p) =>
-            getArchiveBucket(p.year) === bucket &&
-            (activeDiscipline === 'All Disciplines' || p.discipline === activeDiscipline)
-        ),
-      }))
-      .filter((g) => g.items.length > 0);
-  }, [activeDiscipline, activeArchiveYear]);
+  const sourceList = useMemo(() => {
+    const raw = showAll ? MASTER_STUDIO_REGISTRY : BENTO_SHOWCASES;
+    const seen = new Set<string>();
+    return raw.filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
+  }, [showAll]);
 
-  // Filter Master Ledger (existing 2020–2024 & ongoing archive)
-  const filteredLedger = useMemo(() => {
-    return MASTER_STUDIO_REGISTRY.filter(item => {
-      const matchesCategory = 
-        activeDiscipline === 'All Disciplines' 
-          ? true 
-          : item.discipline === activeDiscipline;
-
+  const filteredArchive = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    return sourceList.filter((item) => {
+      const matchesDiscipline =
+        activeDiscipline === 'All Disciplines' || item.discipline === activeDiscipline;
       const matchesYear =
-        activeArchiveYear === 'All Archive' || getArchiveBucket(item.year) === activeArchiveYear;
-
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch = 
+        activeYear === 'All Years' || getArchiveBucket(item.year) === activeYear;
+      const matchesQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||
         item.clientOrContext.toLowerCase().includes(q) ||
         item.location.toLowerCase().includes(q) ||
         item.type.toLowerCase().includes(q) ||
-        item.year.toLowerCase().includes(q) ||
-        (item.tag && item.tag.toLowerCase().includes(q));
+        item.year.toLowerCase().includes(q);
 
-      return matchesCategory && matchesYear && matchesSearch;
+      return matchesDiscipline && matchesYear && matchesQuery;
     });
-  }, [activeDiscipline, activeArchiveYear, searchQuery]);
+  }, [sourceList, activeDiscipline, activeYear, searchQuery]);
 
-  const groupedLedger = useMemo(() => {
-    const order: Exclude<ArchiveYearFilter, 'All Archive'>[] = ['2023–2024', '2020–2022', 'Ongoing'];
+  const groupedArchive = useMemo(() => {
+    const order: Exclude<ArchiveYearFilter, 'All Years'>[] = ['2023–2024', '2020–2022', 'Ongoing'];
     return order
       .map((bucket) => ({
         bucket,
         meta: ARCHIVE_YEAR_META[bucket],
-        items: filteredLedger.filter((item) => getArchiveBucket(item.year) === bucket),
+        items: filteredArchive.filter((item) => getArchiveBucket(item.year) === bucket),
       }))
-      .filter((g) => g.items.length > 0);
-  }, [filteredLedger]);
-
-  const connectOnWhatsApp = (project: StudioProject) => {
-    const text = `Hi Ar. Sridhar, I was reviewing the "${project.title}" (${project.discipline} • ${project.location}) on the AGNAA Design Studio. I would like to consult with you on a similar commission.`;
-    const url = `https://wa.me/918826214348?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
-  };
-
-  const directGeneralWhatsApp = () => {
-    const text = `Hi Ar. Sridhar, I would like to discuss an interdisciplinary design commission (Spatial Architecture / Software / Joinery / 3D Cinema) with AGNAA Design Studio.`;
-    const url = `https://wa.me/918826214348?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
-  };
+      .filter((group) => group.items.length > 0);
+  }, [filteredArchive]);
 
   return (
-    <div className="min-h-screen bg-white text-[#1C1C72] font-sans selection:bg-[#7B2DBF] selection:text-white pb-32 relative overflow-hidden">
-      
-      {/* ── TOP RADIAL LUMINOUS AMBIENT GLOW ── */}
-      <div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[640px] pointer-events-none opacity-40 z-0"
-        style={{
-          background: 'radial-gradient(ellipse 70% 55% at 50% 0%, rgba(123, 45, 191, 0.14), rgba(37, 99, 235, 0.08), transparent 75%)'
-        }}
-      />
+    <div className="min-h-screen bg-white text-[#0F1126] font-sans antialiased">
+      {/* Minimal Sticky Chrome matching /portfolio/2026 */}
+      <header className="sticky top-0 z-40 border-b border-[#0F1126]/10 bg-white/95 backdrop-blur-md">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
+          <Link href="/" className="flex items-center gap-2.5 text-[#0F1126] shrink-0">
+            <AgnaaLogoMark className="w-6 h-[18px]" />
+            <span className="font-semibold">AGNAA</span>
+            <span className="hidden sm:inline text-[#8A8E9E]">
+              — Studio Archive
+            </span>
+          </Link>
 
-      <div className="relative z-10 pt-32 sm:pt-40 px-5 sm:px-10 lg:px-16 max-w-[1440px] mx-auto space-y-28">
-        
-        {/* ── 1. MONUMENTAL EDITORIAL HERO ── */}
-        <header className="space-y-6 text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200/90 text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.25em] text-[#1C1C72] uppercase shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
-            <Sparkles size={13} className="text-[#7B2DBF]" />
-            <span>AGNAA INTERDISCIPLINARY DESIGN STUDIO • TOTAL DESIGN</span>
-          </div>
-
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-[-0.035em] text-[#1C1C72] pb-2 leading-[1.04]">
-            Design Studio & Archive.
-          </h1>
-
-          <p className="text-slate-600 text-base sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed">
-            Directed by <strong className="text-[#1C1C72]">Ar. Sridhar Chauhan</strong> (SPA Delhi, CA/2023/161405). 
-            Unifying territorial urban master planning, institutional campuses, high-density residential habitats, bespoke joinery, and sovereign on-device AI under one holistic practice.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
-            <button 
-              onClick={directGeneralWhatsApp}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#1C1C72] hover:bg-[#2563EB] text-white text-xs sm:text-sm font-bold tracking-tight transition-all shadow-[0_10px_30px_rgba(28,28,114,0.18)] hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-            >
-              <MessageCircle size={16} />
-              <span>Consult Studio Principal</span>
-              <ArrowUpRight size={15} />
-            </button>
-
+          <nav className="flex items-center gap-4 sm:gap-6 shrink-0">
             <Link
               href="/portfolio/2026"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white border border-[#1C1C72]/25 text-xs font-bold uppercase tracking-wider text-[#1C1C72] hover:border-[#7B2DBF] hover:text-[#7B2DBF] transition-all shadow-sm"
+              className="text-[#1C1C72] font-semibold hover:underline underline-offset-4"
             >
-              <Sparkles size={15} className="text-[#7B2DBF]" />
-              <span>2026 Selected Works ({PORTFOLIO_2026_PROJECTS.length})</span>
-              <ArrowUpRight size={14} />
+              2026 Portfolio
             </Link>
-
             <a
               href={PORTFOLIO_2026_PDF_URL}
               download="AGNAA_2026_Selected_Works_Portfolio.pdf"
-              className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white border border-slate-200/90 text-xs font-bold uppercase tracking-wider text-[#1C1C72] hover:border-[#7B2DBF] transition-all shadow-sm"
+              className="hidden md:inline-flex items-center gap-1.5 text-[#5C6070] hover:text-[#0F1126] transition-colors"
             >
-              <Download size={15} className="text-[#7B2DBF]" />
-              <span>2026 PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
+              <Download size={13} />
+              <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
             </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
+            >
+              Inquire
+            </a>
+          </nav>
+        </div>
+      </header>
 
-            <div className="inline-flex items-center gap-2 px-5 py-4 rounded-full bg-[#F5F5F7] border border-slate-200 text-xs font-mono font-bold uppercase tracking-wider text-[#1C1C72] shadow-sm">
-              <CheckCircle2 size={16} className="text-[#2563EB]" />
-              <span>{MASTER_STUDIO_REGISTRY.length} Archive Works</span>
+      {/* Quiet Editorial Hero */}
+      <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-14 sm:pt-20 pb-14 border-b border-[#0F1126]/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="space-y-4 max-w-2xl">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#8A8E9E]">
+              Archive &middot; 2020–2024 &amp; Ongoing Systems
             </div>
-          </div>
-        </header>
-
-        {/* ── 2. THE 4 INTERDISCIPLINARY PILLARS (INTERACTIVE SELECTORS) ── */}
-        <section className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#7B2DBF]">Explore by Discipline</span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1C1C72] tracking-tight">
-              Four Pillars of Spatial & Digital Creation
-            </h2>
-            <p className="text-slate-500 text-xs sm:text-sm font-bold">
-              Click any discipline below to view its philosophy, curated showcases, and verified project records.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DISCIPLINE_PILLARS.map((pillar) => {
-              const isSelected = activeDiscipline === pillar.id;
-              return (
-                <div
-                  key={pillar.id}
-                  onClick={() => {
-                    setActiveDiscipline(pillar.id);
-                    const el = document.getElementById('selected-showcases');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className={`group relative p-7 rounded-[32px] border transition-all duration-500 cursor-pointer flex flex-col justify-between ${
-                    isSelected
-                      ? 'bg-white border-[#7B2DBF] shadow-[0_20px_50px_rgba(123,45,191,0.15)] ring-2 ring-[#7B2DBF]/20'
-                      : 'bg-[#F5F5F7]/80 hover:bg-white border-slate-200/80 hover:border-slate-300 shadow-sm hover:shadow-lg'
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white bg-gradient-to-br ${pillar.gradient} shadow-md`}>
-                        {pillar.iconName === 'Building2' && <Building2 size={22} />}
-                        {pillar.iconName === 'Code2' && <Code2 size={22} />}
-                        {pillar.iconName === 'Sparkles' && <Sparkles size={22} />}
-                        {pillar.iconName === 'Film' && <Film size={22} />}
-                      </div>
-
-                      <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-200/60 text-[#1C1C72]">
-                        {pillar.countBadge}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-black text-[#1C1C72] tracking-tight group-hover:text-[#7B2DBF] transition-colors">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-xs font-bold text-[#2563EB] mt-0.5">
-                        {pillar.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                      {pillar.description}
-                    </p>
-
-                    <ul className="space-y-1.5 pt-2 border-t border-slate-200/60 text-[11px] font-bold text-slate-600">
-                      {pillar.keyDeliverables.slice(0, 3).map((item, i) => (
-                        <li key={i} className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#7B2DBF]" />
-                          <span className="truncate">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-6 mt-4 flex items-center justify-between border-t border-slate-200/60">
-                    <span className="text-[10px] font-black uppercase text-slate-400">
-                      {pillar.standardsBadge}
-                    </span>
-                    <span className={`inline-flex items-center gap-1 text-xs font-black ${isSelected ? 'text-[#7B2DBF]' : 'text-slate-500 group-hover:text-[#1C1C72]'}`}>
-                      <span>{isSelected ? 'Active' : 'Inspect'}</span>
-                      <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── 3. SEPARATE 2026 EDITION LINK + CLEAN YEAR-GROUPED ARCHIVE ── */}
-        <section className="rounded-3xl border border-black/[0.08] bg-[#F6F5F1] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-[#7B2DBF]">
-              Separate Annual Edition &middot; Live &amp; Active
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0F1126]">
-              2026 Selected Works Portfolio
-            </h2>
-            <p className="text-sm text-[#5C6070] leading-relaxed">
-              Our 2026 healthcare, residential, renovation, and campus interior commissions live in their own clean standalone portfolio — separate from the 2020–2024 studio archive below.
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] leading-[1.03] text-[#0F1126]">
+              Studio Archive
+            </h1>
+            <p className="text-sm sm:text-base leading-[1.7] text-[#5C6070] max-w-xl">
+              Prior commissions across architecture, urbanism, interiors, film, and studio software, directed by Ar. M. Sridhar Chauhan (SPA Delhi, COA Reg. CA/2023/161405). Active 2026 works live separately.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/portfolio/2026"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white text-xs font-bold tracking-tight transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white text-xs font-semibold transition-colors"
             >
-              <span>Open 2026 Portfolio</span>
-              <ArrowUpRight size={15} />
+              <span>2026 Selected Works ({PORTFOLIO_2026_PROJECTS.length})</span>
+              <ArrowUpRight size={14} />
             </Link>
             <a
               href={PORTFOLIO_2026_PDF_URL}
               download="AGNAA_2026_Selected_Works_Portfolio.pdf"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-black/[0.12] hover:border-[#7B2DBF] text-[#0F1126] text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0F1126]/15 hover:border-[#1C1C72] text-xs font-semibold text-[#0F1126] transition-colors"
             >
-              <Download size={14} className="text-[#7B2DBF]" />
-              <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
+              <Download size={13} className="text-[#1C1C72]" />
+              <span>2026 PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
             </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="selected-showcases" className="space-y-10 scroll-mt-28">
-          <div className="flex flex-col gap-5 border-b border-slate-200 pb-6">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C72]/5 text-[#1C1C72] text-[10px] font-mono font-bold uppercase tracking-widest mb-2 border border-black/[0.08]">
-                  <Sparkles size={12} className="text-[#7B2DBF]" /> Prior Studio Archive (2020–2024)
-                </span>
-                <h2 className="text-3xl sm:text-5xl font-bold text-[#1C1C72] tracking-[-0.03em]">
-                  Archive by Year.
-                </h2>
-              </div>
-
-              {/* Clean Archive Year Switcher */}
-              <div className="flex flex-wrap items-center gap-1.5 bg-[#F5F5F7] p-1.5 rounded-2xl border border-slate-200">
-                {ARCHIVE_YEAR_TABS.map((yr) => {
-                  const isSelected = activeArchiveYear === yr;
-                  return (
-                    <button
-                      key={yr}
-                      onClick={() => setActiveArchiveYear(yr)}
-                      className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#1C1C72] text-white shadow-sm'
-                          : 'text-slate-600 hover:text-[#1C1C72] hover:bg-white/80'
-                      }`}
-                    >
-                      {yr}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Segmented Discipline Switcher */}
-            <div className="flex flex-wrap items-center gap-2">
-              {CATEGORIES.map((cat) => {
-                const isSelected = activeDiscipline === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => setActiveDiscipline(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#7B2DBF] text-white border-[#7B2DBF]'
-                        : 'bg-white text-slate-600 border-slate-200 hover:border-[#1C1C72]/40 hover:text-[#1C1C72]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
+      {/* Filter Controls — Hairline Editorial Bar */}
+      <section className="max-w-[1360px] mx-auto px-5 sm:px-10 py-8 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter archive by year">
+            {ARCHIVE_YEAR_TABS.map((yr) => {
+              const active = activeYear === yr;
+              return (
+                <button
+                  key={yr}
+                  onClick={() => setActiveYear(yr)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#0F1126] text-white border-[#0F1126]'
+                      : 'bg-white text-[#5C6070] border-[#0F1126]/15 hover:border-[#0F1126]/40 hover:text-[#0F1126]'
+                  }`}
+                >
+                  {yr}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Year-Separated Archive Commissions Grids */}
-          {groupedArchive.map((group) => (
-            <div key={group.bucket} className="space-y-6">
-              <div className="flex items-baseline gap-4 border-b border-black/[0.08] pb-3">
-                <span className="text-2xl sm:text-3xl font-bold font-mono tracking-[-0.03em] text-[#1C1C72]">
-                  {group.meta.label}
-                </span>
-                <span className="text-xs sm:text-sm text-slate-500 font-medium">
-                  {group.meta.subtitle} &middot; {group.items.length} curated
-                </span>
-              </div>
+          <label className="relative block w-full md:w-72">
+            <span className="sr-only">Search archive</span>
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8A8E9E]" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter by title, place, or year"
+              className="w-full h-9 pl-9 pr-3 rounded-full border border-[#0F1126]/15 bg-[#F6F5F1]/60 text-xs text-[#0F1126] placeholder:text-[#8A8E9E] outline-none focus:border-[#1C1C72] focus:bg-white transition-colors"
+            />
+          </label>
+        </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px] sm:auto-rows-[340px]">
-                {group.items.map((card, idx) => (
-                  <motion.div
-                    key={card.id}
-                    layout
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: idx * 0.04 }}
-                    onClick={() => setSelectedProject(card)}
-                    className={`group relative rounded-[32px] sm:rounded-[36px] bg-[#F5F5F7] p-2 sm:p-2.5 border border-slate-200/90 hover:border-[#7B2DBF]/50 shadow-[0_10px_30px_rgba(28,28,114,0.06)] hover:shadow-[0_25px_60px_rgba(123,45,191,0.16)] transition-all duration-500 flex flex-col justify-end cursor-pointer ${activeArchiveYear === 'All Archive' ? (card.bentoSpan || 'col-span-1 row-span-1') : 'col-span-1 row-span-1'}`}
-                  >
-                    <div className="relative w-full h-full rounded-[calc(32px-8px)] sm:rounded-[calc(36px-10px)] overflow-hidden bg-slate-950 flex flex-col justify-end p-6 sm:p-8">
-                      {card.image ? (
-                        <div className="absolute inset-0 z-0 overflow-hidden bg-slate-950">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#0F1126]/8 pt-4 text-xs">
+          {CATEGORIES.map((cat) => {
+            const active = activeDiscipline === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveDiscipline(cat)}
+                className={`transition-colors cursor-pointer ${
+                  active
+                    ? 'text-[#1C1C72] font-semibold underline underline-offset-[6px]'
+                    : 'text-[#8A8E9E] hover:text-[#0F1126]'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+          <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8E9E]">
+            {filteredArchive.length} {showAll ? 'total' : 'selected'}
+          </span>
+        </div>
+      </section>
+
+      {/* Year-Separated Minimalist Index Rows */}
+      <main className="max-w-[1360px] mx-auto px-5 sm:px-10 pb-20 space-y-16">
+        {groupedArchive.map((group) => (
+          <section key={group.bucket} className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
+              <div className="flex items-baseline gap-4">
+                <h2 className="text-2xl sm:text-3xl font-semibold font-mono tracking-[-0.03em] text-[#0F1126]">
+                  {group.meta.label}
+                </h2>
+                <span className="text-xs text-[#5C6070]">{group.meta.subtitle}</span>
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8A8E9E]">
+                {group.items.length} {group.items.length === 1 ? 'entry' : 'entries'}
+              </span>
+            </div>
+
+            <ul className="border-t border-[#0F1126]/20 divide-y divide-[#0F1126]/10">
+              {group.items.map((item: StudioProject) => {
+                const isSoftware = item.discipline === 'Software & Systems';
+                return (
+                  <li key={item.id}>
+                    <Link
+                      href={`/design-studio/${item.id}`}
+                      className="group grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1.6fr)_150px_190px_96px_24px] gap-x-5 gap-y-1 py-4 items-center hover:bg-[#F6F5F1]/70 transition-colors -mx-3 px-3 rounded-lg"
+                    >
+                      <div className="hidden md:block w-14 h-10 overflow-hidden bg-[#F6F5F1] border border-[#0F1126]/8 shrink-0">
+                        {!isSoftware && item.image ? (
                           <img
-                            src={card.image}
-                            alt={card.title}
+                            src={item.image}
+                            alt=""
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-out"
+                            className="w-full h-full object-cover"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 via-45% to-transparent opacity-95 group-hover:opacity-90 transition-opacity" />
-                          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-transparent to-transparent opacity-60" />
-                        </div>
-                      ) : (
-                        <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1C1C72] to-[#7B2DBF] flex items-center justify-center p-8">
-                          <Code2 size={64} className="text-white/20" />
-                        </div>
-                      )}
-
-                      <div className="absolute top-5 left-5 right-5 z-10 flex items-center justify-between text-[11px] pointer-events-none">
-                        <span className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-white/60 text-[#1C1C72] font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#7B2DBF]" />
-                          <span>{card.tag || card.discipline}</span>
-                        </span>
-
-                        <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[#1C1C72] font-bold text-[10px] border border-white/60 shadow-sm">
-                          {card.year}
-                        </span>
-                      </div>
-
-                      <div className="relative z-10 space-y-2 mt-auto">
-                        <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-blue-200 drop-shadow-sm">
-                          {card.clientOrContext} • {card.location}
-                        </div>
-
-                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight group-hover:text-blue-100 transition-colors leading-tight drop-shadow-md">
-                          {card.title}
-                        </h3>
-
-                        <p className="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed line-clamp-2 max-w-xl drop-shadow-sm">
-                          {card.scope}
-                        </p>
-
-                        <div className="pt-2 flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold text-purple-200 truncate hidden sm:inline">
-                            {card.bentoHighlight}
-                          </span>
-
-                          <Link
-                            href={`/design-studio/${card.id}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1C1C72] text-xs font-black shadow-lg hover:bg-[#7B2DBF] hover:text-white transition-all transform hover:scale-105 shrink-0 ml-auto z-20 cursor-pointer"
-                          >
-                            <FileText size={13} />
-                            <span>Dossier ↗</span>
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </section>
-
-        {/* ── 4. FREE OPEN SOFTWARE & A2 ARCHITECTURAL SHEETS (USER HIGHLIGHT) ── */}
-        <section id="open-tools" className="space-y-8 scroll-mt-28">
-          <div className="bg-gradient-to-br from-[#1C1C72] via-[#2563EB] to-[#7B2DBF] rounded-[40px] p-8 sm:p-14 text-white relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full blur-[120px] pointer-events-none" />
-
-            <div className="relative z-10 max-w-3xl space-y-4 mb-12">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-mono font-bold uppercase tracking-widest border border-white/20">
-                <Laptop size={12} /> Sovereign Architecture & Computational Systems
-              </span>
-
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-                Open Computational Instruments & Standard A2 Drawing Archive.
-              </h2>
-
-              <p className="text-sm sm:text-base text-blue-100 font-medium leading-relaxed">
-                We design and package sovereign digital intelligence directly for the desktop. 
-                Download zero-cloud neural speech models, acoustic transcribers, and comprehensive institutional A2 architectural working detail sheets — open access, zero telemetry.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-              {OPEN_STUDIO_TOOLS.map((tool) => (
-                <div 
-                  key={tool.id}
-                  className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[28px] p-7 flex flex-col justify-between hover:bg-white/15 transition-all group"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-white text-[#1C1C72] flex items-center justify-center font-bold shadow-md">
-                        {tool.iconName === 'Mic' && <Mic size={20} />}
-                        {tool.iconName === 'Volume2' && <Volume2 size={20} />}
-                        {tool.iconName === 'FileText' && <FileText size={20} />}
-                      </div>
-                      <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/20 text-white border border-white/20">
-                        {tool.version}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-black text-white tracking-tight">
-                        {tool.name}
-                      </h3>
-                      <p className="text-xs font-bold text-blue-200 mt-1">
-                        {tool.tagline}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-blue-100/90 font-medium leading-relaxed">
-                      {tool.description}
-                    </p>
-
-                    <ul className="space-y-1.5 pt-3 border-t border-white/15 text-[11px] font-medium text-white/90">
-                      {tool.features.map((f, i) => (
-                        <li key={i} className="flex items-start gap-1.5">
-                          <CheckCircle2 size={13} className="text-emerald-300 shrink-0 mt-0.5" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-6 mt-6 border-t border-white/15 space-y-3">
-                    <div className="text-[10px] text-blue-200 font-bold">
-                      {tool.systemSpecs}
-                    </div>
-
-                    <a
-                      href={tool.downloadUrl}
-                      target={tool.downloadUrl.startsWith('http') ? '_blank' : undefined}
-                      rel={tool.downloadUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-blue-50 text-[#1C1C72] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer group-hover:scale-[1.02]"
-                    >
-                      <Download size={14} className="text-[#2563EB]" />
-                      <span>Download Free ({tool.fileSize})</span>
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 5. MASTER ARCHITECTURAL & SYSTEMS LEDGER ── */}
-        <section className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#2563EB] text-[10px] font-black uppercase tracking-widest mb-2 border border-blue-100">
-                Master Studio Index
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#1C1C72] tracking-tight">
-                Master Architectural & Systems Ledger
-              </h2>
-            </div>
-            <span className="text-xs font-bold text-slate-500">
-              Showing {filteredLedger.length} of {MASTER_STUDIO_REGISTRY.length} verified projects & systems
-            </span>
-          </div>
-
-          {/* Search bar & Live Filter */}
-          <div className="flex flex-col sm:flex-row items-stretch gap-4">
-            <div className="relative flex-1">
-              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search across all 52+ works by title, client, discipline, or typology..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#F5F5F7] border border-slate-200/90 rounded-2xl pl-12 pr-4 py-3.5 text-sm font-bold text-[#1C1C72] placeholder:text-slate-400 outline-none focus:border-[#7B2DBF] focus:bg-white transition-all shadow-inner"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black text-slate-400 hover:text-slate-600"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Ledger Table */}
-          <div className="rounded-[28px] border border-slate-200/90 bg-white shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs font-bold">
-                <thead className="bg-[#F5F5F7] text-slate-500 uppercase tracking-widest text-[10px] border-b border-slate-200">
-                  <tr>
-                    <th className="py-4 px-6">Work / System</th>
-                    <th className="py-4 px-6">Discipline</th>
-                    <th className="py-4 px-6">Client / Context</th>
-                    <th className="py-4 px-6">Location</th>
-                    <th className="py-4 px-6">Year</th>
-                    <th className="py-4 px-6 text-right">Dossier</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {groupedLedger.map((group) => (
-                    <React.Fragment key={group.bucket}>
-                      <tr className="bg-[#F8F9FA] border-y border-black/[0.06]">
-                        <td colSpan={6} className="py-2.5 px-6">
-                          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em]">
-                            <span className="font-bold text-[#1C1C72]">
-                              {group.meta.label} &mdash; {group.meta.subtitle}
-                            </span>
-                            <span className="text-slate-500">
-                              {group.items.length} {group.items.length === 1 ? 'entry' : 'entries'}
-                            </span>
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-[9px] font-mono uppercase tracking-widest text-[#8A8E9E]">
+                            SYS
                           </div>
-                        </td>
-                      </tr>
-                      {group.items.map((item) => (
-                        <tr
-                          key={item.id}
-                          onClick={() => setSelectedProject(item)}
-                          className="hover:bg-slate-50/80 transition-colors cursor-pointer group"
-                        >
-                          <td className="py-4 px-6">
-                            <div className="flex items-center gap-3">
-                              {item.image ? (
-                                <img
-                                  src={item.image}
-                                  alt={item.title}
-                                  className="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
-                                />
-                              ) : (
-                                <div className="w-10 h-10 rounded-xl bg-[#F5F5F7] text-[#1C1C72] flex items-center justify-center font-bold shrink-0">
-                                  <Layers size={16} />
-                                </div>
-                              )}
-                              <div>
-                                <div className="font-black text-sm text-[#1C1C72] group-hover:text-[#7B2DBF] transition-colors">
-                                  {item.title}
-                                </div>
-                                <div className="text-[11px] text-slate-500 font-medium truncate max-w-md">
-                                  {item.scope}
-                                </div>
-                              </div>
-                            </div>
-                          </td>
+                        )}
+                      </div>
 
-                          <td className="py-4 px-6">
-                            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-[#1C1C72] border border-slate-200">
-                              {item.discipline}
-                            </span>
-                          </td>
+                      <div className="min-w-0">
+                        <div className="text-sm sm:text-[15px] font-semibold text-[#0F1126] group-hover:text-[#1C1C72] transition-colors truncate">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-[#8A8E9E] truncate mt-0.5">
+                          {item.scope}
+                        </div>
+                      </div>
 
-                          <td className="py-4 px-6 text-slate-700">
-                            {item.clientOrContext}
-                          </td>
+                      <span className="hidden md:block text-xs text-[#5C6070] truncate">
+                        {item.discipline}
+                      </span>
 
-                          <td className="py-4 px-6 text-slate-500">
-                            {item.location}
-                          </td>
+                      <span className="hidden md:block text-xs text-[#5C6070] truncate">
+                        {item.location}
+                      </span>
 
-                          <td className="py-4 px-6 text-slate-500 font-mono">
-                            {item.year}
-                          </td>
+                      <span className="text-[11px] font-mono text-[#8A8E9E] md:text-right whitespace-nowrap">
+                        {item.year}
+                      </span>
 
-                          <td className="py-4 px-6 text-right">
-                            <Link
-                              href={`/design-studio/${item.id}`}
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] group-hover:bg-[#1C1C72] text-[#1C1C72] group-hover:text-white text-[11px] font-mono font-bold transition-all"
-                            >
-                              <span>Inspect</span>
-                              <ArrowUpRight size={12} />
-                            </Link>
-                          </td>
-                        </tr>
-                      ))}
-                    </React.Fragment>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+                      <ArrowUpRight
+                        size={14}
+                        className="hidden md:block text-[#8A8E9E] group-hover:text-[#1C1C72] transition-colors justify-self-end"
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
 
-        {/* ── 6. DIRECT AR. SRIDHAR CONCIERGE ── */}
-        <section className="bg-[#F5F5F7] rounded-[36px] p-8 sm:p-14 border border-slate-200/90 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="space-y-3 max-w-2xl text-center md:text-left">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-[#7B2DBF]">Direct Principal Access</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#1C1C72] tracking-tight">
-              Begin an Interdisciplinary Commission
-            </h2>
-            <p className="text-slate-600 text-sm font-medium leading-relaxed">
-              Every commission—from regional urban master plans and university campuses to high-density habitats, bespoke timber joinery, and custom AI software—is directed personally by Ar. Sridhar Chauhan (SPA Delhi, CA/2023/161405).
-            </p>
-          </div>
+        <div className="border-t border-[#0F1126]/10 pt-6 flex items-center justify-between text-xs">
+          <span className="text-[#8A8E9E]">
+            {showAll
+              ? 'Showing full studio ledger (2020–2024 & ongoing).'
+              : `Showing ${BENTO_SHOWCASES.length} selected commissions.`}
+          </span>
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="font-mono uppercase tracking-[0.14em] text-[11px] text-[#1C1C72] hover:underline underline-offset-4 cursor-pointer"
+          >
+            {showAll ? 'Show selected only' : 'Show full archive'}
+          </button>
+        </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+        {groupedArchive.length === 0 && (
+          <div className="border-t border-[#0F1126]/12 pt-12 text-center space-y-3">
+            <p className="text-sm text-[#5C6070]">No archive entries match these filters.</p>
             <button
-              onClick={directGeneralWhatsApp}
-              className="px-8 py-4 rounded-full bg-[#1C1C72] hover:bg-[#2563EB] text-white font-bold text-sm tracking-tight flex items-center gap-2.5 shadow-xl hover:opacity-95 transition-all cursor-pointer"
+              onClick={() => {
+                setActiveYear('All Years');
+                setActiveDiscipline('All Disciplines');
+                setSearchQuery('');
+              }}
+              className="text-xs font-mono uppercase tracking-[0.14em] text-[#1C1C72] underline underline-offset-4 cursor-pointer"
             >
-              <MessageCircle size={16} />
-              <span>Direct Principal Consultation: +91 8826214348</span>
-              <ArrowUpRight size={15} />
+              Reset filters
             </button>
           </div>
-        </section>
-
-      </div>
-
-      {/* ── 7. APPLE PRO INTERACTIVE LIGHTBOX MODAL ── */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-300">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white rounded-[36px] max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl relative p-6 sm:p-10 space-y-6"
-            >
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 p-2 rounded-full bg-[#F5F5F7] hover:bg-slate-200 text-[#1C1C72] transition-colors"
-                aria-label="Close modal"
-              >
-                <X size={20} />
-              </button>
-
-              {selectedProject.image && (
-                <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-slate-950 relative">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-black uppercase text-[#1C1C72]">
-                    {selectedProject.tag || selectedProject.discipline}
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-2">
-                <div className="text-xs font-black uppercase tracking-widest text-[#2563EB]">
-                  {selectedProject.clientOrContext} • {selectedProject.location} • {selectedProject.year}
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-[#1C1C72]">
-                  {selectedProject.title}
-                </h3>
-                <p className="text-sm text-slate-600 font-medium leading-relaxed">
-                  {selectedProject.scope}
-                </p>
-              </div>
-
-              {selectedProject.specs && (
-                <div className="space-y-3 pt-4 border-t border-slate-100">
-                  <div className="text-xs font-black uppercase tracking-wider text-slate-400">Technical Specifications</div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold text-slate-700">
-                    {selectedProject.specs.map((spec, i) => (
-                      <div key={i} className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F5F5F7]">
-                        <CheckCircle2 size={14} className="text-[#2563EB]" />
-                        <span>{spec}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-xs text-slate-400 font-medium">
-                  Statutory Accreditation: <strong className="text-[#1C1C72]">CA/2023/161405</strong>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                  <Link
-                    href={`/design-studio/${selectedProject.id}`}
-                    className="w-full sm:w-auto px-5 py-3 rounded-full bg-[#1C1C72] text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:bg-[#7B2DBF] transition-all cursor-pointer"
-                  >
-                    <FileText size={15} />
-                    <span>Open Dossier ↗</span>
-                  </Link>
-
-                  <button
-                    onClick={() => connectOnWhatsApp(selectedProject)}
-                    className="w-full sm:w-auto px-5 py-3 rounded-full bg-gradient-to-r from-[#1C1C72] to-[#7B2DBF] text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg hover:opacity-95 transition-all cursor-pointer"
-                  >
-                    <MessageCircle size={15} />
-                    <span>Consult on WhatsApp</span>
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
         )}
-      </AnimatePresence>
+      </main>
 
+      {/* Open Studio Tools — Quiet Warm Paper Band */}
+      <section className="bg-[#F6F5F1] border-t border-[#0F1126]/8">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 py-16 space-y-12">
+          <div className="space-y-4">
+            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A8E9E]">
+              Open Tools &amp; Drawing Standards
+            </div>
+            <ul className="border-t border-[#0F1126]/15 divide-y divide-[#0F1126]/10">
+              {OPEN_STUDIO_TOOLS.map((tool) => (
+                <li
+                  key={tool.id}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[240px_minmax(0,1fr)_120px] gap-x-6 gap-y-1 py-4 items-baseline text-sm"
+                >
+                  <span className="font-semibold text-[#0F1126]">{tool.name}</span>
+                  <span className="hidden md:block text-xs text-[#5C6070]">{tool.tagline}</span>
+                  <a
+                    href={tool.downloadUrl}
+                    target={tool.downloadUrl.startsWith('http') ? '_blank' : undefined}
+                    rel={tool.downloadUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#1C1C72] hover:underline underline-offset-4 text-right whitespace-nowrap"
+                  >
+                    Download ({tool.fileSize})
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <footer className="border-t border-[#0F1126]/15 pt-10 flex flex-col md:flex-row justify-between gap-6 md:items-end text-xs text-[#5C6070]">
+            <div className="space-y-1">
+              <div className="font-semibold text-[#0F1126]">Ar. M. Sridhar Chauhan</div>
+              <div>Principal Architect &middot; SPA Delhi &middot; COA Reg. CA/2023/161405</div>
+              <div className="text-[#8A8E9E]">&copy; 2026 AGNAA Design Studio</div>
+            </div>
+            <div className="md:text-right space-y-1">
+              <div>469 TNGOs Colony, Financial District, Gachibowli, Hyderabad 500032</div>
+              <div>
+                <a href="mailto:sridhar.ar@agnaa.in" className="hover:text-[#0F1126]">
+                  sridhar.ar@agnaa.in
+                </a>
+                {' '}&middot;{' '}
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#0F1126]">
+                  +91 88262 14348
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </section>
     </div>
   );
 }
