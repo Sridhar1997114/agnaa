@@ -17,20 +17,20 @@ export interface OpenToolItem {
 export const OPEN_STUDIO_TOOLS: OpenToolItem[] = [
   {
     id: 'agnaa-voice-portable',
-    name: 'AGNAA Voice Agent v2.0 (Offline Dictation)',
-    tagline: 'Global F8 Voice-to-Text for AutoCAD, Revit & Windows',
+    name: 'AVA — AGNAA™ Voice Agent v2.0',
+    tagline: 'Hold Ctrl + Win to speak and type 3× faster in any app',
     category: 'Desktop AI Software',
-    description: 'The fastest offline voice typing companion for architects, engineers, and creators. Press F8 anywhere to speak directly into AutoCAD, Revit, Word, Chrome, and any Windows desktop application with zero cloud latency.',
+    description: 'Lifetime free, 100% private on-device voice-to-text for Windows 10/11 (macOS coming soon). Hold Ctrl + Win in Word, Chrome, Gmail, WhatsApp, Slack, Docs, Notion, VS Code, or any text box with zero cloud audio uploads.',
     features: [
       '100% Offline & Private (On-Device Local AI)',
-      'Sub-0.4s Instant Transcription',
-      'Architectural CAD dimension & beam vocabulary built-in',
-      'Zero installation required — single portable .exe'
+      'Instant Transcription with Smart Punctuation',
+      'Global Shortcut (Ctrl + Win), Hands-Free & Read-Aloud',
+      'Lifetime Free — Zero Subscriptions or Login'
     ],
-    systemSpecs: 'Windows 10/11 64-bit • 4GB RAM • Any Intel/AMD CPU or NVIDIA GPU',
-    version: 'v2.0 Portable',
-    downloadUrl: '/downloads/Agnaa-Voice-v2.0-Windows-Portable.zip',
-    fileSize: '142 MB',
+    systemSpecs: 'Windows 10/11 64-bit • 4GB RAM • Any Intel/AMD CPU (macOS coming soon)',
+    version: 'v2.0',
+    downloadUrl: '/downloads/AVA-Web-Setup.exe',
+    fileSize: '14.8 MB',
     badge: 'Flagship Desktop App',
     iconName: 'Mic',
     license: 'MIT / Free for Commercial & Personal Use'

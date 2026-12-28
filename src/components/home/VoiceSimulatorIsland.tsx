@@ -91,11 +91,11 @@ export function VoiceSimulatorIsland() {
 
       <div className="pt-6 border-t border-black/[0.08] mt-6 flex items-center justify-between text-xs">
         <a 
-          href="/downloads/Agnaa-Voice-v2.0-Windows-Portable.zip"
-          download
+          href="/downloads/AVA-Web-Setup.exe"
+          download="AVA-Web-Setup.exe"
           className="text-[#2563EB] font-bold hover:underline font-mono inline-flex items-center gap-1"
         >
-          <span>Download Portable App (.zip, 442 MB)</span>
+          <span>Download AVA for Windows (14.8 MB)</span>
         </a>
         <span className="text-[#5F6368] font-mono">On-Device Engine</span>
       </div>

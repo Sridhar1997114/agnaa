@@ -163,29 +163,42 @@ export default function FoundationPage() {
               Free Open AI Software & Master A2 Architectural Sheets
             </h2>
             <p className="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
-              We package advanced GitHub AI models into 1-click portable desktop apps so students, independent architects, and creators can run high-grade voice AI and production-tested A2 working drawing templates 100% free on their own PC.
+              We build 100% free, privacy-first desktop software and production-tested A2 working drawing templates so students, creators, and independent professionals can work faster on their own PC.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 flex flex-col justify-between hover:bg-white/15 transition-all">
+            <div className="bg-white/15 backdrop-blur-xl border border-white/30 rounded-3xl p-6 flex flex-col justify-between hover:bg-white/20 transition-all shadow-lg">
               <div className="space-y-3">
-                <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/20 text-white border border-white/20">
-                  v2.0 Portable
-                </span>
-                <h3 className="text-lg font-black text-white">AGNAA Voice Agent</h3>
-                <p className="text-xs text-blue-100 font-medium leading-relaxed">
-                  Press F8 anywhere to speak dimensions and annotations directly into AutoCAD, Revit, Word, and Windows. 100% offline & private.
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-white text-[#1C1C72]">
+                    AVA v2.0 · Lifetime Free
+                  </span>
+                  <div className="w-10 h-7 rounded-lg bg-white flex items-center justify-center shrink-0">
+                    <img src="/ava-brand/ava_logo.svg" alt="AVA logo" className="w-7 h-7" />
+                  </div>
+                </div>
+                <h3 className="text-lg font-black text-white">AVA — AGNAA™ Voice Agent</h3>
+                <p className="text-xs text-blue-50 font-medium leading-relaxed">
+                  Hold <strong>Ctrl + Win</strong> anywhere to speak naturally and type 3× faster in Word, Chrome, Gmail, WhatsApp, Slack, VS Code, or any app. 100% on-device &amp; private — zero cloud audio uploads. Windows 10/11 (macOS coming soon).
                 </p>
               </div>
-              <div className="pt-6 mt-4 border-t border-white/15">
+              <div className="pt-5 mt-4 border-t border-white/20 space-y-2">
                 <a
-                  href="/downloads/Agnaa-Voice-v2.0-Windows-Portable.zip"
+                  href="/downloads/AVA-Web-Setup.exe"
+                  download="AVA-Web-Setup.exe"
                   className="w-full py-3 px-4 rounded-xl bg-white hover:bg-blue-50 text-[#1C1C72] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all"
                 >
                   <ArrowUpRight size={14} className="text-[#2563EB]" />
-                  <span>Download Free (.zip)</span>
+                  <span>Download for Windows (14.8 MB)</span>
                 </a>
+                <Link
+                  href="/voice"
+                  className="w-full py-2 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all"
+                >
+                  <span>Full Details &amp; Offline Installer</span>
+                  <ArrowUpRight size={12} />
+                </Link>
               </div>
             </div>
 
