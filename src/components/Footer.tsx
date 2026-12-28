@@ -74,7 +74,12 @@ export const Footer = () => {
         </div>
 
         <div className="pt-6 border-t border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] text-[#6E6E73]">
-          <p>© 2026 AGNAA Design Studio. Council of Architecture CA/2023/161405.</p>
+          <p>
+            © 2026 AGNAA Design Studio. Council of Architecture CA/2023/161405. ·{' '}
+            <Link href="/privacy" className="hover:text-[#0B0C10] underline underline-offset-4 decoration-black/20 transition-colors">
+              Privacy Policy
+            </Link>
+          </p>
           <p className="inline-flex items-center gap-2 font-mono text-[11px]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#2264E5]" aria-hidden="true" />
             <span>AGNAA — Under Maintenance · Updating for New Year 2027</span>
