@@ -1,16 +1,23 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'AVA — AGNAA VOICE AGENT v2.0 | Speak. Paste. Private.',
+  title: 'AVA — AGNAA™ Voice Agent v2.0 | Speak Naturally. Free for Life.',
   description:
-    'AVA — AGNAA VOICE AGENT. When your PC can do it, why pay online with compromised privacy? Free forever, 100% local voice-to-text across WhatsApp, Gmail, Slack, Docs, Notion, and every app.',
+    'AVA — AGNAA™ Voice Agent. 100% private local Rust AI voice-to-text, lifetime free with zero cloud audio uploads. Works across Word, Chrome, Gmail, WhatsApp, Slack, Notion, VS Code & any text box.',
+  icons: {
+    icon: [
+      { url: '/ava-brand/ava_logo.svg', type: 'image/svg+xml' },
+      { url: '/ava-brand/ava.ico' },
+    ],
+    apple: [{ url: '/ava-brand/ava_badge_light_512.png', sizes: '512x512', type: 'image/png' }],
+  },
   alternates: {
     canonical: 'https://agnaa.in/voice',
   },
   openGraph: {
-    title: 'AVA — AGNAA VOICE AGENT v2.0 | Speak. Paste. Private.',
+    title: 'AVA — AGNAA™ Voice Agent v2.0 | Speak Naturally. Free for Life.',
     description:
-      '100% private local AI voice-to-text for Windows. 0 bytes uploaded. ~270ms latency. Free forever.',
+      '100% private local Rust AI voice-to-text for Windows. Zero cloud audio uploads, ~270ms latency, lifetime free.',
     url: 'https://agnaa.in/voice',
     siteName: 'AGNAA',
     type: 'website',
@@ -19,14 +26,14 @@ export const metadata: Metadata = {
         url: '/ava-release/01-ava-v2-apple-hero.png',
         width: 1920,
         height: 1080,
-        alt: 'AVA — AGNAA VOICE AGENT v2.0',
+        alt: 'AVA — AGNAA™ Voice Agent v2.0',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AVA — AGNAA VOICE AGENT v2.0',
-    description: 'When your PC can do it, why pay online with compromised privacy?',
+    title: 'AVA — AGNAA™ Voice Agent v2.0',
+    description: '100% private local Rust AI dictation. Lifetime free. Zero cloud uploads.',
     images: ['/ava-release/01-ava-v2-apple-hero.png'],
   },
 };

@@ -11,7 +11,6 @@ import {
   PORTFOLIO_2026_PAGES,
 } from '@/data/portfolio2026';
 import {
-  AgnaaLogoMark,
   VentureLogoMark,
 } from '@/components/portfolio/Portfolio2026Marks';
 
@@ -35,44 +34,6 @@ const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
 export default function Portfolio2026Page() {
   return (
     <div className="min-h-screen bg-white text-[#0F1126] font-sans antialiased">
-      {/* Minimal Sticky Chrome */}
-      <header className="sticky top-0 z-40 border-b border-[#0F1126]/10 bg-white/95 backdrop-blur-md">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
-          <Link href="/" className="flex items-center gap-2.5 text-[#0F1126] shrink-0">
-            <AgnaaLogoMark className="w-6 h-[18px]" />
-            <span className="font-semibold">AGNAA</span>
-            <span className="hidden sm:inline text-[#8A8E9E]">
-              — Selected Works 2026
-            </span>
-          </Link>
-
-          <nav className="flex items-center gap-4 sm:gap-6 shrink-0">
-            <Link
-              href="/design-studio"
-              className="text-[#5C6070] hover:text-[#0F1126] transition-colors"
-            >
-              2020–2024 Archive
-            </Link>
-            <a
-              href={PORTFOLIO_2026_PDF_URL}
-              download="AGNAA_2026_Selected_Works_Portfolio.pdf"
-              className="hidden md:inline-flex items-center gap-1.5 text-[#1C1C72] font-semibold hover:underline underline-offset-4"
-            >
-              <Download size={13} />
-              <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
-            >
-              Inquire
-            </a>
-          </nav>
-        </div>
-      </header>
-
       {/* Cover Band */}
       <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-12 sm:pt-16 pb-16 sm:pb-20 space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -354,59 +315,6 @@ export default function Portfolio2026Page() {
             </p>
           </div>
 
-          {/* Footer Contact */}
-          <footer className="border-t border-[#0F1126]/20 pt-10 flex flex-col md:flex-row justify-between gap-8 md:items-end">
-            <div className="space-y-4">
-              <div className="flex items-center gap-3.5">
-                <AgnaaLogoMark className="w-12 h-9" />
-                <div>
-                  <div className="text-sm font-extrabold tracking-[0.22em] text-[#1C1C72]">
-                    AGNAA
-                  </div>
-                  <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8A8E9E]">
-                    Design Studio &amp; Constructions
-                  </div>
-                </div>
-              </div>
-              <div className="text-xs text-[#5C6070] space-y-0.5">
-                <div className="text-sm font-semibold text-[#0F1126]">
-                  Ar. M. Sridhar Chauhan
-                </div>
-                <div>Principal Architect &middot; SPA Delhi &middot; COA Reg. CA/2023/161405</div>
-                <div className="text-[#8A8E9E] pt-1">
-                  &copy; 2026 AGNAA Design Studio
-                </div>
-              </div>
-            </div>
-
-            <div className="text-xs sm:text-sm text-[#5C6070] md:text-right space-y-1">
-              <div className="font-semibold text-[#0F1126]">
-                469 TNGOs Colony, Financial District
-              </div>
-              <div>Gachibowli, Hyderabad 500032</div>
-              <div>
-                <a href="mailto:sridhar.ar@agnaa.in" className="hover:text-[#0F1126]">
-                  sridhar.ar@agnaa.in
-                </a>
-                {' '}&middot;{' '}
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#0F1126]">
-                  +91 88262 14348
-                </a>
-              </div>
-              <div className="pt-1 flex md:justify-end gap-4 text-[11px] font-mono uppercase tracking-[0.14em]">
-                <Link href="/design-studio" className="hover:text-[#1C1C72]">
-                  2020–2024 Archive
-                </Link>
-                <a
-                  href={PORTFOLIO_2026_PDF_URL}
-                  download="AGNAA_2026_Selected_Works_Portfolio.pdf"
-                  className="text-[#1C1C72] font-semibold hover:underline underline-offset-4"
-                >
-                  Download PDF
-                </a>
-              </div>
-            </div>
-          </footer>
         </div>
       </section>
     </div>

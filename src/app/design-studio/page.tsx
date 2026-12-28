@@ -15,7 +15,6 @@ import {
   PORTFOLIO_2026_PROJECTS,
   PORTFOLIO_2026_ARCHIVE,
 } from '@/data/portfolio2026';
-import { AgnaaLogoMark } from '@/components/portfolio/Portfolio2026Marks';
 
 type YearFilter = 'All Years' | '2026' | '2023–2024' | '2020–2022' | 'Ongoing';
 
@@ -148,44 +147,6 @@ export default function DesignStudioPage() {
 
   return (
     <div className="min-h-screen bg-white text-[#0F1126] font-sans antialiased">
-      {/* Minimal Sticky Chrome */}
-      <header className="sticky top-0 z-40 border-b border-[#0F1126]/10 bg-white/95 backdrop-blur-md">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
-          <Link href="/" className="flex items-center gap-2.5 text-[#0F1126] shrink-0">
-            <AgnaaLogoMark className="w-6 h-[18px]" />
-            <span className="font-semibold">AGNAA</span>
-            <span className="hidden sm:inline text-[#8A8E9E]">
-              — Projects &amp; Archive
-            </span>
-          </Link>
-
-          <nav className="flex items-center gap-4 sm:gap-6 shrink-0">
-            <Link
-              href="/portfolio/2026"
-              className="text-[#1C1C72] font-semibold hover:underline underline-offset-4"
-            >
-              2026 Folio
-            </Link>
-            <a
-              href={PORTFOLIO_2026_PDF_URL}
-              download="AGNAA_2026_Selected_Works_Portfolio.pdf"
-              className="hidden md:inline-flex items-center gap-1.5 text-[#5C6070] hover:text-[#0F1126] transition-colors"
-            >
-              <Download size={13} />
-              <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
-            >
-              Inquire
-            </a>
-          </nav>
-        </div>
-      </header>
-
       {/* Quiet Editorial Hero */}
       <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-14 sm:pt-20 pb-12 border-b border-[#0F1126]/10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
@@ -450,7 +411,7 @@ export default function DesignStudioPage() {
               {OPEN_STUDIO_TOOLS.map((tool) => (
                 <li
                   key={tool.id}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[240px_minmax(0,1fr)_120px] gap-x-6 gap-y-1 py-4 items-baseline text-sm"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[260px_minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-4 items-baseline text-sm"
                 >
                   <span className="font-semibold text-[#0F1126]">{tool.name}</span>
                   <span className="hidden md:block text-xs text-[#5C6070]">{tool.tagline}</span>
@@ -466,26 +427,6 @@ export default function DesignStudioPage() {
               ))}
             </ul>
           </div>
-
-          <footer className="border-t border-[#0F1126]/15 pt-10 flex flex-col md:flex-row justify-between gap-6 md:items-end text-xs text-[#5C6070]">
-            <div className="space-y-1">
-              <div className="font-semibold text-[#0F1126]">Ar. M. Sridhar Chauhan</div>
-              <div>Principal Architect &middot; SPA Delhi &middot; COA Reg. CA/2023/161405</div>
-              <div className="text-[#8A8E9E]">&copy; 2026 AGNAA Design Studio</div>
-            </div>
-            <div className="md:text-right space-y-1">
-              <div>469 TNGOs Colony, Financial District, Gachibowli, Hyderabad 500032</div>
-              <div>
-                <a href="mailto:sridhar.ar@agnaa.in" className="hover:text-[#0F1126]">
-                  sridhar.ar@agnaa.in
-                </a>
-                {' '}&middot;{' '}
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#0F1126]">
-                  +91 88262 14348
-                </a>
-              </div>
-            </div>
-          </footer>
         </div>
       </section>
     </div>

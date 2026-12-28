@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- 3 identical 60-60-60 equilateral triangles (52x52x52px, 6px parallel gaps, transparent bg) -->
+  <polygon points="6.00,86.52 32.00,41.48 58.00,86.52" fill="#2563EB"/>
+  <polygon points="38.00,41.48 64.00,86.52 90.00,41.48" fill="#38BDF8"/>
+  <polygon points="70.00,86.52 96.00,41.48 122.00,86.52" fill="#2563EB"/>
+</svg>

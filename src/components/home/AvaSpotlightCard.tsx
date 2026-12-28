@@ -7,27 +7,44 @@ import { AvaMark } from '@/components/AvaMark';
 import { AVA_RELEASES } from '@/data/avaReleases';
 
 const DISMISS_KEY = 'agnaa_ava_spotlight_dismissed_v2';
-const OPEN_EVENT = 'agnaa:open-ava-launch';
+export const OPEN_AVA_EVENT = 'agnaa:open-ava-launch';
 
 /**
- * Top-right header button ("New Launch · AVA") that re-opens the closable
- * AVA image card anytime, even after a visitor dismisses it.
+ * Top-right header pill ("New Launch · AVA") that re-opens the closable
+ * AVA card on the homepage, or navigates directly to /voice on sub-pages.
  */
-export function AvaLaunchButton() {
-  return (
-    <button
-      type="button"
-      onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#EBEBF0] border border-[#0F1126]/12 text-[#0B0C10] text-[10px] sm:text-[10.5px] font-mono font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2264E5]"
-    >
+export function AvaLaunchButton({ onHome = true }: { onHome?: boolean }) {
+  const cls =
+    'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/[0.08] text-[#0B0C10] text-[10.5px] font-medium tracking-[-0.005em] whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2264E5]';
+
+  const inner = (
+    <>
       <span
         className="w-1.5 h-1.5 rounded-full shrink-0"
         style={{ backgroundImage: 'linear-gradient(135deg, #2264E5 0%, #6B25D6 100%)' }}
         aria-hidden="true"
       />
-      <span className="hidden sm:inline">New Launch ·</span>
-      <AvaMark className="w-[22px] h-[11px] shrink-0" label="" />
-      <span>AVA</span>
+      <span className="hidden sm:inline text-[#6E6E73]">New Launch</span>
+      <AvaMark className="w-[20px] h-[10px] shrink-0" label="" />
+      <span className="font-semibold">AVA</span>
+    </>
+  );
+
+  if (!onHome) {
+    return (
+      <Link href="/voice" className={cls}>
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new Event(OPEN_AVA_EVENT))}
+      className={cls}
+    >
+      {inner}
     </button>
   );
 }
@@ -37,15 +54,18 @@ export function AvaSpotlightCard() {
 
   useEffect(() => {
     const handleOpen = () => setOpen(true);
-    window.addEventListener(OPEN_EVENT, handleOpen);
+    window.addEventListener(OPEN_AVA_EVENT, handleOpen);
     try {
-      if (window.sessionStorage.getItem(DISMISS_KEY) !== '1') {
+      const dismissed = window.sessionStorage.getItem(DISMISS_KEY) === '1';
+      // Start open on desktop/tablet; stay neatly collapsed behind the top-right
+      // New Launch · AVA pill on narrow phones so architecture owns the screen.
+      if (!dismissed && window.innerWidth >= 768) {
         setOpen(true);
       }
     } catch {
-      setOpen(true);
+      if (window.innerWidth >= 768) setOpen(true);
     }
-    return () => window.removeEventListener(OPEN_EVENT, handleOpen);
+    return () => window.removeEventListener(OPEN_AVA_EVENT, handleOpen);
   }, []);
 
   useEffect(() => {
@@ -71,13 +91,13 @@ export function AvaSpotlightCard() {
   return (
     <aside
       aria-label="AVA — AGNAA Voice Agent"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[min(328px,calc(100vw-32px))] rounded-2xl bg-white/95 backdrop-blur-md border border-[#0F1126]/12 shadow-[0_20px_56px_rgba(11,12,16,0.16),0_4px_14px_rgba(11,12,16,0.06)] overflow-hidden"
+      className="fixed bottom-4 left-4 sm:bottom-5 sm:left-6 z-50 w-[min(264px,calc(100vw-32px))] rounded-2xl bg-white/95 backdrop-blur-xl border border-black/[0.1] shadow-[0_24px_64px_rgba(11,12,16,0.14),0_4px_16px_rgba(11,12,16,0.06)] overflow-hidden"
     >
       <button
         type="button"
         onClick={handleClose}
         aria-label="Close AVA promo"
-        className="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-[#F5F5F7] border border-black/10 text-[#0B0C10] flex items-center justify-center shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2264E5]"
+        className="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-full bg-white/92 hover:bg-[#F5F5F7] border border-black/10 text-[#0B0C10] flex items-center justify-center shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2264E5]"
       >
         <X className="w-3.5 h-3.5" aria-hidden="true" />
       </button>

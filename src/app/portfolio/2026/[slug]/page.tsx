@@ -49,45 +49,35 @@ export default async function Portfolio2026ProjectPage({ params }: Params) {
 
   return (
     <div className="min-h-screen bg-white text-[#0F1126] font-sans antialiased pb-24">
-      <header className="sticky top-0 z-40 border-b border-[#0F1126]/10 bg-white/95 backdrop-blur-md">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em]">
+      <div className="border-b border-black/[0.06] bg-[#F5F5F7]/60">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 h-11 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.14em]">
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/portfolio/2026"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0F1126] hover:text-[#1C1C72] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#0B0C10] hover:text-[#1C1C72] transition-colors shrink-0"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={13} />
               <span>2026 Portfolio</span>
             </Link>
-            <span className="text-[#0F1126]/20">/</span>
+            <span className="text-black/20">/</span>
             <span className="text-[#1C1C72] font-bold shrink-0">
               {String(project.order).padStart(2, '0')}
             </span>
-            <span className="hidden sm:inline text-[#5C6070] truncate">
+            <span className="hidden sm:inline text-[#6E6E73] truncate">
               {project.title}
             </span>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={PORTFOLIO_2026_PDF_URL}
-              download="AGNAA_2026_Selected_Works_Portfolio.pdf"
-              className="hidden md:inline-flex items-center gap-1.5 text-[#5C6070] hover:text-[#0F1126] transition-colors"
-            >
-              <Download size={13} />
-              <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-1.5 rounded-full bg-[#0F1126] hover:bg-[#1C1C72] text-white transition-colors"
-            >
-              Inquire
-            </a>
-          </div>
+          <a
+            href={PORTFOLIO_2026_PDF_URL}
+            download="AGNAA_2026_Selected_Works_Portfolio.pdf"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[#6E6E73] hover:text-[#0B0C10] transition-colors shrink-0"
+          >
+            <Download size={12} />
+            <span>PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
+          </a>
         </div>
-      </header>
+      </div>
 
       <main className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-14 sm:pt-20 space-y-16">
         {/* Title & Verified Facts */}

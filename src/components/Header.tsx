@@ -1,163 +1,140 @@
-"use client";
+'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Phone } from 'lucide-react';
-import { AgnaaLogo } from './AgnaaLogo';
-import { Button } from './Button';
+import { Menu, X } from 'lucide-react';
+import { AgnaaLogoMark } from '@/components/portfolio/Portfolio2026Marks';
+import { AvaLaunchButton } from '@/components/home/AvaSpotlightCard';
+
+const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
+  'Hi Ar. Sridhar, I found AGNAA.in and would like to discuss a project.'
+)}`;
+
+const NAV_LINKS = [
+  { label: '2026', href: '/portfolio/2026' },
+  { label: 'Work', href: '/design-studio' },
+  { label: 'Build', href: '/constructions' },
+  { label: 'Voice', href: '/voice' },
+  { label: 'Journal', href: '/blog' },
+  { label: 'Foundation', href: '/foundation' },
+] as const;
 
 export const Header = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 50);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     setIsMenuOpen(false);
   }, [pathname]);
 
-  const navLinks = [
-    { id: 'home', label: 'Home', href: '/' },
-    { id: 'design-studio', label: 'Design Studio', href: '/design-studio' },
-    { id: 'constructions', label: 'Constructions', href: '/constructions' },
-    { id: 'codex', label: 'Codex', href: '/blog' },
-    { id: 'foundation', label: 'Foundation', href: '/foundation' }
-  ];
-
-  const isDarkPage = !isScrolled && (pathname === '/voice');
-
   const isPortal =
-    pathname === '/' ||
     pathname?.startsWith('/app') ||
     pathname?.startsWith('/admin') ||
     pathname?.startsWith('/login') ||
     pathname?.startsWith('/shop') ||
     pathname?.startsWith('/client') ||
-    pathname?.startsWith('/portfolio/2026') ||
-    pathname?.startsWith('/design-studio');
+    pathname?.startsWith('/pro');
 
   if (isPortal) return null;
 
+  const isHome = pathname === '/';
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname?.startsWith(`${href}/`);
+
   return (
-    <header className={`fixed top-0 w-full z-40 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-xl py-4 shadow-sm border-b border-gray-200' : 'bg-transparent py-6'}`}>
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        <Link href="/" className="flex items-center cursor-pointer group">
-          <AgnaaLogo className="w-auto h-8 md:h-10 hover:opacity-90 transition-opacity drop-shadow-[0_0_15px_rgba(123,45,191,0.2)]" />
+    <header className="sticky top-0 left-0 right-0 z-40 h-[52px] bg-white/85 backdrop-blur-xl border-b border-black/[0.08]">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-full flex items-center justify-between gap-3">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-[#0B0C10] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72]"
+          aria-label="AGNAA Home"
+        >
+          <AgnaaLogoMark className="w-[22px] h-[16px]" />
+          <span className="text-[13px] font-semibold tracking-[0.14em] uppercase">AGNAA</span>
         </Link>
-        
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-10 font-bold text-sm tracking-wide">
-          {navLinks.map(link => (
-            <Link 
-              key={link.id} 
-              href={link.href}
-              className={`transition-colors relative ${
-                pathname === link.href 
-                  ? (isDarkPage ? 'text-white' : 'text-[#1C1C72]') 
-                  : (isDarkPage ? 'text-slate-300 hover:text-white' : 'text-gray-500 hover:text-[#7B2DBF]')
-              }`}
-            >
-              {link.label}
-              {pathname === link.href && (
-                <span className={`absolute -bottom-2 left-0 w-full h-0.5 ${
-                  isDarkPage 
-                    ? 'bg-gradient-to-r from-purple-400 to-indigo-400 shadow-[0_0_10px_rgba(168,85,247,0.5)]' 
-                    : 'bg-gradient-to-r from-[#1C1C72] to-[#7B2DBF] shadow-[0_0_10px_rgba(123,45,191,0.5)]'
-                } rounded-full`}></span>
-              )}
-            </Link>
-          ))}
+
+        {/* Calm Apple-style centered nav */}
+        <nav className="hidden lg:flex items-center gap-7 text-[12px] tracking-[-0.005em]" aria-label="Primary navigation">
+          {NAV_LINKS.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72] ${
+                  active ? 'text-[#0B0C10] font-semibold' : 'text-[#6E6E73] hover:text-[#0B0C10]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
-        
-        {/* Desktop Single Action Pill Right Cluster */}
-        <div className="hidden lg:flex items-center gap-6">
-          <Link 
-            href="/client" 
-            className={`text-xs font-mono font-bold tracking-wider uppercase transition-colors ${
-              pathname === '/client' 
-                ? 'text-[#7B2DBF]' 
-                : isDarkPage ? 'text-slate-300 hover:text-white' : 'text-gray-500 hover:text-[#1C1C72]'
-            }`}
-          >
-            Client Portal
-          </Link>
 
-          <div className={`w-px h-5 ${isDarkPage ? 'bg-white/15' : 'bg-gray-200'}`}></div>
-
-          <a 
-            href="https://wa.me/918826214348?text=Hello%20Ar.%20Sridhar%20Chauhan,%20I%20would%20like%20to%20consult%20regarding%20an%20architectural%20commission." 
+        {/* Right cluster: Inquire + top-right New Launch · AVA */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1C1C72] to-[#7B2DBF] hover:opacity-95 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
+            className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-[#0B0C10] hover:bg-[#1C1C72] text-white text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C72]"
           >
-            <Phone size={14} className="text-purple-200" />
-            <span>Consult Ar. Sridhar</span>
+            Inquire
           </a>
-        </div>
 
-        {/* Mobile Toggle */}
-        <button aria-label="Toggle menu" className="lg:hidden text-[#1C1C72] hover:text-[#7B2DBF] transition-all p-2 -mr-2 bg-white/50 backdrop-blur-md rounded-full shadow-sm border border-gray-100" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          <AvaLaunchButton onHome={isHome} />
+
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="lg:hidden p-1.5 rounded-full text-[#0B0C10] hover:bg-[#F5F5F7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C72]"
+          >
+            {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu - Full Screen Overlay */}
+      {/* Clean full-screen white mobile menu */}
       {isMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-white animate-in fade-in duration-300">
-          <div className="flex flex-col h-full">
-            <div className="flex items-center justify-between px-6 py-5 border-b border-black/[0.06]">
-              <AgnaaLogo className="h-8 w-auto" />
-              <button aria-label="Close menu" className="p-2 -mr-2 text-[#1C1C72] bg-[#F8F9FA] rounded-full border border-black/[0.08]" onClick={() => setIsMenuOpen(false)}>
-                <X size={20} />
-              </button>
-            </div>
-            
-            <div className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-6">
-              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#5F6368]">Studio Navigation</div>
-              <div className="flex flex-col gap-4">
-                {navLinks.map(link => (
-                  <Link 
-                    key={link.id} 
-                    href={link.href}
-                    className={`text-xl font-bold tracking-tight transition-colors ${pathname === link.href ? 'text-[#7B2DBF]' : 'text-[#1C1C72] hover:text-[#7B2DBF]'}`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-              
-              <div className="mt-auto pt-6 flex flex-col gap-3 pb-6">
-                <a 
-                  href="https://wa.me/918826214348?text=Hello%20Ar.%20Sridhar%20Chauhan,%20I%20would%20like%20to%20consult%20regarding%20an%20architectural%20commission."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2.5 text-sm font-semibold py-3.5 rounded-full bg-gradient-to-r from-[#1C1C72] to-[#7B2DBF] text-white shadow-sm"
-                >
-                  <Phone size={16} className="text-purple-200" /> Consult Ar. Sridhar
-                </a>
-                <Link 
-                  href="/client" 
-                  className="flex items-center justify-center py-3 rounded-full text-xs font-mono font-bold text-[#1C1C72] bg-[#F8F9FA] border border-black/[0.08]"
-                >
-                  Client Portal Login
-                </Link>
-              </div>
-            </div>
+        <div className="lg:hidden fixed inset-0 top-[52px] z-50 bg-white border-t border-black/[0.08] flex flex-col px-6 py-8">
+          <nav className="flex flex-col divide-y divide-black/[0.06]" aria-label="Mobile navigation">
+            <Link
+              href="/"
+              className="py-4 text-[22px] font-medium tracking-[-0.02em] text-[#0B0C10]"
+            >
+              Home
+            </Link>
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`py-4 text-[22px] font-medium tracking-[-0.02em] ${
+                  isActive(link.href) ? 'text-[#2264E5]' : 'text-[#0B0C10]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mt-auto pb-8 flex flex-col gap-3">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3.5 rounded-full bg-[#0B0C10] text-white text-center text-[14px] font-medium"
+            >
+              Inquire on WhatsApp
+            </a>
+            <Link
+              href="/client"
+              className="w-full py-3 rounded-full bg-[#F5F5F7] text-[#0B0C10] text-center text-[13px] font-medium"
+            >
+              Client Portal
+            </Link>
           </div>
         </div>
       )}

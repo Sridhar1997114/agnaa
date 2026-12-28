@@ -1,14 +1,16 @@
 /**
  * Single source of truth for AVA v2 installer downloads.
  *
- * Branded agnaa.in URLs redirect via next.config.mjs to the GitHub Release CDN
- * on Sridhar1997114/agnaa (tag: ava-v2.0). Override via NEXT_PUBLIC_AVA_* env
- * vars on Vercel if migrating binaries to Cloudflare R2 or Vercel Blob.
+ * AVA-Web-Setup.exe is self-hosted directly at /downloads/AVA-Web-Setup.exe.
+ * AVA-Setup.exe (685.3 MB) and macOS DMG redirect via next.config.mjs to the
+ * GitHub Release CDN on Sridhar1997114/agnaa (tag: ava-v2.0). Override via
+ * NEXT_PUBLIC_AVA_* env vars on Vercel when migrating to R2 or Blob storage.
  */
 
 export interface AvaInstallerAsset {
   filename: string;
   sizeLabel: string;
+  sha256: string;
   url: string;
   available: boolean;
   note?: string;
@@ -27,26 +29,29 @@ export const AVA_RELEASES = {
   windowsWeb: {
     filename: 'AVA-Web-Setup.exe',
     sizeLabel: '14.8 MB',
+    sha256: 'AAC7713009DE1D75EC8340ACC4F51980CE1001A6CE1E8E755AC8665D3CEECB89',
     url:
       process.env.NEXT_PUBLIC_AVA_WINDOWS_WEB_URL?.trim() ||
       '/downloads/AVA-Web-Setup.exe',
     available: true,
-    note: 'Installs AVA + downloads local Parakeet AI model during setup',
+    note: 'Installs AVA and downloads the local Parakeet AI model automatically during setup.',
   } satisfies AvaInstallerAsset,
   windowsOffline: {
     filename: 'AVA-Setup.exe',
-    sizeLabel: '685 MB',
+    sizeLabel: '685.3 MB',
+    sha256: 'D031AB32E8FBC7CA7DF304673E757CE163478B92719192AA268AFFCC10864183',
     url:
       process.env.NEXT_PUBLIC_AVA_WINDOWS_OFFLINE_URL?.trim() ||
       '/downloads/AVA-Setup.exe',
     available: true,
-    note: 'Self-contained offline installer with Parakeet AI model pre-bundled',
+    note: 'Self-contained offline installer with the local model pre-bundled.',
   } satisfies AvaInstallerAsset,
   macOsLite: {
     filename: 'AVA-v2.0-macOS-Lite.dmg',
     sizeLabel: 'Apple Silicon',
+    sha256: '',
     url: macDmgUrl,
     available: Boolean(macDmgUrl),
-    note: 'macOS build coming next',
+    note: 'Apple Silicon .dmg — Releasing Next',
   } satisfies AvaInstallerAsset,
 } as const;
