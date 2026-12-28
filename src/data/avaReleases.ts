@@ -55,8 +55,8 @@ export const AVA_RELEASES = {
     key: 'mac-arm-lite',
     label: 'macOS Apple Silicon (Lite)',
     filename: 'AVA-v2.0-macOS-Lite.dmg',
-    sizeLabel: '17.2 MB',
-    sha256: '471D0C4C4A75B863739B70C7B5D612114AED3D503CEB6E36488751A38E48EF7C',
+    sizeLabel: '17.4 MB',
+    sha256: 'D150ECBEAEE7E98FE28A56E5C20858B5E315E529E9444FFE918F76CCD829B302',
     url:
       process.env.NEXT_PUBLIC_AVA_MACOS_DMG_URL?.trim() ||
       '/downloads/AVA-v2.0-macOS-Lite.dmg',
@@ -67,8 +67,8 @@ export const AVA_RELEASES = {
     key: 'mac-arm-offline',
     label: 'macOS Apple Silicon (Offline)',
     filename: 'AVA-v2.0-macOS-Offline.dmg',
-    sizeLabel: '544 MB',
-    sha256: 'B1C6C2B17E5908E5D750E78D1393D34D02EB6595ABFEBB5C5BC5B9A796FA070C',
+    sizeLabel: '544.2 MB',
+    sha256: '192B5D777B1B099D1278352662A15C765EFFAC8744FDF6B2CEEDDE48D6EE890B',
     url: '/downloads/AVA-v2.0-macOS-Offline.dmg',
     available: true,
     note: 'M1 / M2 / M3 / M4 Macs · macOS 12+ · Pre-bundled Parakeet AI, zero internet.',
