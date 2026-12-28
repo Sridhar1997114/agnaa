@@ -60,8 +60,8 @@ export const AVA_RELEASES = {
     url:
       process.env.NEXT_PUBLIC_AVA_MACOS_DMG_URL?.trim() ||
       '/downloads/AVA-v2.0-macOS-Lite.dmg',
-    available: true,
-    note: 'M1 / M2 / M3 / M4 Macs · macOS 14 Sonoma+ · Sets up silently in the background.',
+    available: false,
+    note: 'M1 / M2 / M3 / M4 Macs · Paused pending Apple notarization.',
   } satisfies AvaInstallerAsset,
   macOsOffline: {
     key: 'mac-arm-offline',
@@ -70,8 +70,8 @@ export const AVA_RELEASES = {
     sizeLabel: '544.2 MB',
     sha256: '192B5D777B1B099D1278352662A15C765EFFAC8744FDF6B2CEEDDE48D6EE890B',
     url: '/downloads/AVA-v2.0-macOS-Offline.dmg',
-    available: true,
-    note: 'M1 / M2 / M3 / M4 Macs · macOS 14 Sonoma+ · Complete standalone installer.',
+    available: false,
+    note: 'M1 / M2 / M3 / M4 Macs · Paused pending Apple notarization.',
   } satisfies AvaInstallerAsset,
   macOsIntelLite: {
     key: 'mac-intel-lite',
@@ -80,8 +80,8 @@ export const AVA_RELEASES = {
     sizeLabel: '2.4 MB',
     sha256: '4929152CEF1D7CC74888D346F566DB459F37261485405BE77E748FD26B202469',
     url: '/downloads/AVA-v2.0-macOS-Intel-Lite.dmg',
-    available: true,
-    note: '2017 MacBook Air & Intel Macs · macOS 12 Monterey+ · Sets up silently in the background.',
+    available: false,
+    note: 'Intel Macs · Paused pending Apple notarization.',
   } satisfies AvaInstallerAsset,
   macOsIntelOffline: {
     key: 'mac-intel-offline',
@@ -90,16 +90,12 @@ export const AVA_RELEASES = {
     sizeLabel: '60.5 MB',
     sha256: 'F0380CCE9CCB10794061E4AD05B5DAB820139CBEA4CB704DB449D38C4CD8F511',
     url: '/downloads/AVA-v2.0-macOS-Intel-Offline.dmg',
-    available: true,
-    note: '2017 MacBook Air & Intel Macs · macOS 12 Monterey+ · Complete standalone installer.',
+    available: false,
+    note: 'Intel Macs · Paused pending Apple notarization.',
   } satisfies AvaInstallerAsset,
 } as const;
 
 export const ALL_AVA_INSTALLERS: readonly AvaInstallerAsset[] = [
   AVA_RELEASES.windowsWeb,
   AVA_RELEASES.windowsOffline,
-  AVA_RELEASES.macOsLite,
-  AVA_RELEASES.macOsOffline,
-  AVA_RELEASES.macOsIntelLite,
-  AVA_RELEASES.macOsIntelOffline,
 ];
