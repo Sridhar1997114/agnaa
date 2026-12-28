@@ -83,6 +83,21 @@ const nextConfig = {
         destination: 'https://github.com/Sridhar1997114/ava/releases/download/ava-v2.0/AVA-v2.0-macOS-Lite.dmg',
         permanent: false,
       },
+      {
+        source: '/downloads/AVA-v2.0-macOS-Offline.dmg',
+        destination: 'https://github.com/Sridhar1997114/ava/releases/download/ava-v2.0/AVA-v2.0-macOS-Offline.dmg',
+        permanent: false,
+      },
+      {
+        source: '/downloads/AVA-v2.0-macOS-Intel-Lite.dmg',
+        destination: 'https://github.com/Sridhar1997114/ava/releases/download/ava-v2.0/AVA-v2.0-macOS-Intel-Lite.dmg',
+        permanent: false,
+      },
+      {
+        source: '/downloads/AVA-v2.0-macOS-Intel-Offline.dmg',
+        destination: 'https://github.com/Sridhar1997114/ava/releases/download/ava-v2.0/AVA-v2.0-macOS-Intel-Offline.dmg',
+        permanent: false,
+      },
     ];
   },
 };

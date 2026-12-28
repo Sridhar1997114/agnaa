@@ -12,7 +12,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
-import { AVA_RELEASES } from '@/data/avaReleases';
+import { ALL_AVA_INSTALLERS, AVA_RELEASES, AVA_RELEASE_PAGE } from '@/data/avaReleases';
 
 function WindowsIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -119,9 +119,8 @@ const APPS = [
 
 export default function VoicePage() {
   const [copiedUpi, setCopiedUpi] = useState(false);
-  const [copiedHash, setCopiedHash] = useState<'web' | 'offline' | null>(null);
+  const [copiedHash, setCopiedHash] = useState<string | null>(null);
   const [shaOpen, setShaOpen] = useState(false);
-  const [macNoticeOpen, setMacNoticeOpen] = useState(false);
 
   const handleCopyUpi = async () => {
     try {
@@ -133,7 +132,7 @@ export default function VoicePage() {
     }
   };
 
-  const handleCopyHash = async (which: 'web' | 'offline', value: string) => {
+  const handleCopyHash = async (which: string, value: string) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedHash(which);
@@ -205,40 +204,135 @@ export default function VoicePage() {
                 />
               </a>
 
-              {AVA_RELEASES.macOsLite.available ? (
-                <a
-                  href={AVA_RELEASES.macOsLite.url}
-                  download={AVA_RELEASES.macOsLite.filename}
-                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-[14.5px] font-medium text-[#0A0C10] whitespace-nowrap bg-[#F8F9FC] hover:bg-[#EFF2F8] border border-[#0A0C10]/12 transition-colors ${focusRing}`}
-                >
-                  <AppleIcon className="w-4 h-4 shrink-0" />
-                  <span>Download for macOS (17.2 MB)</span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  aria-expanded={macNoticeOpen}
-                  onClick={() => setMacNoticeOpen((prev) => !prev)}
-                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-[14.5px] font-medium text-[#0A0C10] whitespace-nowrap bg-[#F8F9FC] hover:bg-[#EFF2F8] border border-[#0A0C10]/12 transition-colors ${focusRing}`}
-                >
-                  <AppleIcon className="w-4 h-4 shrink-0 text-[#5A6375]" />
-                  <span>Download for macOS (.dmg)</span>
-                </button>
-              )}
+              <a
+                href="#all-downloads"
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-full text-[13.5px] sm:text-[14.5px] font-medium text-[#0A0C10] text-center leading-snug sm:whitespace-nowrap bg-[#F8F9FC] hover:bg-[#EFF2F8] border border-[#0A0C10]/12 transition-colors ${focusRing}`}
+              >
+                <AppleIcon className="w-4 h-4 shrink-0" />
+                <span>Download for macOS — All Versions</span>
+                <ChevronDown className="w-4 h-4 shrink-0 text-[#5A6375]" aria-hidden="true" />
+              </a>
             </div>
 
-            {/* Secondary offline installer + macOS note + SHA-256 verification toggle */}
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-[#5A6375]">
-              <a
-                href={AVA_RELEASES.windowsOffline.url}
-                download={AVA_RELEASES.windowsOffline.filename}
-                className={`underline underline-offset-4 decoration-[#0A0C10]/20 hover:text-[#0A0C10] hover:decoration-[#0A0C10]/50 transition-colors ${focusRing}`}
-              >
-                Want zero internet during setup? Download Full Offline Installer (685 MB)
-              </a>
-              <span className="text-[#0A0C10]/20 hidden sm:inline" aria-hidden="true">
-                |
-              </span>
+            {/* All macOS & Windows Versions List — visible right under the buttons */}
+            <div
+              id="all-downloads"
+              className="w-full max-w-[820px] mt-3 rounded-3xl bg-[#F8F9FC] border border-[#0A0C10]/10 p-5 sm:p-6 text-left space-y-5 scroll-mt-20"
+            >
+              {/* macOS section */}
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0A0C10]">
+                    <AppleIcon className="w-4 h-4 text-[#6B25D6]" />
+                    <span>macOS — Choose your Mac processor</span>
+                  </div>
+                  <span className="text-[11px] font-mono text-[#5A6375]">
+                    macOS 12 Monterey+ · ⌥ Option + ⌘ Command
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {/* Intel Macs (2017 MacBook Air / Monterey) */}
+                  <div className="rounded-2xl bg-white border border-[#0A0C10]/10 p-4 space-y-3">
+                    <div className="space-y-0.5">
+                      <div className="text-[13.5px] font-semibold text-[#0A0C10]">
+                        Intel Mac (x86_64)
+                      </div>
+                      <p className="text-[11.5px] text-[#5A6375] leading-snug">
+                        2017 MacBook Air &amp; 2013–2020 Macs · macOS 12 Monterey+
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={AVA_RELEASES.macOsIntelLite.url}
+                        download={AVA_RELEASES.macOsIntelLite.filename}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0A0C10] hover:bg-[#2264E5] text-white text-[12px] font-medium transition-colors whitespace-nowrap ${focusRing}`}
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Lite ({AVA_RELEASES.macOsIntelLite.sizeLabel})</span>
+                      </a>
+                      <a
+                        href={AVA_RELEASES.macOsIntelOffline.url}
+                        download={AVA_RELEASES.macOsIntelOffline.filename}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F8] border border-[#0A0C10]/12 text-[#0A0C10] text-[12px] font-medium transition-colors whitespace-nowrap ${focusRing}`}
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Offline ({AVA_RELEASES.macOsIntelOffline.sizeLabel})</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Apple Silicon Macs (M1/M2/M3/M4) */}
+                  <div className="rounded-2xl bg-white border border-[#0A0C10]/10 p-4 space-y-3">
+                    <div className="space-y-0.5">
+                      <div className="text-[13.5px] font-semibold text-[#0A0C10]">
+                        Apple Silicon (M1 / M2 / M3 / M4)
+                      </div>
+                      <p className="text-[11.5px] text-[#5A6375] leading-snug">
+                        2020 &amp; newer Macs · Parakeet AI · macOS 12+
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={AVA_RELEASES.macOsLite.url}
+                        download={AVA_RELEASES.macOsLite.filename}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0A0C10] hover:bg-[#6B25D6] text-white text-[12px] font-medium transition-colors whitespace-nowrap ${focusRing}`}
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Lite ({AVA_RELEASES.macOsLite.sizeLabel})</span>
+                      </a>
+                      <a
+                        href={AVA_RELEASES.macOsOffline.url}
+                        download={AVA_RELEASES.macOsOffline.filename}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F8] border border-[#0A0C10]/12 text-[#0A0C10] text-[12px] font-medium transition-colors whitespace-nowrap ${focusRing}`}
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Offline ({AVA_RELEASES.macOsOffline.sizeLabel})</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-[11.5px] text-[#5A6375]">
+                  <strong className="font-semibold text-[#0A0C10]">Not sure which Mac?</strong>{' '}
+                  Click the Apple menu → <em>About This Mac</em>: if it says{' '}
+                  <em>Processor: Intel Core</em>, download <strong>Intel Mac</strong>; if it says{' '}
+                  <em>Chip: Apple M1/M2/M3/M4</em>, download <strong>Apple Silicon</strong>.
+                </p>
+              </div>
+
+              {/* Windows row */}
+              <div className="pt-4 border-t border-[#0A0C10]/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0A0C10]">
+                  <WindowsIcon className="w-3.5 h-3.5 text-[#2264E5]" />
+                  <span>Windows 10 / 11 (64-bit)</span>
+                  <span className="font-mono text-[11px] font-normal text-[#5A6375]">
+                    · Ctrl + Win
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={AVA_RELEASES.windowsWeb.url}
+                    download={AVA_RELEASES.windowsWeb.filename}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#EFF2F8] border border-[#0A0C10]/12 text-[#0A0C10] text-[12px] font-medium transition-colors whitespace-nowrap ${focusRing}`}
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#2264E5]" aria-hidden="true" />
+                    <span>Web Setup ({AVA_RELEASES.windowsWeb.sizeLabel})</span>
+                  </a>
+                  <a
+                    href={AVA_RELEASES.windowsOffline.url}
+                    download={AVA_RELEASES.windowsOffline.filename}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#EFF2F8] border border-[#0A0C10]/12 text-[#0A0C10] text-[12px] font-medium transition-colors whitespace-nowrap ${focusRing}`}
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#2264E5]" aria-hidden="true" />
+                    <span>Full Offline ({AVA_RELEASES.windowsOffline.sizeLabel})</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Secondary links: GitHub Release + SHA-256 verification toggle */}
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12.5px] text-[#5A6375]">
               <button
                 type="button"
                 aria-expanded={shaOpen}
@@ -246,39 +340,38 @@ export default function VoicePage() {
                 className={`inline-flex items-center gap-1 font-mono text-[11.5px] text-[#5A6375] hover:text-[#0A0C10] transition-colors ${focusRing}`}
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#2264E5]" aria-hidden="true" />
-                <span>SHA-256 Checksums</span>
+                <span>SHA-256 Checksums (All 6 Files)</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform ${shaOpen ? 'rotate-180' : ''}`}
                   aria-hidden="true"
                 />
               </button>
-              {!AVA_RELEASES.macOsLite.available ? (
-                <span className="font-mono text-[11.5px] text-[#5A6375]">
-                  · Apple Silicon .dmg — Releasing Next
-                </span>
-              ) : (
-                <span className="font-mono text-[11.5px] text-[#5A6375]">
-                  · macOS: Apple Silicon · ⌥ Option + ⌘ Command
-                </span>
-              )}
+              <span className="text-[#0A0C10]/20 hidden sm:inline" aria-hidden="true">
+                |
+              </span>
+              <a
+                href={AVA_RELEASE_PAGE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`underline underline-offset-4 decoration-[#0A0C10]/20 hover:text-[#0A0C10] hover:decoration-[#0A0C10]/50 transition-colors ${focusRing}`}
+              >
+                View all builds on GitHub Releases
+              </a>
             </div>
 
-            {/* Collapsible SHA-256 verification panel */}
+            {/* Collapsible SHA-256 verification panel (all 6 installers) */}
             {shaOpen && (
               <div
                 role="region"
                 aria-label="SHA-256 Installer Verification Checksums"
-                className="w-full max-w-[680px] rounded-2xl bg-[#F8F9FC] border border-[#0A0C10]/10 p-4 sm:p-5 text-left space-y-3"
+                className="w-full max-w-[760px] rounded-2xl bg-[#F8F9FC] border border-[#0A0C10]/10 p-4 sm:p-5 text-left space-y-3"
               >
                 <p className="text-[11.5px] font-mono uppercase tracking-[0.12em] text-[#5A6375]">
-                  SHA-256 Verification
+                  SHA-256 Verification — All 6 Official Installers
                 </p>
-                {[
-                  { key: 'web' as const, asset: AVA_RELEASES.windowsWeb },
-                  { key: 'offline' as const, asset: AVA_RELEASES.windowsOffline },
-                ].map(({ key, asset }) => (
+                {ALL_AVA_INSTALLERS.map((asset) => (
                   <div
-                    key={key}
+                    key={asset.key}
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[#0A0C10]/[0.07] first:pt-0 first:border-t-0"
                   >
                     <div className="min-w-0">
@@ -292,10 +385,10 @@ export default function VoicePage() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleCopyHash(key, asset.sha256)}
+                      onClick={() => handleCopyHash(asset.key, asset.sha256)}
                       className={`shrink-0 self-start sm:self-center inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#0A0C10]/12 text-[11px] font-medium text-[#0A0C10] hover:bg-[#EFF2F8] transition-colors ${focusRing}`}
                     >
-                      {copiedHash === key ? (
+                      {copiedHash === asset.key ? (
                         <>
                           <Check className="w-3 h-3 text-emerald-600" aria-hidden="true" />
                           <span>Copied</span>
@@ -312,26 +405,16 @@ export default function VoicePage() {
               </div>
             )}
 
-            {macNoticeOpen && !AVA_RELEASES.macOsLite.available && (
-              <p
-                role="status"
-                className="text-[12px] font-mono text-[#5A6375] bg-[#F8F9FC] border border-[#0A0C10]/10 rounded-xl px-4 py-2 max-w-[56ch]"
-              >
-                Apple Silicon .dmg — Releasing Next · Target:{' '}
-                <span className="text-[#0A0C10]">{AVA_RELEASES.macOsLite.filename}</span> via{' '}
-                <span className="text-[#0A0C10]">{AVA_RELEASES.workflowPath}</span>.
-              </p>
-            )}
-
             {/* Honest Windows SmartScreen Tip */}
             <p className="inline-flex items-start sm:items-center gap-2 text-left sm:text-center text-[12px] leading-[1.5] text-[#5A6375] bg-[#F8F9FC] border border-[#0A0C10]/[0.08] rounded-2xl px-4 py-2.5 max-w-[68ch] mt-1">
               <Info className="w-3.5 h-3.5 text-[#2264E5] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
               <span>
-                <strong className="font-semibold text-[#0A0C10]">First-run Note:</strong> On
-                Windows, if SmartScreen prompts while Store verification completes, click &ldquo;More
-                info&rdquo; → &ldquo;Run anyway&rdquo;. On macOS, open the .dmg, drag AVA to
-                Applications, then right-click → &ldquo;Open&rdquo; and allow Microphone &amp;
-                Accessibility. Runs 100% offline with zero telemetry.
+                  <strong className="font-semibold text-[#0A0C10]">First-run Note:</strong> On
+                  Windows, if SmartScreen prompts while Store verification completes, click &ldquo;More
+                  info&rdquo; → &ldquo;Run anyway&rdquo;. On macOS, open the .dmg, drag AVA to
+                  Applications, then right-click → &ldquo;Open&rdquo; (or System Settings → Privacy
+                  &amp; Security → Open Anyway) and allow Microphone &amp; Accessibility. Runs 100%
+                  offline with zero telemetry.
               </span>
             </p>
           </div>
