@@ -20,7 +20,7 @@ export function VoiceSimulatorIsland() {
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C72]/10 text-[#1C1C72] text-xs font-mono font-bold">
             <Mic size={14} className={voiceSimulating ? "text-red-500 animate-pulse" : "text-[#7B2DBF]"} />
-            <span>AGNAA VOICE v2.0 (WHISPER F8 ENGINE)</span>
+            <span>AVA — AGNAA VOICE AGENT</span>
           </div>
           <span className="text-xs text-[#5F6368] font-mono">ON-DEVICE OFFLINE</span>
         </div>
@@ -81,7 +81,7 @@ export function VoiceSimulatorIsland() {
 
           <div className="p-3 rounded-xl bg-[#F8F9FA] border border-black/[0.04] font-mono text-xs text-[#1C1C72] min-h-[48px] flex items-center">
             {voiceSimulating ? (
-              <span className="text-[#7B2DBF] animate-pulse">Transcribing acoustics via on-device quantized model...</span>
+              <span className="text-[#7B2DBF] animate-pulse">Transcribing privately on your device...</span>
             ) : (
               <span>"{voiceText}"</span>
             )}
@@ -97,7 +97,7 @@ export function VoiceSimulatorIsland() {
         >
           <span>Download Portable App (.zip, 442 MB)</span>
         </a>
-        <span className="text-[#5F6368] font-mono">Whisper F8 Engine</span>
+        <span className="text-[#5F6368] font-mono">On-Device Engine</span>
       </div>
     </div>
   );

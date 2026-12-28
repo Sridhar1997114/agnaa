@@ -173,7 +173,7 @@ export default function FoundationPage() {
                 <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/20 text-white border border-white/20">
                   v2.0 Portable
                 </span>
-                <h3 className="text-lg font-black text-white">AGNAA Voice (Whisper CAD)</h3>
+                <h3 className="text-lg font-black text-white">AGNAA Voice Agent</h3>
                 <p className="text-xs text-blue-100 font-medium leading-relaxed">
                   Press F8 anywhere to speak dimensions and annotations directly into AutoCAD, Revit, Word, and Windows. 100% offline & private.
                 </p>

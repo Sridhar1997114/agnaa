@@ -57,7 +57,7 @@ export async function GET() {
     ],
     "practiceEngines": {
       "engine01_spatial": "COA Rule 33 Pure Agent Direct-to-Source Material Escrow (0% contractor markup)",
-      "engine02_computational_ai": "AGNAA Voice v2.0 (442MB on-device Whisper F8), Checkpoint-250 (LoRA Distill-7B statutory model), 12 client-side engineering calculators"
+      "engine02_computational_ai": "AVA — AGNAA Voice Agent v2.0 (100% on-device offline dictation), Checkpoint-250 (LoRA Distill-7B statutory model), 12 client-side engineering calculators"
     },
     "endpoints": {
       "llms_full_json": "https://agnaa.in/llms-full.json",

@@ -96,8 +96,8 @@ export function DossierPlanViewerIsland({ plans, discipline, projectTitle }: Dos
                   </div>
                   <div className="p-4 rounded-xl bg-white/[0.06] border border-white/10 space-y-2">
                     <span className="text-[10px] text-blue-300">02. INFERENCE</span>
-                    <div className="font-bold text-white">Whisper F8</div>
-                    <div className="text-[10px] text-slate-400">Int8 Quantized Core</div>
+                    <div className="font-bold text-white">Local AI</div>
+                    <div className="text-[10px] text-slate-400">On-Device Core</div>
                   </div>
                   <div className="p-4 rounded-xl bg-white/[0.06] border border-white/10 space-y-2">
                     <span className="text-[10px] text-emerald-300">03. PARSER</span>

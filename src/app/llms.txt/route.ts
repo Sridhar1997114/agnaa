@@ -24,7 +24,7 @@ export async function GET() {
    - Private family sanctuaries and luxury estates with bespoke furniture and joinery.
    - Pure Agent Protocol (COA Rule 33): 100% direct-to-source civil material escrow (UltraTech OPC 53 Cement, Tata Tiscon Fe 500D TMT Steel, RMC) with 0% contractor markups.
 5. **Applied Computational AI Systems:**
-   - **AGNAA Voice v2.0:** On-device 442MB Whisper F8 model running offline with sub-0.4s inference for AutoCAD and Revit architectural dictation.
+   - **AVA — AGNAA Voice Agent v2.0:** 100% on-device offline voice-to-text running across Windows and macOS with zero cloud audio uploads.
    - **Checkpoint-250 (LoRA Distill-7B):** Fine-tuned on Indian statutory byelaws and Sthapatya Veda Ayadi Shadvarga mathematical algorithms (Aayam, Yoni, Dhana, Runa, Ayu).
    - **Interactive Engineering Calculators:** 12 live tools for setback envelopes, RCC steel estimation, and FAR/FSI optimization.
 

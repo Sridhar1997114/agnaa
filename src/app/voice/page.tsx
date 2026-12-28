@@ -43,7 +43,7 @@ const PILLARS = [
   {
     icon: Zap,
     title: 'Equally or More Competent Than Paid Apps',
-    body: 'Built natively in pure Rust + NVIDIA Parakeet TDT v3 (~270ms latency, 25 languages, smart punctuation, removes filler words, formats numbered & bullet lists cleanly). Works in Word, Chrome, Gmail, WhatsApp, Slack, Notion, VS Code & any text box.',
+    body: 'Fast on-device AI (~270ms latency, 25 languages, smart punctuation, removes filler words, formats numbered & bullet lists cleanly). Works in Word, Chrome, Gmail, WhatsApp, Slack, Notion, VS Code & any text box.',
     tint: 'text-[#6B25D6] bg-[#6B25D6]/8',
   },
   {
@@ -68,7 +68,7 @@ const VOICE_STATES = [
   {
     src: '/ava-brand/ava_processing.svg',
     label: 'Processing',
-    caption: 'Rust AI · ~270ms',
+    caption: 'On-device · ~270ms',
   },
 ] as const;
 
@@ -95,7 +95,7 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Speed & Tech',
-    ava: 'Pure Rust + Local Parakeet AI (~270ms)',
+    ava: 'On-Device Local AI (~270ms)',
     paid: 'Cloud round-trip latency',
   },
   {
@@ -157,10 +157,10 @@ export default function VoicePage() {
         <div className="flex flex-col items-center space-y-6">
           <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#F8F9FC] border border-[#0A0C10]/10 text-[9.5px] sm:text-[11px] font-mono uppercase tracking-[0.09em] sm:tracking-[0.16em] text-[#5A6375] whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-            100% Private · Local Rust AI · Lifetime Free
+            100% Private · On-Device AI · Lifetime Free
           </span>
 
-          {/* Prominent 3-triangle AVA brand logo from D:\OPEN AI WHISPER\AVA Logo\final\ava_logo.svg */}
+          {/* Prominent 3-triangle AVA brand logo */}
           <div className="w-[144px] h-[104px] sm:w-[168px] sm:h-[118px] rounded-[28px] bg-white border border-[#0A0C10]/[0.08] shadow-[0_24px_60px_rgba(34,100,229,0.12),0_6px_18px_rgba(10,12,16,0.04)] flex items-center justify-center">
             <img
               src="/ava-brand/ava_logo.svg"
@@ -227,7 +227,7 @@ export default function VoicePage() {
                     <span>macOS — Choose your Mac processor</span>
                   </div>
                   <span className="text-[11px] font-mono text-[#5A6375]">
-                    macOS 12 Monterey+ · ⌥ Option + ⌘ Command
+                    ⌥ Option + ⌘ Command
                   </span>
                 </div>
 
@@ -269,7 +269,7 @@ export default function VoicePage() {
                         Apple Silicon (M1 / M2 / M3 / M4)
                       </div>
                       <p className="text-[11.5px] text-[#5A6375] leading-snug">
-                        2020 &amp; newer Macs · Parakeet AI · macOS 12+
+                        2020 &amp; newer Macs · macOS 14 Sonoma+
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">

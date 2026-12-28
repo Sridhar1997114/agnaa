@@ -37,7 +37,7 @@ export const AVA_RELEASES = {
       process.env.NEXT_PUBLIC_AVA_WINDOWS_WEB_URL?.trim() ||
       '/downloads/AVA-Web-Setup.exe',
     available: true,
-    note: 'Windows 10/11 (64-bit) · Downloads local engine during setup.',
+    note: 'Windows 10/11 (64-bit) · Sets up cleanly in the background.',
   } satisfies AvaInstallerAsset,
   windowsOffline: {
     key: 'win-offline',
@@ -49,7 +49,7 @@ export const AVA_RELEASES = {
       process.env.NEXT_PUBLIC_AVA_WINDOWS_OFFLINE_URL?.trim() ||
       '/downloads/AVA-Setup.exe',
     available: true,
-    note: 'Windows 10/11 (64-bit) · Complete offline installer, no internet needed.',
+    note: 'Windows 10/11 (64-bit) · Complete standalone installer, no internet needed.',
   } satisfies AvaInstallerAsset,
   macOsLite: {
     key: 'mac-arm-lite',
@@ -61,7 +61,7 @@ export const AVA_RELEASES = {
       process.env.NEXT_PUBLIC_AVA_MACOS_DMG_URL?.trim() ||
       '/downloads/AVA-v2.0-macOS-Lite.dmg',
     available: true,
-    note: 'M1 / M2 / M3 / M4 Macs · macOS 12+ · Downloads Parakeet AI on first run.',
+    note: 'M1 / M2 / M3 / M4 Macs · macOS 14 Sonoma+ · Sets up silently in the background.',
   } satisfies AvaInstallerAsset,
   macOsOffline: {
     key: 'mac-arm-offline',
@@ -71,7 +71,7 @@ export const AVA_RELEASES = {
     sha256: '192B5D777B1B099D1278352662A15C765EFFAC8744FDF6B2CEEDDE48D6EE890B',
     url: '/downloads/AVA-v2.0-macOS-Offline.dmg',
     available: true,
-    note: 'M1 / M2 / M3 / M4 Macs · macOS 12+ · Pre-bundled Parakeet AI, zero internet.',
+    note: 'M1 / M2 / M3 / M4 Macs · macOS 14 Sonoma+ · Complete standalone installer.',
   } satisfies AvaInstallerAsset,
   macOsIntelLite: {
     key: 'mac-intel-lite',
@@ -81,7 +81,7 @@ export const AVA_RELEASES = {
     sha256: '4929152CEF1D7CC74888D346F566DB459F37261485405BE77E748FD26B202469',
     url: '/downloads/AVA-v2.0-macOS-Intel-Lite.dmg',
     available: true,
-    note: '2017 MacBook Air & Intel Macs · macOS 12 Monterey+ · Downloads ~60 MB local Whisper EN engine.',
+    note: '2017 MacBook Air & Intel Macs · macOS 12 Monterey+ · Sets up silently in the background.',
   } satisfies AvaInstallerAsset,
   macOsIntelOffline: {
     key: 'mac-intel-offline',
@@ -91,7 +91,7 @@ export const AVA_RELEASES = {
     sha256: 'F0380CCE9CCB10794061E4AD05B5DAB820139CBEA4CB704DB449D38C4CD8F511',
     url: '/downloads/AVA-v2.0-macOS-Intel-Offline.dmg',
     available: true,
-    note: '2017 MacBook Air & Intel Macs · macOS 12 Monterey+ · Pre-bundled local Whisper EN engine.',
+    note: '2017 MacBook Air & Intel Macs · macOS 12 Monterey+ · Complete standalone installer.',
   } satisfies AvaInstallerAsset,
 } as const;
 

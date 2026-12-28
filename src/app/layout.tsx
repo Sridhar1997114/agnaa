@@ -182,7 +182,7 @@ const jsonLdLocalBusiness = {
         itemOffered: {
           '@type': 'Service',
           name: 'Computational Architecture & On-Device AI Tools',
-          description: 'AGNAA Voice v2.0 offline Whisper F8 CAD dictation and Checkpoint-250 LoRA reasoning engine for statutory byelaw and Ayadi Shadvarga calculations.'
+          description: 'AVA — AGNAA Voice Agent offline dictation and Checkpoint-250 LoRA reasoning engine for statutory byelaw and Ayadi Shadvarga calculations.'
         }
       }
     ]

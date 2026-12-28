@@ -17,12 +17,12 @@ export interface OpenToolItem {
 export const OPEN_STUDIO_TOOLS: OpenToolItem[] = [
   {
     id: 'agnaa-voice-portable',
-    name: 'AGNAA Voice v2.0 (Whisper Offline Dictation)',
+    name: 'AGNAA Voice Agent v2.0 (Offline Dictation)',
     tagline: 'Global F8 Voice-to-Text for AutoCAD, Revit & Windows',
     category: 'Desktop AI Software',
     description: 'The fastest offline voice typing companion for architects, engineers, and creators. Press F8 anywhere to speak directly into AutoCAD, Revit, Word, Chrome, and any Windows desktop application with zero cloud latency.',
     features: [
-      '100% Offline & Private (Local Whisper Model)',
+      '100% Offline & Private (On-Device Local AI)',
       'Sub-0.4s Instant Transcription',
       'Architectural CAD dimension & beam vocabulary built-in',
       'Zero installation required — single portable .exe'
@@ -44,7 +44,7 @@ export const OPEN_STUDIO_TOOLS: OpenToolItem[] = [
     features: [
       'Zero Python / Conda setup — packaged Windows launcher',
       'Human-realistic emotional cadence and intonation',
-      'Local ONNX & Torch acceleration for CPU or NVIDIA GPU',
+      'Local CPU & GPU acceleration on Windows and Mac',
       'Unlimited batch audio export (WAV / MP3)'
     ],
     systemSpecs: 'Windows 10/11 64-bit • 8GB RAM • DirectML / CPU / CUDA compatible',
