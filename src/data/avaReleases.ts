@@ -17,7 +17,7 @@ export interface AvaInstallerAsset {
 }
 
 export const AVA_RELEASE_TAG = 'ava-v2.0';
-export const AVA_RELEASE_BASE = `https://github.com/Sridhar1997114/agnaa/releases/download/${AVA_RELEASE_TAG}`;
+export const AVA_RELEASE_BASE = `https://github.com/Sridhar1997114/ava/releases/download/${AVA_RELEASE_TAG}`;
 
 const macDmgUrl = process.env.NEXT_PUBLIC_AVA_MACOS_DMG_URL?.trim() || '';
 
@@ -25,7 +25,7 @@ export const AVA_RELEASES = {
   version: 'v2.0',
   releaseTag: AVA_RELEASE_TAG,
   upiId: '8826214348@ybl',
-  workflowPath: '.github/workflows/build-ava-v2.yml',
+  workflowPath: '.github/workflows/build-macos-only.yml',
   windowsWeb: {
     filename: 'AVA-Web-Setup.exe',
     sizeLabel: '14.8 MB',

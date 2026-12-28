@@ -337,14 +337,14 @@ export default function VoicePage() {
       <section className="max-w-[1160px] mx-auto px-5 sm:px-8 pb-20 sm:pb-24 space-y-8">
         <div className="rounded-[28px] overflow-hidden bg-white border border-[#0A0C10]/[0.08] shadow-[0_28px_80px_rgba(10,12,16,0.08)]">
           <video
-            src="/ava-release/04-ava-v2-apple-film.mp4"
-            poster="/ava-release/01-ava-v2-apple-hero.png"
+            src="/ava-release/05-ava-v2-win-mac-film.mp4"
+            poster="/ava-release/05-ava-v2-win-mac-shortcut.png"
             autoPlay
             loop
             muted
             playsInline
             controls
-            aria-label="AVA v2.0 product demo showing local voice-to-text with zero bytes uploaded"
+            aria-label="AVA v2.0 product demo showing Windows Ctrl + Win and macOS Option + Command dictation running locally"
             className="w-full h-auto block aspect-video bg-white"
           />
         </div>
@@ -379,8 +379,8 @@ export default function VoicePage() {
           </figure>
           <figure className="rounded-[24px] overflow-hidden bg-white border border-[#0A0C10]/[0.08] shadow-[0_18px_50px_rgba(10,12,16,0.05)]">
             <img
-              src="/ava-release/03-ava-v2-apple-shortcut.png"
-              alt="Hold Ctrl + Win, speak, release — works across WhatsApp, Gmail, Slack, Docs, Notion, and everywhere"
+              src="/ava-release/05-ava-v2-win-mac-shortcut.png"
+              alt="Windows Ctrl + Win and macOS Option + Command — works across WhatsApp, Gmail, Slack, Word, Docs, Notion, VS Code, and everywhere"
               className="w-full h-auto block aspect-video object-cover"
               loading="lazy"
             />
@@ -517,15 +517,19 @@ export default function VoicePage() {
                 <kbd className="px-1.5 py-0.5 rounded bg-[#EFF2F8] border border-[#0A0C10]/10 font-mono text-[11.5px] text-[#0A0C10] whitespace-nowrap">
                   Ctrl + Win
                 </kbd>{' '}
-                to dictate,{' '}
+                on Windows or{' '}
+                <kbd className="px-1.5 py-0.5 rounded bg-[#EFF2F8] border border-[#0A0C10]/10 font-mono text-[11.5px] text-[#0A0C10] whitespace-nowrap">
+                  ⌥ Option + ⌘ Command
+                </kbd>{' '}
+                on Mac. On Windows, also use{' '}
                 <kbd className="px-1.5 py-0.5 rounded bg-[#EFF2F8] border border-[#0A0C10]/10 font-mono text-[11.5px] text-[#0A0C10] whitespace-nowrap">
                   Ctrl + Shift + Space
                 </kbd>{' '}
-                for hands-free live typing, or{' '}
+                (hands-free) or{' '}
                 <kbd className="px-1.5 py-0.5 rounded bg-[#EFF2F8] border border-[#0A0C10]/10 font-mono text-[11.5px] text-[#0A0C10] whitespace-nowrap">
                   Ctrl + Space
                 </kbd>{' '}
-                to read highlighted text aloud.
+                (read aloud).
               </p>
             </div>
             <div className="p-7 sm:p-8 space-y-2">

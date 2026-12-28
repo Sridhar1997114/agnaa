@@ -75,12 +75,12 @@ const nextConfig = {
       },
       {
         source: '/downloads/AVA-Setup.exe',
-        destination: 'https://github.com/Sridhar1997114/agnaa/releases/download/ava-v2.0/AVA-Setup.exe',
+        destination: 'https://github.com/Sridhar1997114/ava/releases/download/ava-v2.0/AVA-Setup.exe',
         permanent: false,
       },
       {
         source: '/downloads/AVA-v2.0-macOS-Lite.dmg',
-        destination: 'https://github.com/Sridhar1997114/agnaa/releases/download/ava-v2.0/AVA-v2.0-macOS-Lite.dmg',
+        destination: 'https://github.com/Sridhar1997114/ava/releases/download/ava-v2.0/AVA-v2.0-macOS-Lite.dmg',
         permanent: false,
       },
     ];

@@ -119,7 +119,7 @@ export function AvaSpotlightCard() {
             AVA — Voice Agent
           </div>
           <div className="text-[11px] text-[#6E6E73] leading-tight mt-0.5 truncate">
-            Free · Local AI · Ctrl + Win
+            Free · Ctrl + Win
           </div>
         </div>
 
