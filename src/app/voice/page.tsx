@@ -212,7 +212,7 @@ export default function VoicePage() {
                   className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-[14.5px] font-medium text-[#0A0C10] whitespace-nowrap bg-[#F8F9FC] hover:bg-[#EFF2F8] border border-[#0A0C10]/12 transition-colors ${focusRing}`}
                 >
                   <AppleIcon className="w-4 h-4 shrink-0" />
-                  <span>Download for macOS (.dmg)</span>
+                  <span>Download for macOS (17.2 MB)</span>
                 </a>
               ) : (
                 <button
@@ -252,9 +252,13 @@ export default function VoicePage() {
                   aria-hidden="true"
                 />
               </button>
-              {!AVA_RELEASES.macOsLite.available && (
+              {!AVA_RELEASES.macOsLite.available ? (
                 <span className="font-mono text-[11.5px] text-[#5A6375]">
                   · Apple Silicon .dmg — Releasing Next
+                </span>
+              ) : (
+                <span className="font-mono text-[11.5px] text-[#5A6375]">
+                  · macOS: Apple Silicon · ⌥ Option + ⌘ Command
                 </span>
               )}
             </div>
@@ -323,10 +327,11 @@ export default function VoicePage() {
             <p className="inline-flex items-start sm:items-center gap-2 text-left sm:text-center text-[12px] leading-[1.5] text-[#5A6375] bg-[#F8F9FC] border border-[#0A0C10]/[0.08] rounded-2xl px-4 py-2.5 max-w-[68ch] mt-1">
               <Info className="w-3.5 h-3.5 text-[#2264E5] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
               <span>
-                <strong className="font-semibold text-[#0A0C10]">Windows Note:</strong> While
-                Microsoft Store verification completes, if Windows SmartScreen prompts on first run,
-                click &ldquo;More info&rdquo; → &ldquo;Run anyway&rdquo;. AVA runs 100% offline with
-                zero telemetry.
+                <strong className="font-semibold text-[#0A0C10]">First-run Note:</strong> On
+                Windows, if SmartScreen prompts while Store verification completes, click &ldquo;More
+                info&rdquo; → &ldquo;Run anyway&rdquo;. On macOS, open the .dmg, drag AVA to
+                Applications, then right-click → &ldquo;Open&rdquo; and allow Microphone &amp;
+                Accessibility. Runs 100% offline with zero telemetry.
               </span>
             </p>
           </div>

@@ -48,10 +48,10 @@ export const AVA_RELEASES = {
   } satisfies AvaInstallerAsset,
   macOsLite: {
     filename: 'AVA-v2.0-macOS-Lite.dmg',
-    sizeLabel: 'Apple Silicon',
+    sizeLabel: '17.2 MB · Apple Silicon',
     sha256: '',
-    url: macDmgUrl,
-    available: Boolean(macDmgUrl),
-    note: 'Apple Silicon .dmg — Releasing Next',
+    url: macDmgUrl || '/downloads/AVA-v2.0-macOS-Lite.dmg',
+    available: true,
+    note: 'Apple Silicon .dmg — Hold Option + Command to dictate.',
   } satisfies AvaInstallerAsset,
 } as const;
