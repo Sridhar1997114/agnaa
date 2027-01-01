@@ -26,8 +26,8 @@ export async function POST(req: NextRequest) {
     const userCount = messages.filter((m) => m.role === 'user').length;
     if (userCount > 10) {
       return NextResponse.json({
-        reply: "We've covered a lot of ground! For a detailed estimate, full BOQ, or to speak with Agnaa Design Studio directly, the next best step is a formal consultation.\n\n📞 +91-8179261230 | [hello@agnaa.in](mailto:hello@agnaa.in)",
-        options: [{ label: 'Contact Agnaa', link: 'https://agnaa.in/contact' }]
+        reply: "We've covered a lot of ground! For a detailed estimate, full BOQ, or to speak with AGNAA Design Studio directly, the next best step is a consultation.\n\nPhone / WhatsApp: +91 88262 14348 | [sridhar.ar@agnaa.in](mailto:sridhar.ar@agnaa.in)",
+        options: [{ label: 'Start a Project', link: 'https://agnaa.in/start-project' }]
       });
     }
 
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     if (!apiKey) {
       console.error('GOOGLE_GENERATIVE_AI_API_KEY is missing.');
       return NextResponse.json({ 
-        reply: 'AGNAA Intelligence is currently undergoing maintenance. Please contact +91-8179261230 for immediate assistance.' 
+        reply: 'AGNAA Intelligence is temporarily unavailable. Please reach us directly on +91 88262 14348 or https://agnaa.in/start-project.' 
       });
     }
 
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('Agnaa Intelligence Error:', error);
     return NextResponse.json({ 
-      reply: 'An error occurred while connecting to the core intelligence network. Please try again or reach out to hello@agnaa.in.'
+      reply: 'An error occurred while connecting. Please try again or reach us at +91 88262 14348 / sridhar.ar@agnaa.in.'
     }, { status: 500 });
   }
 }

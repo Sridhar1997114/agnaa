@@ -55,16 +55,8 @@ export function AvaSpotlightCard() {
   useEffect(() => {
     const handleOpen = () => setOpen(true);
     window.addEventListener(OPEN_AVA_EVENT, handleOpen);
-    try {
-      const dismissed = window.sessionStorage.getItem(DISMISS_KEY) === '1';
-      // Start open on desktop/tablet; stay neatly collapsed behind the top-right
-      // New Launch · AVA pill on narrow phones so architecture owns the screen.
-      if (!dismissed && window.innerWidth >= 768) {
-        setOpen(true);
-      }
-    } catch {
-      if (window.innerWidth >= 768) setOpen(true);
-    }
+    // Stay neatly collapsed behind the top-right "New Launch · AVA" pill on initial load
+    // so the interactive Plot Studio hero stays 100% unobstructed.
     return () => window.removeEventListener(OPEN_AVA_EVENT, handleOpen);
   }, []);
 

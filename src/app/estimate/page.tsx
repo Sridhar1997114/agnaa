@@ -1310,8 +1310,14 @@ function EstimateContent() {
 export default function EstimatePage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#FBFBFE]">
-        <Loader2 className="w-12 h-12 text-[#1C1C72] animate-spin" />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FBFBFE] px-6 text-center space-y-4">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-[#1C1C72]">
+          Hyderabad Construction Cost Estimator
+        </h1>
+        <p className="text-sm text-[#5F6368] max-w-md">
+          Loading instant build budget breakdown for residential plots, materials, and finishes across Hyderabad.
+        </p>
+        <Loader2 className="w-8 h-8 text-[#1C1C72] animate-spin" />
       </div>
     }>
       <EstimateContent />

@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 import { calculators, CalculatorMeta } from '@/lib/calculators';
 
 const CATEGORIES = [
-  { id: 'all', label: 'All 8 Core Modules' },
+  { id: 'all', label: 'All 12 Calculators' },
   { id: 'Structure', label: 'Construction & Setbacks' },
   { id: 'Interior', label: 'Interiors & Finishes' },
   { id: 'Financial', label: 'Approvals & ROI' },

@@ -49,7 +49,7 @@ export const DISCIPLINE_PILLARS: DisciplinePillar[] = [
     id: 'Spatial Architecture',
     title: 'Spatial Architecture & Urbanism',
     subtitle: 'Urban Design, Civic Campuses & Sovereign Habitats',
-    description: 'Territorial master plans, university and cultural campuses, high-density residential habitats, and bespoke turnkey estates designed from first-principles physics and statutory rigor.',
+    description: 'Territorial master plans, university and cultural campuses, high-density residential habitats, and complete design-and-build homes from concept to handover.',
     countBadge: '24+ Commissions',
     standardsBadge: 'NBC 2026 & GHMC Licensed',
     accentColor: '#1C1C72',
@@ -59,14 +59,14 @@ export const DISCIPLINE_PILLARS: DisciplinePillar[] = [
       'Territorial Urban Master Plans & TOD Envelopes',
       'Institutional & Campus Architecture (NBC Part 4 Egress)',
       'High-Density Residential Habitats & Living Ensembles',
-      'Bespoke Turnkey Architecture & Pure Agent Escrow'
+      'Complete Design & Build (Concept to Handover)'
     ]
   },
   {
     id: 'Software & Systems',
     title: 'Software Systems & Spatial UI/UX',
     subtitle: 'Code as Architectural Material',
-    description: 'Proprietary speech synthesis AI, real-time client escrow portals, 12 structural engineering calculators, and GIS urban zoning engines built in modern TypeScript and Python.',
+    description: 'Proprietary speech software, client project tracking portals, 12 structural and planning calculators, and GIS urban zoning tools built in modern TypeScript and Python.',
     countBadge: '4 Proprietary Engines',
     standardsBadge: 'Next.js 15 • Python • AI',
     accentColor: '#2563EB',
@@ -74,7 +74,7 @@ export const DISCIPLINE_PILLARS: DisciplinePillar[] = [
     iconName: 'Code2',
     keyDeliverables: [
       'Agnaa Voice Spatial Speech Engine',
-      'Client Milestone & Escrow Vault',
+      'Client Progress & Billing Portal',
       '12 Structural & Cost Calculation Engines',
       'HMDA/GHMC GeoGIS Feasibility Engine'
     ]
@@ -93,7 +93,7 @@ export const DISCIPLINE_PILLARS: DisciplinePillar[] = [
       'Solid Hardwood Architectural Consoles',
       'Custom Machined Brass Spatial Hardware',
       'Fluted Acoustic Wall & Ceiling Systems',
-      'Curated Penthouse & Villa Turnkey Interiors'
+      'Curated Penthouse & Villa Complete Interiors'
     ]
   },
   {
@@ -221,17 +221,17 @@ export const BENTO_SHOWCASES: StudioProject[] = [
   },
   {
     id: 'agnaa-client-escrow-portal',
-    title: 'Client Milestone Escrow & Live-Cam Portal',
+    title: 'Client Progress, Site Photos & Billing Portal',
     clientOrContext: 'AGNAA Engineering Engine',
     location: 'Financial District, Hyderabad',
     year: '2020',
     discipline: 'Software & Systems',
     type: 'Software & UI/UX',
     category: 'Software & AI',
-    scope: 'Client portal with milestone escrow releases, live site camera feeds & automatic bills.',
+    scope: 'Client portal with stage-by-stage approvals, live site camera feeds & clear billing.',
     image: '/projects/gachibowli-tngos-facade.webp',
     isConfidential: false,
-    tag: 'Client Escrow Vault',
+    tag: 'Client Portal',
     bentoSpan: 'col-span-1 md:col-span-1 lg:col-span-1 row-span-1',
     bentoHighlight: 'Zero-Trust Milestone Escrow',
     specs: ['Automated milestone escrow release', 'Live RTSP site camera proxy', 'GST compliant automated invoicing', 'Direct Ar. Sridhar chat dispatch']
@@ -327,17 +327,17 @@ export const MASTER_STUDIO_REGISTRY: StudioProject[] = [
   },
   {
     id: 'agnaa-client-escrow-portal',
-    title: 'Client Milestone Escrow & Live-Cam Vault',
+    title: 'Client Progress & Site Photo Portal',
     clientOrContext: 'AGNAA Engineering Engine',
     location: 'Financial District, Hyderabad',
     year: '2020',
     discipline: 'Software & Systems',
     type: 'Software & UI/UX',
     category: 'Software & AI',
-    scope: 'Client portal with milestone escrow releases, live site camera feeds & automatic bills.',
+    scope: 'Client portal with stage-by-stage approvals, live site camera feeds & clear billing.',
     image: '/projects/gachibowli-tngos-facade.webp',
-    tag: 'Client Escrow Vault',
-    specs: ['Automated milestone escrow release', 'Live RTSP site camera proxy', 'GST compliant automated invoicing']
+    tag: 'Client Portal',
+    specs: ['Stage-by-stage approval tracking', 'Live RTSP site camera proxy', 'GST compliant automated invoicing']
   },
   {
     id: 'agnaa-engineering-calculators',

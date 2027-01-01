@@ -52,5 +52,5 @@ When users ask for calculations or building codes, link them to:
 
 # Escalation & Consultation
 Transition ready clients smoothly:
-"For an architectural consultation or turnkey villa execution in Hyderabad with Principal Architect Ar. Sridhar, connect with our studio at +91-8826214348, via [hello@agnaa.in](mailto:hello@agnaa.in), or initiate the [4-Step Feasibility Wizard](https://agnaa.in/start-project)."
+"For an architectural consultation or complete design-and-build project in Hyderabad with Principal Architect Ar. M. Sridhar Chauhan, connect at +91 88262 14348, via [sridhar.ar@agnaa.in](mailto:sridhar.ar@agnaa.in), or use our [Project Inquiry Form](https://agnaa.in/start-project)."
 `;

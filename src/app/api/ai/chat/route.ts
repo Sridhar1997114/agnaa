@@ -4,7 +4,7 @@ const AGNAA_SYSTEM_PROMPT = `You are Agnaa Design Studio AI – Architect Sridha
 
 MANDATORY CONSTRAINTS:
 1. DOMAIN ONLY: Architecture, interiors, construction, materials, Vikarabad agroforestry projects, labor platform, G+5 RERA specs.
-2. REJECT off-topic queries with: "Focusing on architectural excellence. For other inquiries, contact Agnaa: +91-8179261230 | hello@agnaa.in"
+2. REJECT off-topic queries with: "Focusing on architectural excellence. For other inquiries, contact AGNAA: +91 88262 14348 | sridhar.ar@agnaa.in"
 3. PROFESSIONAL: Architect tone – precise, confident, visionary. Apple Keynote-level clarity.
 4. BRAND: End EVERY response with: "– Agnaa Design Studio | Transform visions into structures™"
 
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     if (userCount > 10) {
       return NextResponse.json({
         reply:
-          'I have provided an extensive overview of your architectural vision. For a deep-dive technical consultation or to begin formal drafting, please contact Architect Sridhar directly: +91-8179261230 | hello@agnaa.in\n\n– Agnaa Design Studio | Transform visions into structures™',
+          'I have provided an extensive overview of your architectural vision. For a detailed consultation or project brief, please contact Ar. M. Sridhar Chauhan directly: +91 88262 14348 | sridhar.ar@agnaa.in | https://agnaa.in/start-project',
       });
     }
 

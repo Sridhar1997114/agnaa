@@ -21,7 +21,7 @@ const QUICK_ACTIONS = [
 
 const INITIAL_MESSAGE: Message = {
   role: 'assistant',
-  content: `Namaste! I'm **Agnaa Intelligence** — your construction-aware project advisor for Hyderabad.\n\nI can help you with:\n• **Cost estimates** — rough to detailed BOQ\n• **Calculator routing** — bricks, slab, steel, tiles, paint, and 18 more\n• **Plot buildability** — G+1, G+2, G+3 feasibility\n• **Execution planning** — materials, phases, contractor connect\n\nAll 23 calculators are free to use. What's your project about?`,
+  content: `Namaste! I'm **AGNAA Intelligence** — your planning and construction advisor for Hyderabad.\n\nI can help you with:\n• **Cost estimates** — rough budget to detailed breakdown\n• **Calculators** — bricks, slab, steel, tiles, paint, setbacks, and more\n• **Plot buildability** — G+1, G+2, G+3 feasibility\n• **Execution planning** — materials, stages, and connecting with Ar. Sridhar\n\nAll 12 planning calculators are free to use. What's your project about?`,
 };
 
 export default function AgnaaIntelligencePage() {

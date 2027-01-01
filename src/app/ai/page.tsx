@@ -77,7 +77,7 @@ export default function AgnaaChat() {
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content:
-            "Apologies — I encountered a connectivity issue. Please refresh and try again, or contact Agnaa Studio: +91-8179261230 | hello@agnaa.in\n\n– Agnaa Design Studio | Transform visions into structures™",
+            "Apologies — I encountered a connectivity issue. Please refresh and try again, or reach AGNAA Design Studio: +91 88262 14348 | sridhar.ar@agnaa.in | https://agnaa.in/start-project",
         };
         setMessages((prev) => [...prev, errorMsg]);
       } finally {

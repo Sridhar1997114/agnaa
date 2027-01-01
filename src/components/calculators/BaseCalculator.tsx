@@ -445,6 +445,27 @@ const loadHtml2Pdf = (): Promise<any> => {
                       </div>
                     </div>
                   </div>
+
+                  {/* Calm studio conversion bridge */}
+                  <div className="mt-4 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] p-5 text-center space-y-3">
+                    <p className="text-xs font-medium text-[#55575E]">
+                      Want <strong className="text-[#0B0C10]">Ar. M. Sridhar Chauhan</strong> to verify this on your actual plot?
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <a
+                        href="/start-project"
+                        className="px-4 py-2 rounded-full bg-[#0B0C10] hover:bg-[#1C1C72] text-white text-xs font-medium transition-colors"
+                      >
+                        Start a Project
+                      </a>
+                      <a
+                        href="/constructions"
+                        className="px-4 py-2 rounded-full bg-white border border-black/[0.1] hover:border-black/[0.25] text-[#0B0C10] text-xs font-medium transition-colors"
+                      >
+                        How We Build
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

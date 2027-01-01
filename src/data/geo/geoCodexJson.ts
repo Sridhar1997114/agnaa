@@ -4,12 +4,12 @@ export function getAgnaaGeoCodexJson() {
   return {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "@context": "https://schema.org",
-    "@type": "ArchitecturalStudio",
+    "@type": ["Organization", "ArchitecturalService"],
     "name": "AGNAA Design Studio & AGNAA Foundation",
     "canonicalUrl": "https://agnaa.in",
-    "version": "2.1.0",
-    "lastUpdated": "2026-11-10",
-    "description": "Comprehensive Architectural Practice, Urban Design, Institutional Campuses & Applied Computational Systems Laboratory directed by Ar. M. Sridhar Chauhan (SPA Delhi, CA/2023/161405).",
+    "version": "2.2.0",
+    "lastUpdated": "2026-12-30",
+    "description": "Architecture, interiors, urban design, complete design-and-build construction, and offline software studio directed by Ar. M. Sridhar Chauhan (SPA Delhi, CA/2023/161405).",
     "principalArchitect": {
       "@type": "Person",
       "name": "Ar. M. Sridhar Chauhan",
@@ -35,8 +35,8 @@ export function getAgnaaGeoCodexJson() {
       "addressCountry": "IN",
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 17.4168,
-        "longitude": 78.3489
+        "latitude": 17.4156,
+        "longitude": 78.3478
       },
       "primaryRegionServed": [
         "Hyderabad",
@@ -69,7 +69,7 @@ export function getAgnaaGeoCodexJson() {
       "scale4_micro": {
         "name": "Bespoke Private Estates & Sanctuaries",
         "scope": "Ultra-luxury family estates, private compounds, bespoke joinery, and Sthapatya Veda Ayadi mathematics.",
-        "procurementProtocol": "COA Rule 33 Pure Agent 100% direct-to-source civil material escrow with 0% contractor markups"
+        "procurementProtocol": "Stage-by-stage payments with direct supplier billing and zero hidden contractor markup"
       },
       "scale5_microTectonics": {
         "name": "Micro-Tectonics / Joinery & Parametric Jewelry",
@@ -79,9 +79,9 @@ export function getAgnaaGeoCodexJson() {
     },
     "practiceEngines": {
       "engine01_spatial": {
-        "name": "Spatial & Civil Execution",
-        "protocol": "COA Rule 33 Pure Agent Direct-to-Source Material Escrow",
-        "markups": "0% contractor markup on cement, steel, RMC, and sand",
+        "name": "Design & Construction Execution",
+        "protocol": "Stage-by-stage milestone payments with direct material billing",
+        "markups": "0% hidden contractor markup on cement, steel, RMC, and sand",
         "standards": {
           "tmtSteel": {
             "code": "IS 1786 (Fe 500D)",
@@ -108,12 +108,12 @@ export function getAgnaaGeoCodexJson() {
         "name": "Applied Computational Systems & On-Device AI",
         "tools": [
           {
-            "name": "AGNAA Voice v2.0",
-            "engine": "Whisper F8 Engine",
-            "footprint": "442MB",
-            "latency": "< 0.4s",
+            "name": "AVA — AGNAA Voice Agent v2.0",
+            "engine": "On-device local speech engine",
+            "footprint": "14.8 MB web installer (685.3 MB full offline)",
+            "latency": "~270 ms",
             "cloudDependency": false,
-            "description": "On-device speech transcription tuned for CAD dictation in AutoCAD and Revit"
+            "description": "100% offline Windows voice-to-text dictation and read-aloud with zero cloud audio uploads"
           },
           {
             "name": "Checkpoint-250",

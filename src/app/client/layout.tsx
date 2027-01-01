@@ -1,4 +1,13 @@
-import React from 'react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Client Portal | AGNAA Design Studio',
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
+};
 
 export default function ClientLayout({
   children,
@@ -7,9 +16,7 @@ export default function ClientLayout({
 }) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans antialiased">
-      <main>
-        {children}
-      </main>
+      <main>{children}</main>
     </div>
   );
 }

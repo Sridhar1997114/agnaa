@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, MessageCircle } from 'lucide-react';
+import { PlotStudioFlow } from '@/components/inquiry/PlotStudioFlow';
 import {
   PORTFOLIO_2026_PROJECTS,
   PORTFOLIO_2026_PDF_URL,
@@ -15,10 +16,97 @@ import {
 import { AvaSpotlightCard } from '@/components/home/AvaSpotlightCard';
 import { AvaMark } from '@/components/AvaMark';
 import { AVA_RELEASES } from '@/data/avaReleases';
+import { BLOG_POSTS } from '@/app/blog/data';
+import {
+  AGNAA_EMAIL,
+  AGNAA_PHONE_DISPLAY,
+  AGNAA_PHONE_TEL,
+  AGNAA_WHATSAPP_URL,
+} from '@/lib/schema';
 
-const WHATSAPP_URL = `https://wa.me/918826214348?text=${encodeURIComponent(
-  'Hi Ar. Sridhar, I found AGNAA.in and would like to discuss a project.'
-)}`;
+const PLANNING_TOOLS = [
+  {
+    href: '/estimate',
+    label: 'Cost Estimator',
+    title: 'Estimate your build budget',
+    detail: 'Plot-to-handover budget guide calibrated to current Hyderabad construction rates.',
+  },
+  {
+    href: '/calc/setback-envelope',
+    label: 'GHMC Setbacks',
+    title: 'Setback & buildable envelope',
+    detail: 'Quick front, side, and rear setback guidance for residential plots.',
+  },
+  {
+    href: '/calc/fsi',
+    label: 'FAR / FSI',
+    title: 'Permissible floor area',
+    detail: 'Check how much built-up area your plot and road width can support.',
+  },
+  {
+    href: '/calc/rcc',
+    label: 'RCC & Steel',
+    title: 'Concrete & TMT steel calculator',
+    detail: 'Preliminary cement, sand, aggregate, and rebar quantities for slabs.',
+  },
+  {
+    href: '/calc/vastu',
+    label: 'Vastu & Ayadi',
+    title: 'Directional & Ayadi helper',
+    detail: 'Check classical orientation principles alongside daylight and ventilation.',
+  },
+  {
+    href: '/cad-vastu',
+    label: 'CAD Vastu',
+    title: 'Plot orientation & Vastu check',
+    detail: 'Interactive direction, room placement, and residential daylight rules.',
+  },
+] as const;
+
+const FEATURED_GUIDES = [
+  {
+    slug: 'hyderabad-construction-cost-per-sq-ft-calculator-2026',
+    tag: 'Cost Guide',
+    title: 'Hyderabad Construction Cost Per Sq Ft Guide 2026',
+  },
+  {
+    slug: 'ghmc-building-rules-setbacks-go-168-hyderabad-2026',
+    tag: 'Approvals',
+    title: 'GHMC Building Rules, Setbacks & G.O. 168 Explained',
+  },
+  {
+    slug: 'ergonomics-beyond-neufert-human-centric-spaces',
+    tag: 'Design',
+    title: 'Ergonomics Beyond Neufert: Human-Centric Room Sizes',
+  },
+] as const;
+
+const HOME_FAQS = [
+  {
+    q: 'Who leads AGNAA Design Studio?',
+    a: 'AGNAA is founded and directed by Ar. M. Sridhar Chauhan (SPA New Delhi alumnus, Council of Architecture Reg. CA/2023/161405), with monument conservation experience alongside the Aga Khan Trust for Culture at Sunder Nursery and Humayun’s Tomb.',
+  },
+  {
+    q: 'How do payments and materials work if you build my project?',
+    a: 'For complete design-and-build commissions, payments are divided into clear construction stages agreed before work begins. You inspect completed progress before paying the next stage, and major materials are billed directly from verified suppliers with original invoices and zero hidden contractor markup.',
+  },
+  {
+    q: 'Which locations and project types do you take on?',
+    a: 'Our studio is based in Financial District, Gachibowli, Hyderabad. We work across Telangana and select commissions across India covering homes, courtyard villas, renovations, hospitals, institutional campuses, interiors, and urban masterplans.',
+  },
+  {
+    q: 'How much does home construction cost per sq ft in Hyderabad in 2026?',
+    a: 'AGNAA offers three transparent design-and-build tiers in Hyderabad: Economic at ₹1,700 per sq.ft (clean plaster, vitrified tiles, UPVC windows), Standard at ₹2,150 per sq.ft (warm limestone, timber fins, slim glazing), and Premium at ₹2,400 per sq.ft (terracotta louvers, natural stone courts, rooftop deck). Use the live 3D plot configurator on the homepage to estimate your exact build budget.',
+  },
+  {
+    q: 'Does AGNAA handle GHMC, HMDA, and TG-bPASS / BuildNow building approvals?',
+    a: 'Yes. We check G.O. Ms. No. 168 Table-III (low/mid-rise up to 18 m) and Table-IV (high-rise above 18 m), exclusive-parking stilt exemptions under G.O. Ms. No. 7, corner-plot setbacks, Fire Services NOC, and AAI airport height zones — and prepare complete submission drawings.',
+  },
+  {
+    q: 'How can I start a conversation or get a rough estimate?',
+    a: 'Use the 4-step 3D plot tool right at the top of agnaa.in or agnaa.in/start-project to send your configured plot straight on WhatsApp (+91 88262 14348), try our 12 free calculators at agnaa.in/calc, or email sridhar.ar@agnaa.in directly.',
+  },
+] as const;
 
 const ARCHIVE_HIGHLIGHTS: ShowcaseItem[] = [
   {
@@ -192,115 +280,73 @@ export default function HomePage() {
     ...ARCHIVE_HIGHLIGHTS,
   ];
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <div className="bg-white text-[#0B0C10] font-sans antialiased">
-      {/* Calm New Year 2027 Maintenance Ribbon */}
-      <div
-        role="status"
-        aria-live="polite"
-        className="w-full bg-[#F5F5F7] border-b border-black/[0.06]"
-      >
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-2.5 text-center text-[12px] leading-[1.45] text-[#0B0C10]">
-          <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
-            <span className="inline-flex items-center gap-1.5 font-semibold tracking-[-0.01em] whitespace-nowrap">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-[#2264E5] shrink-0"
-                aria-hidden="true"
-              />
-              AGNAA — Under Maintenance
-            </span>
-            <span className="text-[#6E6E73]">
-              · Site is under update for New Year 2027
-            </span>
-          </p>
-        </div>
-      </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
-      {/* Act I — Split Hero featuring Gayatri Hospital (full uncut square frame) */}
-      <section className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-16 sm:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-6 lg:pt-6 space-y-6">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
-              Hyderabad · Architecture · Construction · Interiors · Software
-            </p>
-            <h1 className="text-[clamp(44px,5.8vw,78px)] font-semibold tracking-[-0.045em] leading-[0.96] text-[#0B0C10]">
-              Spaces drawn
-              <br />
-              to be built.
-            </h1>
-            <p className="text-[15px] leading-[1.65] text-[#6E6E73] max-w-[42ch]">
-              Ar. M. Sridhar Chauhan · SPA New Delhi ·{' '}
-              <span className="whitespace-nowrap">COA CA/2023/161405</span>
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <Link
-                href="/portfolio/2026"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0B0C10] hover:bg-[#1C1C72] text-white text-[13px] font-medium transition-colors"
-              >
-                <span>Explore 2026 Works</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-              <a
-                href={PORTFOLIO_2026_PDF_URL}
-                download="AGNAA_2026_Selected_Works_Portfolio.pdf"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-black/[0.12] hover:border-black/[0.3] text-[#0B0C10] text-[13px] font-medium transition-colors"
-              >
-                <Download className="w-3.5 h-3.5 text-[#1C1C72]" aria-hidden="true" />
-                <span>Portfolio PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
-              </a>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2 text-[13px] font-medium text-[#1C1C72] hover:underline underline-offset-4"
-              >
-                <span>Start a project</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="pt-4 border-t border-black/[0.08] flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-[#6E6E73]">
-              <span className="font-mono uppercase tracking-[0.14em] text-[10.5px] text-[#0B0C10]">
-                Icons
+      {/* Act I — Interactive 3D Plot Studio Hero (customer-first, full SEO intact) */}
+      <section className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-8 sm:pt-11 pb-12 sm:pb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 mb-7 border-b border-black/[0.06]">
+          <div className="space-y-2 max-w-[740px]">
+            <p className="text-[12px] text-[#6E6E73] flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#0B0C10]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                Direct with Ar. M. Sridhar Chauhan
               </span>
-              <Link href="/portfolio/2026/terracotta-healthcare-facility" className="hover:text-[#0B0C10] transition-colors">
-                Gayatri Hospital
-              </Link>
-              <Link href="/design-studio/sunder-nursery-garden-house" className="hover:text-[#0B0C10] transition-colors">
-                Sunder Nursery · AKTC
-              </Link>
-              <Link href="/design-studio/yadagirigutta-telangana-cm" className="hover:text-[#0B0C10] transition-colors">
-                Yadagirigutta
-              </Link>
-              <Link href="/design-studio/nizamuddin-dargah-aga-khan" className="hover:text-[#0B0C10] transition-colors">
-                Nizamuddin Dargah
-              </Link>
-            </div>
+              <span aria-hidden="true">·</span>
+              <span>SPA New Delhi</span>
+              <span aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">COA CA/2023/161405</span>
+              <span aria-hidden="true">·</span>
+              <span>Hyderabad</span>
+            </p>
+            <h1 className="text-[clamp(36px,4.6vw,58px)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#0B0C10]">
+              Spaces drawn to be built.
+            </h1>
+            <p className="text-[15px] leading-[1.6] text-[#55575E] max-w-[58ch]">
+              Configure your plot in 30 seconds for an instant budget &amp; GHMC check — then send straight to Ar. Sridhar on WhatsApp. Complete design-and-build with stage-by-stage payments and direct material billing.
+            </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <Link
-              href="/portfolio/2026/terracotta-healthcare-facility"
-              className="block group space-y-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1C72]"
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href={AGNAA_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-[13.5px] font-medium transition-colors shadow-[0_6px_18px_rgba(21,128,61,0.18)]"
             >
-              <div className="w-full max-w-[600px] lg:ml-auto aspect-square overflow-hidden rounded-2xl bg-[#F5F5F7] border border-black/[0.06]">
-                <img
-                  src="/projects/2026/p01-healthcare-hero.webp"
-                  alt="Gayatri Hospital — terracotta Caduceus jali screen and brick arch facade"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
-                />
-              </div>
-              <div className="max-w-[600px] lg:ml-auto flex flex-wrap items-baseline justify-between gap-2 text-[12px] text-[#6E6E73] px-0.5">
-                <span className="font-medium text-[#0B0C10]">Gayatri Hospital · Telangana</span>
-                <span className="font-mono uppercase tracking-[0.14em] text-[10.5px]">
-                  Under Construction · 2026 Edition ({PORTFOLIO_2026_PAGES} pp)
-                </span>
-              </div>
-            </Link>
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={PORTFOLIO_2026_PDF_URL}
+              download="AGNAA_2026_Selected_Works_Portfolio.pdf"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-black/[0.12] hover:border-black/[0.3] text-[#0B0C10] text-[13px] font-medium transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-[#1C1C72]" aria-hidden="true" />
+              <span>Portfolio PDF ({PORTFOLIO_2026_PDF_SIZE})</span>
+            </a>
           </div>
         </div>
+
+        <PlotStudioFlow rulesHref="/start-project#plot-details" />
       </section>
 
       {/* Act II — Quiet Metrics Strip */}
@@ -388,7 +434,7 @@ export default function HomePage() {
                 Drawn. Approved. Built.
               </h2>
               <p className="text-[15px] leading-[1.6] text-[#6E6E73]">
-                Design and site execution under one roof — milestone gates, live photo documentation, and zero-markup material transparency.
+                Design, approvals, and site execution under one roof — stage-by-stage payments after inspection, site photo updates, and direct supplier billing with zero hidden markup.
               </p>
             </div>
             <Link
@@ -422,6 +468,56 @@ export default function HomePage() {
                   </h3>
                   <p className="text-[13px] text-[#6E6E73]">{plate.detail}</p>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Act Vb — Free Planning Tools & Building Code Library */}
+      <section className="bg-[#F5F5F7] border-t border-black/[0.06]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-20 sm:py-24 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-xl">
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
+                Free Planning Tools
+              </p>
+              <h2 className="text-[clamp(28px,3.6vw,44px)] font-semibold tracking-[-0.03em] leading-[1.06] text-[#0B0C10]">
+                Check your plot before you build.
+              </h2>
+              <p className="text-[14.5px] leading-[1.6] text-[#6E6E73]">
+                Free calculators built for homeowners, architects, and builders in Hyderabad — covering GHMC setbacks, FSI, costs, RCC quantities, and NBC 2026 standards.
+              </p>
+            </div>
+            <Link
+              href="/calc"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-black/[0.1] hover:border-black/[0.25] text-[13px] font-medium text-[#0B0C10] whitespace-nowrap self-start sm:self-auto transition-colors"
+            >
+              <span>All 12 Calculators</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {PLANNING_TOOLS.map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="group rounded-2xl bg-white border border-black/[0.06] hover:border-black/[0.18] p-6 flex flex-col justify-between gap-6 transition-colors"
+              >
+                <div className="space-y-2">
+                  <span className="text-[10.5px] font-mono uppercase tracking-[0.14em] text-[#1C1C72]">
+                    {tool.label}
+                  </span>
+                  <h3 className="text-[18px] font-semibold tracking-[-0.02em] text-[#0B0C10] group-hover:text-[#1C1C72] transition-colors">
+                    {tool.title}
+                  </h3>
+                  <p className="text-[13.5px] leading-[1.6] text-[#6E6E73]">{tool.detail}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#1C1C72]">
+                  <span>Open tool</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
               </Link>
             ))}
           </div>
@@ -567,75 +663,175 @@ export default function HomePage() {
 
       {/* Act VII — Research & Foundation (#F5F5F7 band) */}
       <section className="bg-[#F5F5F7] border-t border-black/[0.06]">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-20 sm:py-24 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Link
-            href="/blog"
-            className="group rounded-3xl bg-white border border-black/[0.06] hover:border-black/[0.16] p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors"
-          >
-            <div className="space-y-3">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
-                Research Journal
-              </p>
-              <h2 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0B0C10]">
-                First-principles architecture, written down.
-              </h2>
-              <p className="text-[14.5px] leading-[1.6] text-[#6E6E73] max-w-[42ch]">
-                11 published essays covering structural physics, human ergonomics, climate response, and Indian building systems.
-              </p>
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-20 sm:py-24 space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-3xl bg-white border border-black/[0.06] p-8 sm:p-10 flex flex-col justify-between gap-8">
+              <div className="space-y-3">
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
+                  Research Journal
+                </p>
+                <h2 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0B0C10]">
+                  First-principles architecture, written down.
+                </h2>
+                <p className="text-[14.5px] leading-[1.6] text-[#6E6E73] max-w-[44ch]">
+                  {BLOG_POSTS.length} published guides covering Hyderabad construction costs, GHMC setbacks, structural physics, climate design, and Indian building standards.
+                </p>
+                <ul className="pt-2 divide-y divide-black/[0.06]">
+                  {FEATURED_GUIDES.map((g) => (
+                    <li key={g.slug} className="py-2.5">
+                      <Link
+                        href={`/blog/${g.slug}`}
+                        className="group flex items-baseline justify-between gap-3 text-[13.5px] text-[#0B0C10] hover:text-[#1C1C72] transition-colors"
+                      >
+                        <span className="font-medium">{g.title}</span>
+                        <span className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#6E6E73] shrink-0">
+                          {g.tag}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#1C1C72] hover:underline underline-offset-4"
+              >
+                <span>Read all {BLOG_POSTS.length} guides</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#1C1C72] group-hover:underline underline-offset-4">
-              <span>Read Journal</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </span>
-          </Link>
 
-          <Link
-            href="/foundation"
-            className="group rounded-3xl bg-white border border-black/[0.06] hover:border-black/[0.16] p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors"
-          >
-            <div className="space-y-3">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
-                AGNAA Foundation
-              </p>
-              <h2 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0B0C10]">
-                Public knowledge &amp; open local tools.
-              </h2>
-              <p className="text-[14.5px] leading-[1.6] text-[#6E6E73] max-w-[42ch]">
-                Civic research spanning urban canopy, building literacy, heritage stewardship, and lifetime-free private software.
-              </p>
+            <Link
+              href="/foundation"
+              className="group rounded-3xl bg-white border border-black/[0.06] hover:border-black/[0.16] p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors"
+            >
+              <div className="space-y-3">
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
+                  AGNAA Foundation
+                </p>
+                <h2 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0B0C10]">
+                  Public knowledge &amp; open local tools.
+                </h2>
+                <p className="text-[14.5px] leading-[1.6] text-[#6E6E73] max-w-[42ch]">
+                  Civic research spanning urban canopy cooling, building safety literacy, heritage stewardship, and lifetime-free private software for everyone.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#1C1C72] group-hover:underline underline-offset-4">
+                <span>Explore Foundation</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Act VIIb — Areas & Services Internal Link Strip */}
+      <section className="bg-white border-t border-black/[0.06]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-14 sm:py-16 space-y-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
+              Hyderabad &amp; Telangana · Services &amp; Areas
+            </p>
+            <div className="flex items-center gap-5 text-[13px] font-medium text-[#1C1C72]">
+              <Link href="/about" className="hover:underline underline-offset-4">
+                About Ar. Sridhar →
+              </Link>
+              <Link href="/architects" className="hover:underline underline-offset-4">
+                All guides →
+              </Link>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#1C1C72] group-hover:underline underline-offset-4">
-              <span>Explore Foundation</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </span>
-          </Link>
+          </div>
+          <div className="flex flex-wrap gap-2.5 text-[13px]">
+            {[
+              { label: 'Custom Homes & Villas', href: '/services/home-and-villa-architects-hyderabad' },
+              { label: 'Hospital & Clinic Architecture', href: '/services/hospital-and-clinic-architecture' },
+              { label: 'Interiors & Custom Furniture', href: '/services/interiors-and-custom-furniture' },
+              { label: 'GHMC & TG-bPASS Approvals', href: '/services/ghmc-tg-bpass-approvals' },
+              { label: 'Financial District & Gachibowli', href: '/architects/financial-district-gachibowli' },
+              { label: 'Kokapet & Tellapur', href: '/architects/kokapet-tellapur' },
+              { label: 'Jubilee Hills & Banjara Hills', href: '/architects/jubilee-hills-banjara-hills' },
+              { label: 'Mokila & Shankarpally', href: '/architects/mokila-shankarpally' },
+              { label: 'Vikarabad District', href: '/architects/vikarabad' },
+              { label: 'CAD Vastu & NBC 2026', href: '/cad-vastu' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-4 py-2 rounded-full bg-[#F5F5F7] border border-black/[0.06] hover:border-black/[0.22] text-[#0B0C10] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Act VIIc — Clear Questions & Answers */}
+      <section className="bg-white border-t border-black/[0.06]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4 space-y-2">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E6E73]">
+              Common Questions
+            </p>
+            <h2 className="text-[clamp(28px,3.2vw,40px)] font-semibold tracking-[-0.03em] leading-[1.08] text-[#0B0C10]">
+              Good to know before you reach out.
+            </h2>
+          </div>
+          <div className="lg:col-span-8 divide-y divide-black/[0.08] border-t border-b border-black/[0.08]">
+            {HOME_FAQS.map((faq) => (
+              <details key={faq.q} className="group py-5">
+                <summary className="list-none cursor-pointer flex items-center justify-between gap-4 text-[16px] font-medium text-[#0B0C10]">
+                  <span>{faq.q}</span>
+                  <span className="text-[#6E6E73] text-[20px] leading-none transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="pt-3 text-[14.5px] leading-[1.68] text-[#55575E] max-w-[68ch]">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Act VIII — Closing Invitation */}
-      <section className="bg-white border-t border-black/[0.06]">
+      <section className="bg-[#F5F5F7] border-t border-black/[0.06]">
         <div className="max-w-[920px] mx-auto px-5 sm:px-8 py-24 sm:py-32 text-center space-y-8">
           <h2 className="text-[clamp(32px,4.8vw,58px)] font-semibold tracking-[-0.04em] leading-[1.02] text-[#0B0C10]">
-            Have a site, a building, or an idea worth building?
+            Have a plot, a building, or an idea worth building?
           </h2>
           <p className="text-[15px] text-[#6E6E73]">
-            Accepting select 2027 commissions · Full website refresh launching New Year 2027.
+            Accepting select 2027 projects across Hyderabad, Telangana &amp; India · Direct review by Ar. M. Sridhar Chauhan.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/start-project"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B0C10] hover:bg-[#1C1C72] text-white text-[14px] font-medium transition-colors"
             >
-              <span>Start on WhatsApp</span>
+              <span>Start a Project Form</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <a
+              href={AGNAA_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-black/[0.12] hover:border-black/[0.3] text-[#0B0C10] text-[14px] font-medium transition-colors"
+            >
+              <span>WhatsApp</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
-              href="mailto:sridhar.ar@agnaa.in"
-              className="inline-flex items-center px-6 py-3 rounded-full border border-black/[0.12] hover:border-black/[0.3] text-[#0B0C10] text-[14px] font-medium transition-colors"
+              href={AGNAA_PHONE_TEL}
+              className="inline-flex items-center px-5 py-3 rounded-full text-[#1C1C72] text-[14px] font-medium hover:underline underline-offset-4"
             >
-              sridhar.ar@agnaa.in
+              {AGNAA_PHONE_DISPLAY}
+            </a>
+            <a
+              href={`mailto:${AGNAA_EMAIL}`}
+              className="inline-flex items-center px-5 py-3 rounded-full text-[#6E6E73] text-[14px] hover:text-[#0B0C10]"
+            >
+              {AGNAA_EMAIL}
             </a>
           </div>
         </div>

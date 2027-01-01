@@ -4,10 +4,26 @@ import { BLOG_POSTS } from './data';
 import { ArrowRight, BookOpen, Clock, Tag } from 'lucide-react';
 
 export const metadata = {
-  title: 'Architectural Research Journal | AGNAA Hyderabad',
-  description: 'First-principles architectural insights, structural engineering masterclasses, and design philosophy by Ar. M. Sridhar Chauhan (SPA Delhi).',
+  title: 'Architectural Research Journal (54 Guides) | AGNAA Hyderabad',
+  description:
+    '54 practical guides on Hyderabad construction costs, GHMC setbacks, NBC 2026 standards, structural engineering, Vastu, and climate-smart architecture by Ar. M. Sridhar Chauhan (SPA New Delhi).',
   alternates: {
     canonical: 'https://agnaa.in/blog',
+  },
+  openGraph: {
+    title: 'Architectural Research Journal (54 Guides) | AGNAA Hyderabad',
+    description:
+      '54 practical guides on Hyderabad construction costs, GHMC setbacks, NBC 2026, structural engineering, and architecture.',
+    url: 'https://agnaa.in/blog',
+    siteName: 'AGNAA Design Studio',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'AGNAA Research Journal' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Architectural Research Journal (54 Guides) | AGNAA Hyderabad',
+    description: 'Practical guides on construction costs, GHMC rules, NBC 2026, and design.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -18,7 +34,7 @@ export default function BlogListingPage() {
       <section className="py-16 md:py-24 text-center px-4 bg-[#F5F5F7] border-b border-gray-200 relative overflow-hidden">
         <div className="absolute bottom-0 w-full h-1 bg-gradient-to-r from-transparent via-[#7B2DBF]/20 to-transparent"></div>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1C72]/5 text-[#7B2DBF] font-bold text-xs uppercase tracking-widest mb-4">
-          <BookOpen size={14} /> blog.agnaa.in Knowledge Engine
+          <BookOpen size={14} /> {BLOG_POSTS.length} Practical Guides · AGNAA Research Journal
         </div>
         <h1 className="text-4xl md:text-7xl font-black mb-6 tracking-tighter text-[#1C1C72]">
           AGNAA Architectural Journal

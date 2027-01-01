@@ -14,13 +14,24 @@ export async function generateMetadata({ params }: Props) {
   if (!post) return { title: 'Post Not Found | AGNAA' };
 
   return {
-    title: `${post.title} | AGNAA Design Studio Journal`,
+    title: `${post.title} | AGNAA Journal`,
     description: post.excerpt,
+    alternates: {
+      canonical: `https://agnaa.in/blog/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      url: `https://blog.agnaa.in/post/${post.slug}`,
+      url: `https://agnaa.in/blog/${post.slug}`,
+      siteName: 'AGNAA Design Studio',
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: ['/og-image.png'],
     },
   };
 }
@@ -39,18 +50,26 @@ export default async function BlogPostPage({ params }: Props) {
     '@type': 'TechArticle',
     headline: post.title,
     description: post.excerpt,
+    url: `https://agnaa.in/blog/${post.slug}`,
+    mainEntityOfPage: `https://agnaa.in/blog/${post.slug}`,
     author: {
-      '@type': 'Organization',
-      name: 'AGNAA Design Studio',
+      '@type': 'Person',
+      name: 'Ar. M. Sridhar Chauhan',
+      jobTitle: 'Principal Architect',
+      identifier: 'CA/2023/161405',
       url: 'https://agnaa.in/design-studio',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'AGNAA',
+      name: 'AGNAA Design Studio',
       url: 'https://agnaa.in',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://agnaa.in/apple-touch-icon.png',
+      },
     },
     about: post.category,
-    citation: post.backlinks.filter(b => b.type === 'external').map(b => b.url),
+    citation: post.backlinks.filter((b) => b.type === 'external').map((b) => b.url),
   };
 
   const jsonLdFaq = {
@@ -71,7 +90,7 @@ export default async function BlogPostPage({ params }: Props) {
     let formatted = rawContent
       // Render headers
       .replace(/^### (.*$)/gim, '<h3 class="text-2xl font-black text-[#1C1C72] mt-8 mb-4 tracking-tight">$1</h3>')
-      .replace(/^## (.*$)/gim, '<h2 class="text-3xl font-black text-[#1C1C72] mt-10 mb-5 tracking-tight">$2</h2>')
+      .replace(/^## (.*$)/gim, '<h2 class="text-3xl font-black text-[#1C1C72] mt-10 mb-5 tracking-tight">$1</h2>')
       // Render bold text
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#1C1C72]">$1</strong>')
       // Render markdown links into styled clickable <a> backlinks
@@ -121,11 +140,14 @@ export default async function BlogPostPage({ params }: Props) {
             {post.title}
           </h1>
 
-          <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-6">
             <div className="text-sm font-bold text-[#1C1C72]">
-              Spoken by: <span className="text-[#7B2DBF]">{post.author}</span>
+              By:{' '}
+              <Link href="/about" className="text-[#7B2DBF] hover:underline underline-offset-4">
+                {post.author}
+              </Link>
             </div>
-            <div className="text-xs text-gray-400 font-semibold">
+            <div className="text-xs text-gray-500 font-semibold">
               Primary Reference: <span className="text-[#1C1C72] font-bold">{post.bookSource}</span>
             </div>
           </div>
@@ -179,62 +201,67 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
 
-        {/* AUTHORITATIVE BACKLINKS & AGNAA HUB CARDS */}
+        {/* RELATED RESOURCES & REFERENCES */}
         <div className="border-t border-gray-200 pt-10">
           <div className="flex items-center justify-between mb-6">
-            <h4 className="text-sm font-black uppercase tracking-widest text-gray-400">
-              Verified Backlinks & Citation Hub ({post.backlinks.length} Active Links)
+            <h4 className="text-sm font-black uppercase tracking-widest text-gray-500">
+              Related Guides &amp; References ({post.backlinks.length})
             </h4>
-            <span className="text-xs font-bold text-[#7B2DBF] bg-[#7B2DBF]/10 px-3 py-1 rounded-full">
-              DoFollow Backlinks Active
-            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-            {post.backlinks.map((link, idx) => (
-              <a
-                key={idx}
-                href={link.url}
-                target={link.type === 'external' ? '_blank' : '_self'}
-                rel={link.type === 'external' ? 'noopener noreferrer' : 'dofollow'}
-                className="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-[#7B2DBF] hover:bg-[#7B2DBF]/5 transition-all text-sm font-bold text-[#1C1C72] shadow-sm hover:shadow-md"
-              >
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#7B2DBF]"></span>
-                  {link.label}
-                </span>
-                <span className="flex items-center gap-1 text-xs text-[#7B2DBF] font-extrabold">
-                  {link.type === 'internal' ? 'AGNAA Hub 🔗' : 'External Citation ↗'}
-                </span>
-              </a>
-            ))}
+            {post.backlinks.map((link, idx) =>
+              link.type === 'external' ? (
+                <a
+                  key={idx}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-[#7B2DBF] hover:bg-[#7B2DBF]/5 transition-all text-sm font-bold text-[#1C1C72]"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#7B2DBF]"></span>
+                    {link.label}
+                  </span>
+                  <span className="text-xs text-[#7B2DBF] font-semibold">Reference ↗</span>
+                </a>
+              ) : (
+                <Link
+                  key={idx}
+                  href={link.url.replace(/^https?:\/\/(www\.|blog\.)?agnaa\.in/, '') || '/'}
+                  className="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-[#7B2DBF] hover:bg-[#7B2DBF]/5 transition-all text-sm font-bold text-[#1C1C72]"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#7B2DBF]"></span>
+                    {link.label}
+                  </span>
+                  <span className="text-xs text-[#7B2DBF] font-semibold">AGNAA →</span>
+                </Link>
+              )
+            )}
           </div>
 
-          {/* GLOBAL AGNAA CALC & SERVICE BACKLINK FOOTER BAR */}
-          <div className="bg-[#1C1C72] text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* GLOBAL AGNAA CALC & SERVICE CTA BAR */}
+          <div className="bg-[#0B0C10] text-white rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <h4 className="text-xl font-black mb-2">Need Exact Feasibility & Cost Calculations?</h4>
-              <p className="text-sm text-gray-300 font-medium">
-                Calculate custom setbacks, RCC steel tonnage, FSI bonuses, and Vastu compliance instantly.
+              <h4 className="text-xl font-semibold mb-1.5">Need this checked for your plot or budget?</h4>
+              <p className="text-sm text-white/70">
+                Try our 12 free calculators or send your plot details directly to Ar. M. Sridhar Chauhan.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href="https://agnaa.in/start-project"
-                target="_blank"
-                rel="dofollow"
-                className="bg-[#7B2DBF] hover:bg-[#6824A3] text-white px-5 py-3 rounded-xl font-bold text-sm transition-colors shadow-md"
+              <Link
+                href="/start-project"
+                className="bg-white text-[#0B0C10] hover:bg-[#F5F5F7] px-5 py-3 rounded-full font-medium text-sm transition-colors"
               >
-                Project Estimator ↗
-              </a>
-              <a
-                href="https://agnaa.in/design-studio"
-                target="_blank"
-                rel="dofollow"
-                className="bg-white/10 hover:bg-white/20 text-white px-5 py-3 rounded-xl font-bold text-sm transition-colors border border-white/20"
+                Start a Project
+              </Link>
+              <Link
+                href="/calc"
+                className="bg-white/10 hover:bg-white/20 text-white px-5 py-3 rounded-full font-medium text-sm transition-colors border border-white/20"
               >
-                Design Studio Hub ↗
-              </a>
+                12 Free Calculators
+              </Link>
             </div>
           </div>
         </div>

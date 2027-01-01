@@ -372,7 +372,9 @@ export default function GeoCodexPage() {
 
                 {/* QUESTION HEADING */}
                 <h2 className="text-xl sm:text-2xl font-bold text-[#1C1C72] tracking-tight leading-snug mb-4 group-hover:text-purple-700 transition-colors">
-                  {item.question}
+                  <Link href={`/codex/${item.slug}`} className="hover:underline underline-offset-4">
+                    {item.question}
+                  </Link>
                 </h2>
 
                 {/* DIRECT ANSWER (BLUF / GEO EXTRACT) */}
@@ -595,15 +597,15 @@ export default function GeoCodexPage() {
             Ready to Build in Hyderabad with Zero Compromise?
           </h3>
           <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-            From GHMC municipal sanction drawings to turnkey villa construction in Financial District, Kokapet, and Jubilee Hills. 
-            Speak directly with Principal Architect Ar. M. Sridhar Chauhan (SPA Delhi).
+            From GHMC approval drawings to complete design-and-build homes in Financial District, Kokapet, and Jubilee Hills.
+            Speak directly with Principal Architect Ar. M. Sridhar Chauhan (SPA New Delhi).
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/start-project"
               className="px-8 py-3.5 rounded-full bg-white text-[#1C1C72] font-bold text-sm hover:bg-slate-100 transition-all flex items-center gap-2 shadow-lg"
             >
-              <span>Start 4-Step Feasibility Wizard</span>
+              <span>Start a Project Inquiry</span>
               <ArrowRight size={14} />
             </Link>
             <Link
@@ -611,7 +613,7 @@ export default function GeoCodexPage() {
               className="px-8 py-3.5 rounded-full bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/15 transition-all flex items-center gap-2"
             >
               <Calculator size={14} className="text-purple-300" />
-              <span>Explore 8 Precision Calculators</span>
+              <span>Explore 12 Free Calculators</span>
             </Link>
           </div>
         </div>
