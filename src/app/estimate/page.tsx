@@ -82,9 +82,9 @@ interface PackageConfig {
 const DEFAULT_PACKAGES: Record<PackageTier, PackageConfig> = {
   basic: {
     id: 'basic',
-    name: 'Basic',
+    name: 'Economic',
     tag: 'Essential Core Quality',
-    defaultRate: 1750,
+    defaultRate: 1700,
     marketRateMultiplier: 1.114,
     themeColor: '#2563EB',
     specs: {
@@ -101,7 +101,7 @@ const DEFAULT_PACKAGES: Record<PackageTier, PackageConfig> = {
     id: 'standard',
     name: 'Standard',
     tag: 'A-Grade Construction (Most Popular)',
-    defaultRate: 1950,
+    defaultRate: 2150,
     marketRateMultiplier: 1.118,
     badge: 'MOST POPULAR',
     themeColor: '#7B2DBF',
@@ -118,8 +118,8 @@ const DEFAULT_PACKAGES: Record<PackageTier, PackageConfig> = {
   premium: {
     id: 'premium',
     name: 'Premium',
-    tag: 'Luxury Turnkey Signature Architecture',
-    defaultRate: 2250,
+    tag: 'Luxury Complete Design & Build',
+    defaultRate: 2400,
     marketRateMultiplier: 1.133,
     badge: 'LUXURY TIER',
     themeColor: '#D97706',
@@ -166,7 +166,7 @@ const MATERIAL_BASE: MaterialItem[] = [
   { id: 'kitchen',    category: 'MEP Services', label: 'Granite Counter & SS Sink',   unit: 'Sqft',  icon: Utensils,     getQty: (a: number) => Math.ceil(a * 0.055),     baseRatePerUnit: 1300 },
 
   // 4. Engineering & Management (~12%)
-  { id: 'contractor', category: 'Engineering & Management', label: 'Turnkey Site Execution & Labor', unit: 'Sqft',  icon: Hammer,       getQty: (a: number) => a,                        baseRatePerUnit: 205 },
+  { id: 'contractor', category: 'Engineering & Management', label: 'Complete Site Execution & Labor', unit: 'Sqft',  icon: Hammer,       getQty: (a: number) => a,                        baseRatePerUnit: 205 },
   { id: 'architect',  category: 'Engineering & Management', label: 'Architectural & Struct Engineering', unit: 'Sqft',  icon: Ruler,        getQty: (a: number) => a,                        baseRatePerUnit: 100 },
 ];
 
@@ -184,8 +184,14 @@ const LOCALITIES: Record<string, string[]> = {
 
 function EstimateContent() {
   const searchParams = useSearchParams();
-  const initialSqft = searchParams?.get('sqft') || '2000';
-  const initialTier = (searchParams?.get('tier') as PackageTier) || 'standard';
+  const initialSqft = searchParams?.get('sqft') || searchParams?.get('area') || '2000';
+  const rawTier = searchParams?.get('tier') || 'standard';
+  const initialTier: PackageTier =
+    rawTier === 'economic' || rawTier === 'basic'
+      ? 'basic'
+      : rawTier === 'premium'
+        ? 'premium'
+        : 'standard';
 
   // State Management
   const [state, setState] = useState<string>('Telangana');

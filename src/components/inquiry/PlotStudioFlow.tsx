@@ -26,8 +26,8 @@ import {
 import { PlotDrawPad, type DrawnPlotSummary } from '@/components/inquiry/PlotDrawPad';
 
 const STEPS = [
-  { id: 1, short: 'Direction' },
-  { id: 2, short: 'Plot Size' },
+  { id: 1, short: 'Plot Size' },
+  { id: 2, short: 'Direction' },
   { id: 3, short: 'Floors' },
   { id: 4, short: 'Budget' },
 ] as const;
@@ -136,20 +136,22 @@ export function PlotStudioFlow({
     const g = metrics.ghmc;
     const lines = [
       `Hi Ar. Sridhar, I'd like a free cost & layout review for my plot${referenceId ? ` (${referenceId})` : ''}:`,
-      `• Project: ${formData.projectType}`,
-      `• Area: ${formData.location}`,
       `• Plot: ${plotSummaryLine}`,
       `• Facing: ${facingMeta.label} (${plot.facing})${plot.isCorner ? ' · Corner (2 roads)' : ''}`,
       `• Road: ${plot.roadWidthFt === 100 ? '100 ft+' : `${plot.roadWidthFt} ft`}`,
       `• Floors: ${metrics.floorLabel} (~${metrics.builtUpSqFt.toLocaleString('en-IN')} sq ft)`,
       `• Budget level: ${metrics.finish.label} (₹${metrics.finish.rate.toLocaleString('en-IN')}/sft · ${budgetRangeLine})`,
       `• Quick GHMC check: ${g.approvalTier} (Setbacks F ${g.frontM}m / R ${g.rearM}m / S ${g.leftM}m)`,
+      `• Project: ${formData.projectType}`,
+      `• Area: ${formData.location}`,
       formData.name ? `• Name: ${formData.name}` : null,
       formData.phone ? `• Phone: ${formData.phone}` : null,
       formData.details ? `• Notes: ${formData.details}` : null,
     ];
     return lines.filter((l): l is string => l !== null).join('\n');
   }, [budgetRangeLine, facingMeta.label, formData, metrics, plot, plotSummaryLine, referenceId]);
+
+  const quoteUrl = `/estimate?sqft=${metrics.builtUpSqFt}&tier=${plot.finishTier === 'economic' ? 'basic' : plot.finishTier}`;
 
   const waUrl = `https://wa.me/918826214348?text=${encodeURIComponent(waText)}`;
 
@@ -279,53 +281,8 @@ export function PlotStudioFlow({
               })}
             </div>
 
-            {/* PAGE 1: Road Facing */}
+            {/* PAGE 1: Plot Size OR Draw Plot (FIRST!) */}
             {step === 1 && (
-              <div className="space-y-6">
-                <div className="space-y-1.5">
-                  <h2 className="text-[26px] font-semibold tracking-[-0.03em] leading-[1.12]">
-                    Which side does the road touch?
-                  </h2>
-                  <p className="text-[14px] text-[#6E6E73]">
-                    Tap a direction to see sunlight and road placement on the model.
-                  </p>
-                </div>
-
-                <CompassFacingDial
-                  value={plot.facing}
-                  onChange={(dir) => patchPlot({ facing: dir })}
-                />
-
-                <label className="pt-4 border-t border-black/[0.07] flex items-center justify-between gap-4 cursor-pointer select-none">
-                  <div>
-                    <span className="block text-[14.5px] font-medium text-[#0B0C10]">
-                      Corner plot (2 roads)
-                    </span>
-                    <span className="block text-[12.5px] text-[#6E6E73]">
-                      We automatically add the second road &amp; setback.
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={plot.isCorner}
-                    onClick={() => patchPlot({ isCorner: !plot.isCorner })}
-                    className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
-                      plot.isCorner ? 'bg-[#0B0C10]' : 'bg-black/[0.14]'
-                    }`}
-                  >
-                    <span
-                      className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
-                        plot.isCorner ? 'translate-x-[22px]' : 'translate-x-0.5'
-                      }`}
-                    />
-                  </button>
-                </label>
-              </div>
-            )}
-
-            {/* PAGE 2: Plot Size OR Draw Plot */}
-            {step === 2 && (
               <div className="space-y-5">
                 <div className="space-y-1">
                   <h2 className="text-[26px] font-semibold tracking-[-0.03em] leading-[1.12]">
@@ -446,6 +403,51 @@ export function PlotStudioFlow({
                     </div>
                   </div>
                 )}
+              </div>
+            )}
+
+            {/* PAGE 2: Road Facing */}
+            {step === 2 && (
+              <div className="space-y-6">
+                <div className="space-y-1.5">
+                  <h2 className="text-[26px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    Which side does the road touch?
+                  </h2>
+                  <p className="text-[14px] text-[#6E6E73]">
+                    Tap a direction to see sunlight and road placement on the model.
+                  </p>
+                </div>
+
+                <CompassFacingDial
+                  value={plot.facing}
+                  onChange={(dir) => patchPlot({ facing: dir })}
+                />
+
+                <label className="pt-4 border-t border-black/[0.07] flex items-center justify-between gap-4 cursor-pointer select-none">
+                  <div>
+                    <span className="block text-[14.5px] font-medium text-[#0B0C10]">
+                      Corner plot (2 roads)
+                    </span>
+                    <span className="block text-[12.5px] text-[#6E6E73]">
+                      We automatically add the second road &amp; setback.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={plot.isCorner}
+                    onClick={() => patchPlot({ isCorner: !plot.isCorner })}
+                    className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
+                      plot.isCorner ? 'bg-[#0B0C10]' : 'bg-black/[0.14]'
+                    }`}
+                  >
+                    <span
+                      className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                        plot.isCorner ? 'translate-x-[22px]' : 'translate-x-0.5'
+                      }`}
+                    />
+                  </button>
+                </label>
               </div>
             )}
 
@@ -662,6 +664,14 @@ export function PlotStudioFlow({
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
 
+                  <Link
+                    href={quoteUrl}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-black/[0.12] hover:border-black/[0.3] bg-white text-[#0B0C10] text-[13.5px] font-medium transition-colors"
+                  >
+                    <span>See Quantity-Wise Quotation (14 Trades + PDF)</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+
                   <div className="flex items-center justify-center gap-2 text-[12px] text-[#6E6E73]">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
                     <span>Free 15-min review · No spam · Direct reply</span>
@@ -767,7 +777,7 @@ export function PlotStudioFlow({
               >
                 <span>
                   {step === 1
-                    ? 'Next: Plot Size'
+                    ? 'Next: Direction'
                     : step === 2
                       ? 'Next: Floors'
                       : 'Next: Budget & Send'}
